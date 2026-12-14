@@ -31,6 +31,7 @@ def list_vulnerabilities(
     host_id: uuid.UUID | None = None,
     port_id: uuid.UUID | None = None,
     cve: Annotated[str | None, Query(max_length=32)] = None,
+    active: bool = False,
     sort: Sort = "severity",
 ) -> Page[VulnerabilityOut]:
     return service.list_vulnerabilities(
@@ -40,6 +41,7 @@ def list_vulnerabilities(
         q=q,
         severity=severity,
         status=status,
+        active=active,
         host_id=host_id,
         port_id=port_id,
         cve=cve,

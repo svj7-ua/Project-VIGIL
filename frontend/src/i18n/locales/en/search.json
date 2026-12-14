@@ -1,0 +1,17 @@
+{
+  "title": "Search",
+  "placeholder": "Search the project (press /)",
+  "label": "Search the project",
+  "hint": "Type at least 2 characters.",
+  "noResults": "No results for “{{q}}”.",
+  "moreResults": "{{count}} results in total",
+  "groups": {
+    "target": "Targets",
+    "host": "Hosts",
+    "service": "Services",
+    "vulnerability": "Vulnerabilities",
+    "finding": "Findings",
+    "note": "Notes"
+  },
+  "openProject": "Project note"
+}

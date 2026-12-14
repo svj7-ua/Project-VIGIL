@@ -5,6 +5,8 @@ import { Loading } from "../components/ui/States";
 import { LoginPage } from "../features/auth/LoginPage";
 import { SetupPage } from "../features/auth/SetupPage";
 import { SessionProvider, useSession } from "../features/auth/session";
+import { DashboardPage } from "../features/dashboard/DashboardPage";
+import { SearchPage } from "../features/search/SearchPage";
 import { ActivityPage } from "../features/activity/ActivityPage";
 import { FindingDetailPage } from "../features/findings/FindingDetailPage";
 import { FindingsPage } from "../features/findings/FindingsPage";
@@ -43,6 +45,7 @@ function NotFound() {
 
 /** Routes with a real screen in this phase; the rest are placeholders until their phase. */
 const IMPLEMENTED: Record<string, JSX.Element> = {
+  "/": <DashboardPage />,
   "/projects": <ProjectsPage />,
   "/hosts": <HostsPage />,
   "/ports": <PortsPage />,
@@ -66,6 +69,7 @@ function AuthenticatedRoutes() {
             />
           ))}
           <Route path="/hosts/:hostId" element={<HostDetailPage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/vulnerabilities/:id" element={<VulnerabilityDetailPage />} />
           <Route path="/findings/:id" element={<FindingDetailPage />} />
           <Route path="*" element={<NotFound />} />

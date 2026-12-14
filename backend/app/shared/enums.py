@@ -80,6 +80,13 @@ class VulnerabilityStatus(StrEnum):
     FALSE_POSITIVE = "false_positive"
 
 
+# A vulnerability that is neither fixed nor discarded: what dashboards count as "active".
+INACTIVE_VULNERABILITY_STATUSES = (
+    VulnerabilityStatus.REMEDIATED,
+    VulnerabilityStatus.FALSE_POSITIVE,
+)
+
+
 class FindingStatus(StrEnum):
     DRAFT = "draft"
     OPEN = "open"

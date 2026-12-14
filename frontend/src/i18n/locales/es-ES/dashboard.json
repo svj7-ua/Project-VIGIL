@@ -1,0 +1,44 @@
+{
+  "title": "Panel",
+  "subtitle": "Resumen del proyecto activo",
+  "empty": "Este proyecto aún no tiene datos. Empieza añadiendo un objetivo o un host.",
+  "addTarget": "Añadir objetivo",
+  "addHost": "Añadir host",
+  "cards": {
+    "targets": "Objetivos",
+    "hosts": "Hosts",
+    "hostsUp": "Hosts activos",
+    "openPorts": "Puertos abiertos",
+    "services": "Servicios",
+    "vulnerabilities": "Vulnerabilidades activas",
+    "findings": "Hallazgos",
+    "evidence": "Evidencias"
+  },
+  "charts": {
+    "severity": "Vulnerabilidades activas por severidad",
+    "findings": "Hallazgos por estado",
+    "services": "Servicios más frecuentes",
+    "noData": "Sin datos"
+  },
+  "recentAssets": "Activos descubiertos recientemente",
+  "recentActivity": "Actividad reciente",
+  "viewAll": "Ver todo",
+  "noAssets": "Aún no hay activos.",
+  "noActivity": "Sin actividad.",
+  "kind": {
+    "host": "Host",
+    "port": "Puerto"
+  },
+  "export": {
+    "title": "Exportar datos",
+    "hint": "Descarga los datos del proyecto. Los archivos adjuntos no se incluyen, solo sus metadatos.",
+    "json": "Proyecto completo (JSON)",
+    "csv": "CSV",
+    "entities": {
+      "hosts": "Hosts",
+      "ports": "Puertos",
+      "vulnerabilities": "Vulnerabilidades",
+      "findings": "Hallazgos"
+    }
+  }
+}

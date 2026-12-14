@@ -178,6 +178,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/projects/{project_id}/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Dashboard */
+        get: operations["dashboard_api_projects__project_id__dashboard_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/projects/{project_id}/evidence/{evidence_id}": {
         parameters: {
             query?: never;
@@ -211,6 +228,40 @@ export interface paths {
          *     response carries a CSP that forbids everything, so even a mislabelled file cannot run.
          */
         get: operations["download_file_api_projects__project_id__evidence__evidence_id__file_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/export.json": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Json */
+        get: operations["export_json_api_projects__project_id__export_json_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/export/{entity}.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Csv */
+        get: operations["export_csv_api_projects__project_id__export__entity__csv_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -427,6 +478,23 @@ export interface paths {
         };
         /** Port History */
         get: operations["port_history_api_projects__project_id__ports__port_id__observations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search */
+        get: operations["search_api_projects__project_id__search_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -674,6 +742,41 @@ export interface components {
             file: string;
             /** Title */
             title: string;
+        };
+        /** Counts */
+        Counts: {
+            /** Evidence */
+            evidence: number;
+            /** Findings */
+            findings: number;
+            /** Hosts */
+            hosts: number;
+            /** Hosts Up */
+            hosts_up: number;
+            /** Open Ports */
+            open_ports: number;
+            /** Services */
+            services: number;
+            /** Targets */
+            targets: number;
+            /** Vulnerabilities */
+            vulnerabilities: number;
+        };
+        /** DashboardOut */
+        DashboardOut: {
+            counts: components["schemas"]["Counts"];
+            /** Findings By Status */
+            findings_by_status: components["schemas"]["NamedCount"][];
+            /** Recent Activity */
+            recent_activity: components["schemas"]["ActivityOut"][];
+            /** Recent Assets */
+            recent_assets: components["schemas"]["RecentAsset"][];
+            /** Top Services */
+            top_services: components["schemas"]["NamedCount"][];
+            /** Vulnerabilities By Severity */
+            vulnerabilities_by_severity: components["schemas"]["NamedCount"][];
+            /** Vulnerabilities By Status */
+            vulnerabilities_by_status: components["schemas"]["NamedCount"][];
         };
         /**
          * EvidenceKind
@@ -986,6 +1089,13 @@ export interface components {
             password: string;
             /** Username */
             username: string;
+        };
+        /** NamedCount */
+        NamedCount: {
+            /** Count */
+            count: number;
+            /** Key */
+            key: string;
         };
         /**
          * NoteCreate
@@ -1384,6 +1494,78 @@ export interface components {
             /** Start Date */
             start_date?: string | null;
             status?: components["schemas"]["ProjectStatus"] | null;
+        };
+        /** RecentAsset */
+        RecentAsset: {
+            /** Detail */
+            detail?: string | null;
+            /**
+             * First Seen At
+             * Format: date-time
+             */
+            first_seen_at: string;
+            /**
+             * Host Id
+             * Format: uuid
+             */
+            host_id: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "host" | "port";
+            /** Label */
+            label: string;
+        };
+        /** SearchGroup */
+        SearchGroup: {
+            /** Items */
+            items: components["schemas"]["SearchHit"][];
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "target" | "host" | "service" | "vulnerability" | "finding" | "note";
+            /** Total */
+            total: number;
+        };
+        /** SearchHit */
+        SearchHit: {
+            /** Detail */
+            detail?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "target" | "host" | "service" | "vulnerability" | "finding" | "note";
+            /** Link Id */
+            link_id?: string | null;
+            /**
+             * Link Kind
+             * @enum {string}
+             */
+            link_kind: "target" | "host" | "vulnerability" | "finding" | "project";
+            /** Severity */
+            severity?: string | null;
+            /** Title */
+            title: string;
+        };
+        /** SearchOut */
+        SearchOut: {
+            /** Groups */
+            groups: components["schemas"]["SearchGroup"][];
+            /** Q */
+            q: string;
         };
         /** ServiceIn */
         ServiceIn: {
@@ -2164,6 +2346,37 @@ export interface operations {
             };
         };
     };
+    dashboard_api_projects__project_id__dashboard_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     delete_evidence_api_projects__project_id__evidence__evidence_id__delete: {
         parameters: {
             query?: never;
@@ -2238,6 +2451,69 @@ export interface operations {
             header?: never;
             path: {
                 evidence_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_json_api_projects__project_id__export_json_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_csv_api_projects__project_id__export__entity__csv_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entity: string;
                 project_id: string;
             };
             cookie?: never;
@@ -3082,6 +3358,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Page_ObservationOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    search_api_projects__project_id__search_get: {
+        parameters: {
+            query: {
+                q: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchOut"];
                 };
             };
             /** @description Validation Error */

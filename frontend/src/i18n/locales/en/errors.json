@@ -52,5 +52,6 @@
   "attachment.empty": "The file is empty.",
   "note.not_found": "The note does not exist.",
   "note.not_author": "Only the author or the project owner can change this note.",
-  "note.single_target": "A note can only refer to one item."
+  "note.single_target": "A note can only refer to one item.",
+  "export.unknown_entity": "The requested export does not exist."
 }

@@ -1,0 +1,17 @@
+{
+  "title": "Búsqueda",
+  "placeholder": "Buscar en el proyecto (pulsa /)",
+  "label": "Buscar en el proyecto",
+  "hint": "Escribe al menos 2 caracteres.",
+  "noResults": "Sin resultados para «{{q}}».",
+  "moreResults": "{{count}} resultados en total",
+  "groups": {
+    "target": "Objetivos",
+    "host": "Hosts",
+    "service": "Servicios",
+    "vulnerability": "Vulnerabilidades",
+    "finding": "Hallazgos",
+    "note": "Notas"
+  },
+  "openProject": "Nota del proyecto"
+}

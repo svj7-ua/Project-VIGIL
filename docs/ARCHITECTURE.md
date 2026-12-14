@@ -31,7 +31,7 @@ React SPA ──HTTP/JSON (cookie session + CSRF header)──▶ FastAPI
 |---|---|
 | `backend/app/core` | settings, DB engine, errors, security primitives, middleware, request deps (`deps.py`), login rate limiter, SPA serving (`spa.py`) |
 | `backend/app/shared` | enums, ORM mixins, input validators (IP/CIDR/domain/URL/CVE/CWE), pagination, persistence helpers |
-| `backend/app/modules/*` | domain modules: `models`, `schemas`, `repository`, `service`, `router`. Implemented: `auth`, `projects`, `targets`, `hosts`, `ports`, plus the `activity`/`audit` writers |
+| `backend/app/modules/*` | domain modules: `models`, `schemas`, `repository`, `service`, `router`. Implemented: `auth`, `projects`, `targets`, `hosts`, `ports`, `vulnerabilities`, `findings`, `evidence`, `notes`, `activity`, `dashboard`, `search`, `export`, plus the `audit` writer |
 | `backend/app/models.py` | imports every model so metadata is complete (Alembic, tests) |
 | `backend/migrations` | Alembic migrations (`0001` = full initial schema) |
 | `backend/tests` | pytest: auth, authorisation, validators, cross-table rules, port history, SPA serving, schema integrity |
@@ -42,7 +42,7 @@ React SPA ──HTTP/JSON (cookie session + CSRF header)──▶ FastAPI
 | Path | Purpose |
 |---|---|
 | `frontend/src/app` | router, session gate, layout, navigation |
-| `frontend/src/features` | one folder per feature: `auth`, `projects`, `hosts`, `ports`, `settings` |
+| `frontend/src/features` | one folder per feature: `auth`, `projects`, `hosts`, `ports`, `vulnerabilities`, `findings`, `activity`, `dashboard`, `search`, `settings` |
 | `frontend/src/components` | reusable UI (`ui/`: Button, Field, Modal, DataTable, Badge...) |
 | `frontend/src/i18n` | i18next setup and `locales/{es-ES,en}/<namespace>.json` |
 | `frontend/src/lib` | API client (CSRF, 401 handling), error translation, formatters, `api-types.ts` generated from the OpenAPI schema (`npm run api:types`) |
@@ -142,11 +142,39 @@ Tracked here so they are handled in the phase that makes them reachable:
 * Notes target at most one entity; only the author or a project owner edits them. The activity log is
   read-only and fed by the services.
 
+## Dashboard, search and export (Phase 4)
+
+* `GET /projects/{id}/dashboard`: counts and groupings computed with `COUNT ... GROUP BY`, always
+  filtered by project (ports and services through their host). "Vulnerabilities" means *active*
+  ones: remediated and false positives are excluded from the totals and the severity chart, and
+  appear only in the per-status breakdown.
+* Charts are plain SVG bars (`components/charts/BarList`), no charting library: three bar charts do
+  not justify a dependency, SVG attributes respect the CSP (no inline styles) and every bar also
+  shows its number. Bars link to lists already filtered (`/vulnerabilities?severity=high`); the
+  lists read their initial filters from the URL (`useInitialParam`).
+* `GET /projects/{id}/search?q=`: case-insensitive substring match (2-100 chars) over targets,
+  hosts, services, vulnerabilities, findings and notes, grouped, at most `limit` hits and the real
+  total per group. LIKE patterns are bound parameters with `%`/`_`/`\` escaped (`escape_like`).
+* Export: `export.json` (whole project, `vigil_export_version: 1`) and
+  `export/{hosts|ports|vulnerabilities|findings}.csv`. Attachment bytes and on-disk keys are never
+  exported, only filename, type, size and SHA-256. CSV is UTF-8 with BOM and neutralises formula
+  injection (cells starting with `= + - @ TAB CR` get a leading `'`). Any project member (viewer
+  included) may export; each export is written to the audit log (`project.exported`).
+* Exports are built in memory: fine for the size of a pentest; switch to streaming if projects grow
+  to hundreds of thousands of rows.
+* The JSON export includes internal user ids (`created_by`, `author_id`, `user_id`) without names.
+* List filters read their initial value from the URL only when the page mounts: following a link to
+  the same route with other parameters does not refresh them (today every link crosses routes).
+* The dashboard's "Services" and "Evidence" cards link to the nearest list (`/ports`, `/findings`),
+  whose totals are ports/findings, not services/evidence.
+* The search has no ranking and no full-text index (LIKE scans). Fine for thousands of rows per
+  project; SQLite FTS5 would be the next step.
+
 ## Roadmap
 
 1. **Foundation** (done): skeleton, schema + migration, i18n infrastructure, tests.
 2. **Core** (done): authentication, layout, projects, targets/hosts, ports/services with history.
 3. **Assessment** (done): vulnerabilities, findings, evidence/attachments, notes, activity timeline.
-4. Dashboard, search/filters, JSON/CSV export.
+4. **Dashboard, search/filters, JSON/CSV export** (done).
 5. Testing and hardening, installation docs.
 6. (Optional, later) desktop packaging with Tauri.

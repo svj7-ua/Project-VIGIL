@@ -5,9 +5,12 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.modules.activity.models import ActivityEvent
+from app.modules.activity.schemas import ActivityOut
+from app.modules.auth.models import User
 
 
 def record(
@@ -51,3 +54,30 @@ def _plain(value: Any) -> Any:
     if isinstance(value, list | tuple | set):
         return [_plain(v) for v in value]
     return getattr(value, "value", None) if hasattr(value, "value") else str(value)
+
+
+def to_out(db: Session, rows: list[ActivityEvent]) -> list[ActivityOut]:
+    """Events with the display name of their author (one query for all of them)."""
+    user_ids = {r.user_id for r in rows if r.user_id}
+    names: dict[uuid.UUID, str] = {}
+    if user_ids:
+        for uid, display, username in db.execute(
+            select(User.id, User.display_name, User.username).where(User.id.in_(user_ids))
+        ):
+            names[uid] = display or username
+    items = []
+    for r in rows:
+        out = ActivityOut.model_validate(r)
+        out.user_name = names.get(r.user_id) if r.user_id else None
+        items.append(out)
+    return items
+
+
+def recent(db: Session, project_id: uuid.UUID, limit: int = 10) -> list[ActivityOut]:
+    stmt = (
+        select(ActivityEvent)
+        .where(ActivityEvent.project_id == project_id)
+        .order_by(ActivityEvent.occurred_at.desc(), ActivityEvent.id)
+        .limit(limit)
+    )
+    return to_out(db, list(db.scalars(stmt)))

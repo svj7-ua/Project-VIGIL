@@ -10,7 +10,7 @@ from app.modules.findings.models import Evidence, finding_vulnerabilities
 from app.modules.hosts.models import Host
 from app.modules.ports.models import Port
 from app.modules.vulnerabilities.models import Vulnerability
-from app.shared.enums import Severity, VulnerabilityStatus
+from app.shared.enums import INACTIVE_VULNERABILITY_STATUSES, Severity, VulnerabilityStatus
 from app.shared.pagination import PageParams
 from app.shared.persistence import escape_like
 
@@ -44,6 +44,7 @@ def search(
     q: str | None,
     severity: Severity | None,
     status: VulnerabilityStatus | None,
+    active: bool,
     host_id: uuid.UUID | None,
     port_id: uuid.UUID | None,
     cve: str | None,
@@ -61,6 +62,8 @@ def search(
         stmt = stmt.where(Vulnerability.severity == severity)
     if status is not None:
         stmt = stmt.where(Vulnerability.status == status)
+    if active:
+        stmt = stmt.where(Vulnerability.status.not_in(INACTIVE_VULNERABILITY_STATUSES))
     if host_id is not None:
         stmt = stmt.where(Vulnerability.host_id == host_id)
     if port_id is not None:

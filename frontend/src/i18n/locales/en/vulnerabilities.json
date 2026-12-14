@@ -33,7 +33,8 @@
       "newest": "Newest",
       "oldest": "Oldest",
       "title": "By title"
-    }
+    },
+    "activeOnly": "Active only (not remediated or false positives)"
   },
   "suggest": "Severity suggested by CVSS: {{severity}}",
   "apply": "Apply",

@@ -59,3 +59,7 @@ export const FINDING_STATUSES: FindingStatus[] = [
   "remediated",
   "false_positive",
 ];
+
+export type Dashboard = S["DashboardOut"];
+export type SearchResult = S["SearchOut"];
+export type SearchHit = S["SearchHit"];

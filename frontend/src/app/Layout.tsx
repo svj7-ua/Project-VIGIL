@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { NavLink, Outlet } from "react-router-dom";
 
 import { ApiStatus } from "../components/ApiStatus";
+import { GlobalSearch } from "../components/GlobalSearch";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { Button } from "../components/ui/Button";
 import { useSession } from "../features/auth/session";
@@ -66,6 +67,7 @@ export function Layout() {
             </select>
           </div>
           <div className="flex items-center gap-4">
+            <GlobalSearch />
             <LanguageSwitcher />
             <span className="text-xs text-muted">
               {t("userMenu.signedInAs", { name: user?.display_name || user?.username })}

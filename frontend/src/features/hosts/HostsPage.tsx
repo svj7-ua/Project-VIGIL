@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useInitialParam } from "../../lib/hooks";
 import { RequireProject } from "../../components/RequireProject";
 import { PageHeader } from "../../components/ui/States";
 import { HostsPanel } from "./HostsPanel";
@@ -10,7 +11,7 @@ type Tab = "hosts" | "scope";
 
 export function HostsPage() {
   const { t } = useTranslation("hosts");
-  const [tab, setTab] = useState<Tab>("hosts");
+  const [tab, setTab] = useState<Tab>(useInitialParam("tab", ["hosts", "scope"] as const) || "hosts");
 
   return (
     <section>

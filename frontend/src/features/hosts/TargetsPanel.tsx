@@ -12,7 +12,7 @@ import { ConfirmDialog } from "../../components/ui/Modal";
 import { Loading, QueryError } from "../../components/ui/States";
 import { api, qs, send } from "../../lib/api";
 import { useErrorText } from "../../lib/errors";
-import { invalidateProjectData, useDebounced } from "../../lib/hooks";
+import { invalidateProjectData, useDebounced, useInitialParam } from "../../lib/hooks";
 import { TARGET_TYPES } from "../../lib/types";
 import type { Page, Target, TargetType } from "../../lib/types";
 import { TargetForm } from "./TargetForm";
@@ -23,7 +23,7 @@ export function TargetsPanel({ projectId, canEdit }: { projectId: string; canEdi
   const { t } = useTranslation(["hosts", "common", "enums"]);
   const errorText = useErrorText();
   const qc = useQueryClient();
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(useInitialParam("q"));
   const [type, setType] = useState<TargetType | "">("");
   const [offset, setOffset] = useState(0);
   const [editing, setEditing] = useState<Target | "new" | null>(null);

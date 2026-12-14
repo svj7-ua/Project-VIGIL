@@ -10,9 +10,9 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy import func, select
 
 from app.core.deps import DbSession
+from app.modules.activity import service as activity_service
 from app.modules.activity.models import ActivityEvent
 from app.modules.activity.schemas import ActivityOut
-from app.modules.auth.models import User
 from app.modules.projects.deps import ProjectReader
 from app.shared.pagination import Page, PageParams, page_params
 
@@ -53,16 +53,5 @@ def list_activity(
             .offset(page.offset)
         )
     )
-    user_ids = {r.user_id for r in rows if r.user_id}
-    names: dict[uuid.UUID, str] = {}
-    if user_ids:
-        for uid, display, username in db.execute(
-            select(User.id, User.display_name, User.username).where(User.id.in_(user_ids))
-        ):
-            names[uid] = display or username
-    items = []
-    for r in rows:
-        out = ActivityOut.model_validate(r)
-        out.user_name = names.get(r.user_id) if r.user_id else None
-        items.append(out)
+    items = activity_service.to_out(db, rows)
     return Page[ActivityOut](items=items, total=total, limit=page.limit, offset=page.offset)

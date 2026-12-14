@@ -6,6 +6,8 @@ import enEvidence from "./locales/en/evidence.json";
 import enFindings from "./locales/en/findings.json";
 import enNotes from "./locales/en/notes.json";
 import enVulnerabilities from "./locales/en/vulnerabilities.json";
+import enDashboard from "./locales/en/dashboard.json";
+import enSearch from "./locales/en/search.json";
 import enAuth from "./locales/en/auth.json";
 import enCommon from "./locales/en/common.json";
 import enEnums from "./locales/en/enums.json";
@@ -21,6 +23,8 @@ import esEvidence from "./locales/es-ES/evidence.json";
 import esFindings from "./locales/es-ES/findings.json";
 import esNotes from "./locales/es-ES/notes.json";
 import esVulnerabilities from "./locales/es-ES/vulnerabilities.json";
+import esDashboard from "./locales/es-ES/dashboard.json";
+import esSearch from "./locales/es-ES/search.json";
 import esAuth from "./locales/es-ES/auth.json";
 import esCommon from "./locales/es-ES/common.json";
 import esEnums from "./locales/es-ES/enums.json";
@@ -49,6 +53,8 @@ export const resources = {
     hosts: esHosts,
     ports: esPorts,
     settings: esSettings,
+    dashboard: esDashboard,
+    search: esSearch,
     activity: esActivity,
     evidence: esEvidence,
     findings: esFindings,
@@ -66,6 +72,8 @@ export const resources = {
     hosts: enHosts,
     ports: enPorts,
     settings: enSettings,
+    dashboard: enDashboard,
+    search: enSearch,
     activity: enActivity,
     evidence: enEvidence,
     findings: enFindings,

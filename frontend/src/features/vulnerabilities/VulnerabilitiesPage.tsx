@@ -9,11 +9,11 @@ import { EnumBadge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import { DataTable, Pagination } from "../../components/ui/DataTable";
 import type { Column } from "../../components/ui/DataTable";
-import { Input, Select } from "../../components/ui/Field";
+import { Checkbox, Input, Select } from "../../components/ui/Field";
 import { Loading, PageHeader, QueryError } from "../../components/ui/States";
 import { api, qs } from "../../lib/api";
 import { formatDate } from "../../lib/format";
-import { useDebounced } from "../../lib/hooks";
+import { useDebounced, useInitialParam } from "../../lib/hooks";
 import { SEVERITIES, VULNERABILITY_STATUSES } from "../../lib/types";
 import type { Page, Severity, Vulnerability, VulnerabilityStatus } from "../../lib/types";
 import { VulnerabilityForm } from "./VulnerabilityForm";
@@ -28,21 +28,22 @@ export function vulnerabilityAsset(v: Vulnerability): string {
 function List({ projectId, canEdit }: { projectId: string; canEdit: boolean }) {
   const { t } = useTranslation(["vulnerabilities", "common", "enums"]);
   const navigate = useNavigate();
-  const [q, setQ] = useState("");
-  const [severity, setSeverity] = useState<Severity | "">("");
-  const [status, setStatus] = useState<VulnerabilityStatus | "">("");
+  const [q, setQ] = useState(useInitialParam("q"));
+  const [severity, setSeverity] = useState<Severity | "">(useInitialParam("severity", SEVERITIES));
+  const [status, setStatus] = useState<VulnerabilityStatus | "">(useInitialParam("status", VULNERABILITY_STATUSES));
   const [hostId, setHostId] = useState("");
   const [sort, setSort] = useState<(typeof SORTS)[number]>("severity");
+  const [active, setActive] = useState(useInitialParam("active") === "true");
   const [offset, setOffset] = useState(0);
   const [creating, setCreating] = useState(false);
   const search = useDebounced(q);
   const hosts = useProjectHosts(projectId);
 
   const query = useQuery({
-    queryKey: ["vulnerabilities", projectId, search, severity, status, hostId, sort, offset],
+    queryKey: ["vulnerabilities", projectId, search, severity, status, hostId, active, sort, offset],
     queryFn: () =>
       api<Page<Vulnerability>>(
-        `/projects/${projectId}/vulnerabilities${qs({ q: search, severity, status, host_id: hostId, sort, limit: LIMIT, offset })}`,
+        `/projects/${projectId}/vulnerabilities${qs({ q: search, severity, status, host_id: hostId, active: active || undefined, sort, limit: LIMIT, offset })}`,
       ),
   });
   const reset = () => setOffset(0);
@@ -101,6 +102,15 @@ function List({ projectId, canEdit }: { projectId: string; canEdit: boolean }) {
             <option key={s} value={s}>{t(`vulnerabilities:filters.sortOptions.${s}`)}</option>
           ))}
         </Select>
+        <Checkbox
+          id="f-active"
+          label={t("vulnerabilities:filters.activeOnly")}
+          checked={active}
+          onChange={(e) => {
+            setActive(e.target.checked);
+            reset();
+          }}
+        />
         {canEdit && (
           <Button variant="primary" className="ml-auto" onClick={() => setCreating(true)}>
             {t("vulnerabilities:new")}

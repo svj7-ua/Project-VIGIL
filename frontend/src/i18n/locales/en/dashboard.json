@@ -1,0 +1,44 @@
+{
+  "title": "Dashboard",
+  "subtitle": "Overview of the active project",
+  "empty": "This project has no data yet. Start by adding a target or a host.",
+  "addTarget": "Add target",
+  "addHost": "Add host",
+  "cards": {
+    "targets": "Targets",
+    "hosts": "Hosts",
+    "hostsUp": "Hosts up",
+    "openPorts": "Open ports",
+    "services": "Services",
+    "vulnerabilities": "Active vulnerabilities",
+    "findings": "Findings",
+    "evidence": "Evidence"
+  },
+  "charts": {
+    "severity": "Active vulnerabilities by severity",
+    "findings": "Findings by status",
+    "services": "Most common services",
+    "noData": "No data"
+  },
+  "recentAssets": "Recently discovered assets",
+  "recentActivity": "Recent activity",
+  "viewAll": "View all",
+  "noAssets": "No assets yet.",
+  "noActivity": "No activity.",
+  "kind": {
+    "host": "Host",
+    "port": "Port"
+  },
+  "export": {
+    "title": "Export data",
+    "hint": "Download the project's data. Attached files are not included, only their metadata.",
+    "json": "Whole project (JSON)",
+    "csv": "CSV",
+    "entities": {
+      "hosts": "Hosts",
+      "ports": "Ports",
+      "vulnerabilities": "Vulnerabilities",
+      "findings": "Findings"
+    }
+  }
+}
