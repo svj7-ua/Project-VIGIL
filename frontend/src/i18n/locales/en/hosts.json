@@ -63,8 +63,6 @@
     "button": "Import Nmap",
     "title": "Import Nmap result",
     "intro": "Upload the XML result of an Nmap scan (one or several IPs). Hosts, ports and services are added or updated without overwriting what you wrote by hand, and every port gets an \"Imported\" entry in its history.",
-    "exampleFile": "output.xml",
-    "exampleTarget": "target",
     "file": "Nmap XML file",
     "neverRuns": "VIGIL does not run Nmap or scan anything: it only reads the file you upload.",
     "analyse": "Analyse",
@@ -103,6 +101,77 @@
       "portsUpdated_other": "{{count}} ports updated",
       "portsUnchanged_one": "{{count}} port unchanged (observation added)",
       "portsUnchanged_other": "{{count}} ports unchanged (observations added)"
+    },
+    "help": {
+      "title": "How do I generate the XML?",
+      "intro": "Commands from the Service Enumeration course notes, adapted to VIGIL: the only difference is that they save the result as XML (-oX or -oA), the only format VIGIL can read (-oN and -oG do not work). Replace <IP>, <nombre>… with your values and run them yourself in your terminal: VIGIL does not run them. Then upload the .xml file.",
+      "warning": "Only scan systems you are authorised to audit. sudo is needed for the SYN scan (-sS) and OS detection. -T5 only in a lab.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "presets": {
+        "lab": {
+          "title": "Lab: a single pass",
+          "when": "For practice machines (CTFs, labs). Scans all ports, shows only open ones and detects versions and scripts in one go.",
+          "steps": {
+            "scan": "Full scan of one IP"
+          },
+          "hint": "In the notes the command ends with -oN <nombre> (text). Here it is -oX: the one VIGIL imports."
+        },
+        "real": {
+          "title": "Real environment: two passes",
+          "when": "Two passes make less noise and take less time: 1) all ports and no versions; 2) only the open ports, with -sCV.",
+          "steps": {
+            "pass1": "Pass 1: find the open ports (saves all three formats)",
+            "extract": "Between passes: pull the open ports out of the .gnmap (kept in the ports variable)",
+            "pass2": "Pass 2: versions and scripts on those ports only"
+          },
+          "hint": "Import the .xml of pass 2 into VIGIL (it has the services). The one from pass 1 works too, without versions."
+        },
+        "udp": {
+          "title": "UDP scan",
+          "when": "UDP is slower and less reliable than TCP, so it is limited to the most common ports.",
+          "steps": {
+            "scan": "UDP: the 1000 most common ports"
+          }
+        },
+        "multi": {
+          "title": "Several IPs from a list",
+          "when": "Create an ips.txt file with one IP per line (1.1.1.1, 2.2.2.2, 3.3.3.3…) and pass it with -iL. One XML with several IPs is imported at once and you can pick which ones.",
+          "steps": {
+            "scan": "Full scan of a list of IPs"
+          }
+        },
+        "discovery": {
+          "title": "Discover machines on a network",
+          "when": "Before looking at ports: which machines are up in a range. VIGIL imports them as hosts without ports.",
+          "steps": {
+            "scan": "Host discovery on a range"
+          },
+          "hint": "The notes also use netdiscover, but it does not produce XML and cannot be imported."
+        }
+      },
+      "flags": {
+        "allPorts": "Full port range (1–65535). By default Nmap only checks the 1000 most common.",
+        "open": "Show only open ports.",
+        "sSCV": "Three options together: -sS (SYN \"stealth\" scan: does not complete the connection), -sC (default NSE scripts) and -sV (detect the service and its version).",
+        "sCV": "-sC (default NSE scripts) and -sV (service version) together.",
+        "sS": "SYN (stealth) scan: sends SYN and does not complete the connection. Needs sudo.",
+        "sUCV": "-sU (UDP scan) plus -sC (scripts) and -sV (versions).",
+        "vvv": "Triple verbose: shows real-time information in the terminal.",
+        "n": "Skip DNS name resolution: faster and no DNS queries.",
+        "Pn": "Treat every host as up: skips the initial ping.",
+        "T5": "Aggressiveness template (0 to 5). T5 is the fastest and noisiest: lab only.",
+        "oX": "Save the result as XML, the format VIGIL imports.",
+        "oA": "Save the result in three formats at once: normal (.nmap), grepable (.gnmap) and XML (.xml).",
+        "maxRetries": "Maximum retries per port: if it does not answer after 2 attempts it is counted as closed and Nmap moves on.",
+        "minRate": "Minimum packets per second Nmap will send.",
+        "pList": "Scan only the ports in the ports variable (the open ones from pass 1).",
+        "grepPorts": "Pull the port numbers followed by /open out of the .gnmap.",
+        "pasteJoin": "Join the ports on a single line separated by commas (22,80,443).",
+        "topPorts": "Scan only the N most common ports (here 1000).",
+        "iL": "Read the targets from a file (one IP per line).",
+        "sn": "Host discovery only (ping scan): does not scan ports."
+      }
     }
   }
 }

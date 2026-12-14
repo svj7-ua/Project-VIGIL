@@ -74,4 +74,16 @@ describe("NmapImportDialog", () => {
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("No parece un resultado XML de Nmap"));
     expect(screen.getByRole("button", { name: "Analizar" })).toBeInTheDocument(); // can try another file
   });
+
+  it("shows the course commands, saving XML, with every flag explained", async () => {
+    mockApi({});
+    renderWithProviders(<NmapImportDialog projectId="p1" onClose={() => {}} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByText("Laboratorio: una sola pasada"));
+    expect(screen.getByText("sudo nmap <IP> -p- --open -sSCV -vvv -n -Pn -T5 -oX <nombre>")).toBeInTheDocument();
+    expect(screen.getAllByText(/Triple verbose/).length).toBeGreaterThan(0);
+    await user.click(screen.getByText("Entorno real: dos pasadas"));
+    expect(screen.getByText(/--max-retries 2 --min-rate 2000/)).toBeInTheDocument();
+    expect(screen.getByText("ports=$(grep -oP '\\d+(?=/open)' <salida>.gnmap | paste -sd,)")).toBeInTheDocument();
+  });
 });

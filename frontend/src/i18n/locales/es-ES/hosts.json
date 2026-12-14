@@ -63,8 +63,6 @@
     "button": "Importar Nmap",
     "title": "Importar resultado de Nmap",
     "intro": "Sube el resultado XML de un escaneo de Nmap (una o varias IP). Los hosts, puertos y servicios se añaden o actualizan sin pisar lo que escribiste a mano, y cada puerto queda en su historial como «Importado».",
-    "exampleFile": "salida.xml",
-    "exampleTarget": "objetivo",
     "file": "Archivo XML de Nmap",
     "neverRuns": "VIGIL no ejecuta Nmap ni escanea nada: solo lee el archivo que subes.",
     "analyse": "Analizar",
@@ -103,6 +101,77 @@
       "portsUpdated_other": "{{count}} puertos actualizados",
       "portsUnchanged_one": "{{count}} puerto sin cambios (observación añadida)",
       "portsUnchanged_other": "{{count}} puertos sin cambios (observación añadida)"
+    },
+    "help": {
+      "title": "¿Cómo genero el XML?",
+      "intro": "Comandos de los apuntes de Enumeración de Servicios, adaptados a VIGIL: la única diferencia es que guardan el resultado en XML (-oX o -oA), el único formato que VIGIL sabe leer (-oN y -oG no sirven). Sustituye <IP>, <nombre>… por tus valores y ejecútalos tú en tu terminal: VIGIL no los lanza. Sube después el archivo .xml.",
+      "warning": "Escanea solo sistemas que estés autorizado a auditar. sudo hace falta para el escaneo SYN (-sS) y la detección de SO. -T5 solo en laboratorio.",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "presets": {
+        "lab": {
+          "title": "Laboratorio: una sola pasada",
+          "when": "Para máquinas de práctica (CTF, laboratorios). Escanea todos los puertos, muestra solo los abiertos y detecta versiones y scripts de una vez.",
+          "steps": {
+            "scan": "Escaneo completo de una IP"
+          },
+          "hint": "En los apuntes el comando termina en -oN <nombre> (texto). Aquí es -oX: es el que importa VIGIL."
+        },
+        "real": {
+          "title": "Entorno real: dos pasadas",
+          "when": "Se hacen dos pasadas para hacer menos ruido y tardar menos: 1) todos los puertos y sin versiones; 2) solo los puertos abiertos y con -sCV.",
+          "steps": {
+            "pass1": "Pasada 1: descubrir los puertos abiertos (guarda los tres formatos)",
+            "extract": "Entre pasadas: sacar los puertos abiertos del .gnmap (queda en la variable ports)",
+            "pass2": "Pasada 2: versiones y scripts solo en esos puertos"
+          },
+          "hint": "Importa en VIGIL el .xml de la pasada 2 (trae los servicios). El de la pasada 1 también vale, pero sin versiones."
+        },
+        "udp": {
+          "title": "Escaneo UDP",
+          "when": "UDP es más lento y menos fiable que TCP, por eso se limita a los puertos más comunes.",
+          "steps": {
+            "scan": "UDP: los 1000 puertos más comunes"
+          }
+        },
+        "multi": {
+          "title": "Varias IP desde una lista",
+          "when": "Crea un archivo ips.txt con una IP por línea (1.1.1.1, 2.2.2.2, 3.3.3.3…) y pásalo con -iL. Un solo XML con varias IP se importa de una vez y podrás elegir cuáles.",
+          "steps": {
+            "scan": "Escaneo completo de una lista de IP"
+          }
+        },
+        "discovery": {
+          "title": "Descubrir máquinas de una red",
+          "when": "Antes de mirar puertos: qué máquinas están encendidas en un rango. VIGIL las importa como hosts sin puertos.",
+          "steps": {
+            "scan": "Descubrimiento de hosts en un rango"
+          },
+          "hint": "En los apuntes también se usa netdiscover, pero no genera XML y no se puede importar."
+        }
+      },
+      "flags": {
+        "allPorts": "Rango completo de puertos (1–65535). Por defecto Nmap solo mira los 1000 más comunes.",
+        "open": "Muestra solo los puertos abiertos.",
+        "sSCV": "Tres opciones juntas: -sS (escaneo SYN, «sigiloso»: no completa la conexión), -sC (scripts NSE por defecto) y -sV (detecta el servicio y su versión).",
+        "sCV": "-sC (scripts NSE por defecto) y -sV (versión del servicio) juntas.",
+        "sS": "Escaneo SYN (sigiloso): envía SYN y no completa la conexión. Necesita sudo.",
+        "sUCV": "-sU (escaneo UDP) más -sC (scripts) y -sV (versiones).",
+        "vvv": "Triple verbose: muestra información en tiempo real por la terminal.",
+        "n": "No resuelve nombres DNS: más rápido y sin consultas DNS.",
+        "Pn": "Trata todos los hosts como activos: se salta el ping previo.",
+        "T5": "Plantilla de agresividad (de 0 a 5). T5 es la más rápida y ruidosa: solo en laboratorio.",
+        "oX": "Guarda el resultado en XML, el formato que importa VIGIL.",
+        "oA": "Guarda el resultado en tres formatos a la vez: normal (.nmap), grepeable (.gnmap) y XML (.xml).",
+        "maxRetries": "Máximo de reintentos por puerto: si no responde tras 2 intentos, lo da por cerrado y sigue.",
+        "minRate": "Mínimo de paquetes por segundo que enviará Nmap.",
+        "pList": "Escanea solo los puertos de la variable ports (los abiertos de la pasada 1).",
+        "grepPorts": "Extrae del .gnmap los números de puerto seguidos de /open.",
+        "pasteJoin": "Une los puertos en una sola línea separados por comas (22,80,443).",
+        "topPorts": "Escanea solo los N puertos más comunes (aquí 1000).",
+        "iL": "Lee los objetivos de un archivo (una IP por línea).",
+        "sn": "Solo descubrimiento de hosts (ping scan): no escanea puertos."
+      }
     }
   }
 }

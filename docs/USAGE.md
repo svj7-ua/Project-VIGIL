@@ -16,7 +16,7 @@ Switch language (Español de España / English) from the top bar. / Cambia el id
 2. **Targets and hosts / Objetivos y hosts** — *Authorised scope* holds IPs, domains, CIDR ranges and
    URLs, marked in or out of scope. Hosts are the machines you discover; open a host to add its ports.
    **Importing an Nmap scan / Importar un escaneo de Nmap**: run Nmap yourself with XML output
-   (`nmap -sV -O -oX salida.xml <objetivo>`) and use **Import Nmap** on the Hosts tab. The XML may hold
+   and use **Import Nmap** on the Hosts tab. The dialog lists the commands from the course notes (lab, real environment in two passes, UDP, list of IPs, network discovery), adapted to save XML (`-oX`/`-oA`), with every flag explained and a copy button; VIGIL never runs them. The XML may hold
    one or many IPs. Step 1 *Analyse* shows, per host, what is new or changed and warns about IPs outside
    your authorised scope (nothing is saved); step 2 imports the hosts you tick, all or nothing. Existing
    hosts and ports are updated without touching what you wrote by hand (names, tags, notes, references,

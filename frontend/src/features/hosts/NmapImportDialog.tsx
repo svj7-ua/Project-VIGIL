@@ -9,6 +9,7 @@ import { Modal } from "../../components/ui/Modal";
 import { upload } from "../../lib/api";
 import { useErrorText } from "../../lib/errors";
 import { invalidateProjectData } from "../../lib/hooks";
+import { NmapCommandsHelp } from "./NmapCommandsHelp";
 import type { components } from "../../lib/api-types";
 
 type Preview = components["schemas"]["PreviewOut"];
@@ -96,9 +97,7 @@ export function NmapImportDialog({ projectId, onClose }: { projectId: string; on
             }}
           >
             <p className="text-sm text-muted">{t("hosts:nmap.intro")}</p>
-            <p className="rounded border border-border bg-surface-2 px-2 py-1 font-mono text-xs">
-              nmap -sV -O -oX {t("hosts:nmap.exampleFile")} &lt;{t("hosts:nmap.exampleTarget")}&gt;
-            </p>
+            <NmapCommandsHelp />
             <div>
               <label htmlFor="nmap-file" className="mb-1 block text-xs font-medium text-muted">
                 {t("hosts:nmap.file")}
