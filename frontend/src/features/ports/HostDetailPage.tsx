@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
+import { NotesPanel } from "../../components/NotesPanel";
 import { RequireProject } from "../../components/RequireProject";
 import { Alert } from "../../components/ui/Alert";
 import { Badge, EnumBadge } from "../../components/ui/Badge";
@@ -168,6 +169,10 @@ function HostDetail({ project, hostId }: { project: Project; hostId: string }) {
       ) : (
         <DataTable columns={columns} rows={ports.data} rowKey={(p) => p.id} caption={t("ports:title")} empty={t("ports:emptyHost")} />
       )}
+
+      <div className="mt-8">
+        <NotesPanel projectId={project.id} target={{ host_id: hostId }} canWrite={canEdit} />
+      </div>
 
       {editingHost && <HostForm projectId={project.id} host={h} onClose={() => setEditingHost(false)} />}
       {portForm && (

@@ -31,5 +31,27 @@
   "source": {
     "manual": "Manual",
     "import": "Importado"
+  },
+  "severity": {
+    "critical": "Crítica",
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Baja",
+    "info": "Informativa"
+  },
+  "vulnerabilityStatus": {
+    "open": "Abierta",
+    "confirmed": "Confirmada",
+    "accepted_risk": "Riesgo aceptado",
+    "remediated": "Remediada",
+    "false_positive": "Falso positivo"
+  },
+  "findingStatus": {
+    "draft": "Borrador",
+    "open": "Abierto",
+    "confirmed": "Confirmado",
+    "accepted_risk": "Riesgo aceptado",
+    "remediated": "Remediado",
+    "false_positive": "Falso positivo"
   }
 }

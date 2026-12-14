@@ -13,6 +13,17 @@ export type Port = S["PortOut"];
 export type ProjectPort = S["ProjectPortOut"];
 export type Service = S["ServiceOut"];
 export type Observation = S["ObservationOut"];
+export type Vulnerability = S["VulnerabilityOut"];
+export type VulnerabilityRef = S["VulnerabilityRef"];
+export type Finding = S["FindingOut"];
+export type FindingAsset = S["AssetOut"];
+export type Evidence = S["EvidenceOut"];
+export type Note = S["NoteOut"];
+export type Activity = S["ActivityOut"];
+
+export type Severity = Vulnerability["severity"];
+export type VulnerabilityStatus = Vulnerability["status"];
+export type FindingStatus = Finding["status"];
 
 export type ProjectStatus = Project["status"];
 export type TargetType = Target["type"];
@@ -32,3 +43,19 @@ export const TARGET_TYPES: TargetType[] = ["ipv4", "ipv6", "domain", "hostname",
 export const HOST_STATUSES: HostStatus[] = ["up", "down", "unknown"];
 export const PORT_STATES: PortState[] = ["open", "closed", "filtered", "unknown"];
 export const PORT_PROTOCOLS: PortProtocol[] = ["tcp", "udp"];
+export const SEVERITIES: Severity[] = ["critical", "high", "medium", "low", "info"];
+export const VULNERABILITY_STATUSES: VulnerabilityStatus[] = [
+  "open",
+  "confirmed",
+  "accepted_risk",
+  "remediated",
+  "false_positive",
+];
+export const FINDING_STATUSES: FindingStatus[] = [
+  "draft",
+  "open",
+  "confirmed",
+  "accepted_risk",
+  "remediated",
+  "false_positive",
+];

@@ -7,6 +7,8 @@ from dataclasses import dataclass
 
 from sqlalchemy.orm import Session
 
+from app.core import storage
+from app.core.config import Settings
 from app.core.errors import ForbiddenError, NotFoundError, ValidationFailedError
 from app.modules.activity import service as activity
 from app.modules.audit import service as audit
@@ -109,7 +111,14 @@ def update_project(db: Session, ctx: ProjectContext, data: ProjectUpdate) -> Pro
     return to_out(project, ctx.role)
 
 
-def delete_project(db: Session, ctx: ProjectContext, *, ip: str | None, ua: str | None) -> None:
+def delete_project(
+    db: Session,
+    ctx: ProjectContext,
+    settings: Settings,
+    *,
+    ip: str | None,
+    ua: str | None,
+) -> None:
     """Hard delete (cascades to everything in the project). Owner only; audited."""
     audit.log(
         db,
@@ -120,4 +129,6 @@ def delete_project(db: Session, ctx: ProjectContext, *, ip: str | None, ua: str 
         project_id=str(ctx.project.id),
         name=ctx.project.name,
     )
+    # The rows cascade; the files do not: remove the project's folder once the delete commits.
+    storage.schedule_delete(db, storage.project_dir(settings.attachments_dir, ctx.project.id))
     repo.delete(db, ctx.project)

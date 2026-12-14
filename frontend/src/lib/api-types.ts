@@ -161,6 +161,136 @@ export interface paths {
         patch: operations["update_project_api_projects__project_id__patch"];
         trace?: never;
     };
+    "/api/projects/{project_id}/activity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Activity */
+        get: operations["list_activity_api_projects__project_id__activity_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/evidence/{evidence_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Evidence */
+        delete: operations["delete_evidence_api_projects__project_id__evidence__evidence_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Evidence */
+        patch: operations["update_evidence_api_projects__project_id__evidence__evidence_id__patch"];
+        trace?: never;
+    };
+    "/api/projects/{project_id}/evidence/{evidence_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download File
+         * @description Always a download, except verified raster images when ``inline`` is requested.
+         *
+         *     The content type comes from our own sniffing at upload time, never from the client, and the
+         *     response carries a CSP that forbids everything, so even a mislabelled file cannot run.
+         */
+        get: operations["download_file_api_projects__project_id__evidence__evidence_id__file_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/findings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Findings */
+        get: operations["list_findings_api_projects__project_id__findings_get"];
+        put?: never;
+        /** Create Finding */
+        post: operations["create_finding_api_projects__project_id__findings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/findings/{finding_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Finding */
+        get: operations["get_finding_api_projects__project_id__findings__finding_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Finding */
+        delete: operations["delete_finding_api_projects__project_id__findings__finding_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Finding */
+        patch: operations["update_finding_api_projects__project_id__findings__finding_id__patch"];
+        trace?: never;
+    };
+    "/api/projects/{project_id}/findings/{finding_id}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Finding Evidence */
+        get: operations["list_finding_evidence_api_projects__project_id__findings__finding_id__evidence_get"];
+        put?: never;
+        /** Add Finding Text */
+        post: operations["add_finding_text_api_projects__project_id__findings__finding_id__evidence_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/findings/{finding_id}/evidence/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Finding File */
+        post: operations["add_finding_file_api_projects__project_id__findings__finding_id__evidence_file_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/projects/{project_id}/hosts": {
         parameters: {
             query?: never;
@@ -214,6 +344,42 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Notes */
+        get: operations["list_notes_api_projects__project_id__notes_get"];
+        put?: never;
+        /** Create Note */
+        post: operations["create_note_api_projects__project_id__notes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/notes/{note_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Note */
+        delete: operations["delete_note_api_projects__project_id__notes__note_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Note */
+        patch: operations["update_note_api_projects__project_id__notes__note_id__patch"];
         trace?: never;
     };
     "/api/projects/{project_id}/ports": {
@@ -323,14 +489,360 @@ export interface paths {
         patch: operations["update_target_api_projects__project_id__targets__target_id__patch"];
         trace?: never;
     };
+    "/api/projects/{project_id}/vulnerabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Vulnerabilities */
+        get: operations["list_vulnerabilities_api_projects__project_id__vulnerabilities_get"];
+        put?: never;
+        /** Create Vulnerability */
+        post: operations["create_vulnerability_api_projects__project_id__vulnerabilities_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/vulnerabilities/{vuln_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Vulnerability */
+        get: operations["get_vulnerability_api_projects__project_id__vulnerabilities__vuln_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Vulnerability */
+        delete: operations["delete_vulnerability_api_projects__project_id__vulnerabilities__vuln_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Vulnerability */
+        patch: operations["update_vulnerability_api_projects__project_id__vulnerabilities__vuln_id__patch"];
+        trace?: never;
+    };
+    "/api/projects/{project_id}/vulnerabilities/{vuln_id}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Vulnerability Evidence */
+        get: operations["list_vulnerability_evidence_api_projects__project_id__vulnerabilities__vuln_id__evidence_get"];
+        put?: never;
+        /** Add Vulnerability Text */
+        post: operations["add_vulnerability_text_api_projects__project_id__vulnerabilities__vuln_id__evidence_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/vulnerabilities/{vuln_id}/evidence/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Vulnerability File */
+        post: operations["add_vulnerability_file_api_projects__project_id__vulnerabilities__vuln_id__evidence_file_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ActivityOut */
+        ActivityOut: {
+            /** Action */
+            action: string;
+            /** Changes */
+            changes: {
+                [key: string]: unknown;
+            };
+            /** Entity Id */
+            entity_id: string | null;
+            /** Entity Type */
+            entity_type: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            /** Summary */
+            summary: string | null;
+            /** User Id */
+            user_id: string | null;
+            /** User Name */
+            user_name?: string | null;
+        };
+        /** AssetOut */
+        AssetOut: {
+            /**
+             * Host Id
+             * Format: uuid
+             */
+            host_id: string;
+            /** Host Ip Address */
+            host_ip_address: string | null;
+            /** Host Name */
+            host_name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Port Id */
+            port_id: string | null;
+            /** Port Number */
+            port_number: number | null;
+            port_protocol: components["schemas"]["PortProtocol"] | null;
+        };
+        /**
+         * AssetRef
+         * @description An affected asset: a whole host (``port_id`` omitted) or one of its ports.
+         */
+        AssetRef: {
+            /**
+             * Host Id
+             * Format: uuid
+             */
+            host_id: string;
+            /** Port Id */
+            port_id?: string | null;
+        };
+        /** AttachmentOut */
+        AttachmentOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Mime Type */
+            mime_type: string;
+            /** Original Filename */
+            original_filename: string;
+            /**
+             * Previewable
+             * @default false
+             */
+            previewable: boolean;
+            /** Sha256 */
+            sha256: string;
+            /** Size Bytes */
+            size_bytes: number;
+        };
         /** AuthStatus */
         AuthStatus: {
             /** Setup Required */
             setup_required: boolean;
+        };
+        /** Body_add_finding_file_api_projects__project_id__findings__finding_id__evidence_file_post */
+        Body_add_finding_file_api_projects__project_id__findings__finding_id__evidence_file_post: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+            /** Title */
+            title: string;
+        };
+        /** Body_add_vulnerability_file_api_projects__project_id__vulnerabilities__vuln_id__evidence_file_post */
+        Body_add_vulnerability_file_api_projects__project_id__vulnerabilities__vuln_id__evidence_file_post: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+            /** Title */
+            title: string;
+        };
+        /**
+         * EvidenceKind
+         * @enum {string}
+         */
+        EvidenceKind: "text" | "image" | "file";
+        /** EvidenceOut */
+        EvidenceOut: {
+            attachment?: components["schemas"]["AttachmentOut"] | null;
+            /** Content */
+            content: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Finding Id */
+            finding_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["EvidenceKind"];
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Title */
+            title: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Vulnerability Id */
+            vulnerability_id: string | null;
+        };
+        /** EvidenceUpdate */
+        EvidenceUpdate: {
+            /** Content */
+            content?: string | null;
+            /** Title */
+            title?: string | null;
+        };
+        /** FindingCreate */
+        FindingCreate: {
+            /** Assets */
+            assets?: components["schemas"]["AssetRef"][];
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Impact
+             * @default
+             */
+            impact: string;
+            /** References */
+            references?: string[];
+            /**
+             * Remediation
+             * @default
+             */
+            remediation: string;
+            /**
+             * Reproduction Steps
+             * @default
+             */
+            reproduction_steps: string;
+            severity: components["schemas"]["Severity"];
+            /** @default draft */
+            status: components["schemas"]["FindingStatus"];
+            /**
+             * Technical Details
+             * @default
+             */
+            technical_details: string;
+            /** Title */
+            title: string;
+            /** Vulnerability Ids */
+            vulnerability_ids?: string[];
+        };
+        /** FindingOut */
+        FindingOut: {
+            /**
+             * Assets
+             * @default []
+             */
+            assets: components["schemas"]["AssetOut"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Description */
+            description: string;
+            /**
+             * Evidence Count
+             * @default 0
+             */
+            evidence_count: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Impact */
+            impact: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** References */
+            references: string[];
+            /** Remediation */
+            remediation: string;
+            /** Reproduction Steps */
+            reproduction_steps: string;
+            severity: components["schemas"]["Severity"];
+            status: components["schemas"]["FindingStatus"];
+            /** Technical Details */
+            technical_details: string;
+            /** Title */
+            title: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /**
+             * Vulnerabilities
+             * @default []
+             */
+            vulnerabilities: components["schemas"]["VulnerabilityRef"][];
+        };
+        /**
+         * FindingStatus
+         * @enum {string}
+         */
+        FindingStatus: "draft" | "open" | "confirmed" | "accepted_risk" | "remediated" | "false_positive";
+        /**
+         * FindingUpdate
+         * @description ``assets`` / ``vulnerability_ids`` replace the whole set when sent; omitted = unchanged.
+         */
+        FindingUpdate: {
+            /** Assets */
+            assets?: components["schemas"]["AssetRef"][] | null;
+            /** Description */
+            description?: string | null;
+            /** Impact */
+            impact?: string | null;
+            /** References */
+            references?: string[] | null;
+            /** Remediation */
+            remediation?: string | null;
+            /** Reproduction Steps */
+            reproduction_steps?: string | null;
+            severity?: components["schemas"]["Severity"] | null;
+            status?: components["schemas"]["FindingStatus"] | null;
+            /** Technical Details */
+            technical_details?: string | null;
+            /** Title */
+            title?: string | null;
+            /** Vulnerability Ids */
+            vulnerability_ids?: string[] | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -475,6 +987,69 @@ export interface components {
             /** Username */
             username: string;
         };
+        /**
+         * NoteCreate
+         * @description At most one target; none means a project-level note.
+         */
+        NoteCreate: {
+            /** Body */
+            body: string;
+            /** Finding Id */
+            finding_id?: string | null;
+            /** Host Id */
+            host_id?: string | null;
+            /** Port Id */
+            port_id?: string | null;
+            /** Vulnerability Id */
+            vulnerability_id?: string | null;
+        };
+        /** NoteOut */
+        NoteOut: {
+            /** Author Id */
+            author_id: string | null;
+            /** Author Name */
+            author_name?: string | null;
+            /** Body */
+            body: string;
+            /**
+             * Can Edit
+             * @default false
+             */
+            can_edit: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Finding Id */
+            finding_id: string | null;
+            /** Host Id */
+            host_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Port Id */
+            port_id: string | null;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Vulnerability Id */
+            vulnerability_id: string | null;
+        };
+        /** NoteUpdate */
+        NoteUpdate: {
+            /** Body */
+            body: string;
+        };
         /** ObservationOut */
         ObservationOut: {
             /** Banner */
@@ -508,10 +1083,43 @@ export interface components {
          * @enum {string}
          */
         ObservationSource: "manual" | "import";
+        /** Page[ActivityOut] */
+        Page_ActivityOut_: {
+            /** Items */
+            items: components["schemas"]["ActivityOut"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
+        /** Page[FindingOut] */
+        Page_FindingOut_: {
+            /** Items */
+            items: components["schemas"]["FindingOut"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
         /** Page[HostOut] */
         Page_HostOut_: {
             /** Items */
             items: components["schemas"]["HostOut"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
+        /** Page[NoteOut] */
+        Page_NoteOut_: {
+            /** Items */
+            items: components["schemas"]["NoteOut"][];
             /** Limit */
             limit: number;
             /** Offset */
@@ -545,6 +1153,17 @@ export interface components {
         Page_TargetOut_: {
             /** Items */
             items: components["schemas"]["TargetOut"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
+        /** Page[VulnerabilityOut] */
+        Page_VulnerabilityOut_: {
+            /** Items */
+            items: components["schemas"]["VulnerabilityOut"][];
             /** Limit */
             limit: number;
             /** Offset */
@@ -851,6 +1470,11 @@ export interface components {
             /** Username */
             username: string;
         };
+        /**
+         * Severity
+         * @enum {string}
+         */
+        Severity: "critical" | "high" | "medium" | "low" | "info";
         /** TagOut */
         TagOut: {
             /** Color */
@@ -930,6 +1554,13 @@ export interface components {
             /** Value */
             value?: string | null;
         };
+        /** TextEvidenceCreate */
+        TextEvidenceCreate: {
+            /** Content */
+            content: string;
+            /** Title */
+            title: string;
+        };
         /**
          * Theme
          * @enum {string}
@@ -961,6 +1592,160 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /** VulnerabilityCreate */
+        VulnerabilityCreate: {
+            /** Cve Id */
+            cve_id?: string | null;
+            /** Cvss Score */
+            cvss_score?: number | null;
+            /** Cvss Vector */
+            cvss_vector?: string | null;
+            /** Cwe Id */
+            cwe_id?: string | null;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Discovered At */
+            discovered_at?: string | null;
+            /**
+             * Host Id
+             * Format: uuid
+             */
+            host_id: string;
+            /** Port Id */
+            port_id?: string | null;
+            /** References */
+            references?: string[];
+            /**
+             * Remediation
+             * @default
+             */
+            remediation: string;
+            severity: components["schemas"]["Severity"];
+            /** @default open */
+            status: components["schemas"]["VulnerabilityStatus"];
+            /** Title */
+            title: string;
+        };
+        /** VulnerabilityOut */
+        VulnerabilityOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Cve Id */
+            cve_id: string | null;
+            /** Cvss Score */
+            cvss_score: number | null;
+            /** Cvss Vector */
+            cvss_vector: string | null;
+            /** Cwe Id */
+            cwe_id: string | null;
+            /** Description */
+            description: string;
+            /**
+             * Discovered At
+             * Format: date-time
+             */
+            discovered_at: string;
+            /**
+             * Evidence Count
+             * @default 0
+             */
+            evidence_count: number;
+            /**
+             * Finding Count
+             * @default 0
+             */
+            finding_count: number;
+            /**
+             * Host Id
+             * Format: uuid
+             */
+            host_id: string;
+            /** Host Ip Address */
+            host_ip_address?: string | null;
+            /**
+             * Host Name
+             * @default
+             */
+            host_name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Port Id */
+            port_id: string | null;
+            /** Port Number */
+            port_number?: number | null;
+            port_protocol?: components["schemas"]["PortProtocol"] | null;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** References */
+            references: string[];
+            /** Remediation */
+            remediation: string;
+            severity: components["schemas"]["Severity"];
+            status: components["schemas"]["VulnerabilityStatus"];
+            /** Title */
+            title: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** VulnerabilityRef */
+        VulnerabilityRef: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            severity: components["schemas"]["Severity"];
+            status: components["schemas"]["VulnerabilityStatus"];
+            /** Title */
+            title: string;
+        };
+        /**
+         * VulnerabilityStatus
+         * @enum {string}
+         */
+        VulnerabilityStatus: "open" | "confirmed" | "accepted_risk" | "remediated" | "false_positive";
+        /** VulnerabilityUpdate */
+        VulnerabilityUpdate: {
+            /** Cve Id */
+            cve_id?: string | null;
+            /** Cvss Score */
+            cvss_score?: number | null;
+            /** Cvss Vector */
+            cvss_vector?: string | null;
+            /** Cwe Id */
+            cwe_id?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Discovered At */
+            discovered_at?: string | null;
+            /** Host Id */
+            host_id?: string | null;
+            /** Port Id */
+            port_id?: string | null;
+            /** References */
+            references?: string[] | null;
+            /** Remediation */
+            remediation?: string | null;
+            severity?: components["schemas"]["Severity"] | null;
+            status?: components["schemas"]["VulnerabilityStatus"] | null;
+            /** Title */
+            title?: string | null;
         };
     };
     responses: never;
@@ -1339,6 +2124,423 @@ export interface operations {
             };
         };
     };
+    list_activity_api_projects__project_id__activity_get: {
+        parameters: {
+            query?: {
+                entity_type?: string | null;
+                entity_id?: string | null;
+                action?: string | null;
+                user_id?: string | null;
+                since?: string | null;
+                until?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_ActivityOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_evidence_api_projects__project_id__evidence__evidence_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                evidence_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_evidence_api_projects__project_id__evidence__evidence_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                evidence_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EvidenceUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_file_api_projects__project_id__evidence__evidence_id__file_get: {
+        parameters: {
+            query?: {
+                inline?: boolean;
+            };
+            header?: never;
+            path: {
+                evidence_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_findings_api_projects__project_id__findings_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                severity?: components["schemas"]["Severity"] | null;
+                status?: components["schemas"]["FindingStatus"] | null;
+                host_id?: string | null;
+                vulnerability_id?: string | null;
+                sort?: "severity" | "newest" | "oldest" | "title";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_FindingOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_finding_api_projects__project_id__findings_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FindingCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FindingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_finding_api_projects__project_id__findings__finding_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                finding_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FindingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_finding_api_projects__project_id__findings__finding_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                finding_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_finding_api_projects__project_id__findings__finding_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                finding_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FindingUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FindingOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_finding_evidence_api_projects__project_id__findings__finding_id__evidence_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                finding_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_finding_text_api_projects__project_id__findings__finding_id__evidence_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                finding_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TextEvidenceCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_finding_file_api_projects__project_id__findings__finding_id__evidence_file_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                finding_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_add_finding_file_api_projects__project_id__findings__finding_id__evidence_file_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_hosts_api_projects__project_id__hosts_get: {
         parameters: {
             query?: {
@@ -1566,6 +2768,147 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PortOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_notes_api_projects__project_id__notes_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                host_id?: string | null;
+                port_id?: string | null;
+                vulnerability_id?: string | null;
+                finding_id?: string | null;
+                project_level?: boolean;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_NoteOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_note_api_projects__project_id__notes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_note_api_projects__project_id__notes__note_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_note_api_projects__project_id__notes__note_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteOut"];
                 };
             };
             /** @description Validation Error */
@@ -1940,6 +3283,284 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TargetOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_vulnerabilities_api_projects__project_id__vulnerabilities_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                severity?: components["schemas"]["Severity"] | null;
+                status?: components["schemas"]["VulnerabilityStatus"] | null;
+                host_id?: string | null;
+                port_id?: string | null;
+                cve?: string | null;
+                sort?: "severity" | "newest" | "oldest" | "title";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_VulnerabilityOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_vulnerability_api_projects__project_id__vulnerabilities_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VulnerabilityCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VulnerabilityOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_vulnerability_api_projects__project_id__vulnerabilities__vuln_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vuln_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VulnerabilityOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_vulnerability_api_projects__project_id__vulnerabilities__vuln_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vuln_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_vulnerability_api_projects__project_id__vulnerabilities__vuln_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vuln_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VulnerabilityUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VulnerabilityOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_vulnerability_evidence_api_projects__project_id__vulnerabilities__vuln_id__evidence_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vuln_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_vulnerability_text_api_projects__project_id__vulnerabilities__vuln_id__evidence_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vuln_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TextEvidenceCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_vulnerability_file_api_projects__project_id__vulnerabilities__vuln_id__evidence_file_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vuln_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_add_vulnerability_file_api_projects__project_id__vulnerabilities__vuln_id__evidence_file_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EvidenceOut"];
                 };
             };
             /** @description Validation Error */

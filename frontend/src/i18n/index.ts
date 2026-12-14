@@ -1,6 +1,11 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
+import enActivity from "./locales/en/activity.json";
+import enEvidence from "./locales/en/evidence.json";
+import enFindings from "./locales/en/findings.json";
+import enNotes from "./locales/en/notes.json";
+import enVulnerabilities from "./locales/en/vulnerabilities.json";
 import enAuth from "./locales/en/auth.json";
 import enCommon from "./locales/en/common.json";
 import enEnums from "./locales/en/enums.json";
@@ -11,6 +16,11 @@ import enPorts from "./locales/en/ports.json";
 import enProjects from "./locales/en/projects.json";
 import enSettings from "./locales/en/settings.json";
 import enValidation from "./locales/en/validation.json";
+import esActivity from "./locales/es-ES/activity.json";
+import esEvidence from "./locales/es-ES/evidence.json";
+import esFindings from "./locales/es-ES/findings.json";
+import esNotes from "./locales/es-ES/notes.json";
+import esVulnerabilities from "./locales/es-ES/vulnerabilities.json";
 import esAuth from "./locales/es-ES/auth.json";
 import esCommon from "./locales/es-ES/common.json";
 import esEnums from "./locales/es-ES/enums.json";
@@ -39,6 +49,11 @@ export const resources = {
     hosts: esHosts,
     ports: esPorts,
     settings: esSettings,
+    activity: esActivity,
+    evidence: esEvidence,
+    findings: esFindings,
+    notes: esNotes,
+    vulnerabilities: esVulnerabilities,
   },
   en: {
     common: enCommon,
@@ -51,6 +66,11 @@ export const resources = {
     hosts: enHosts,
     ports: enPorts,
     settings: enSettings,
+    activity: enActivity,
+    evidence: enEvidence,
+    findings: enFindings,
+    notes: enNotes,
+    vulnerabilities: enVulnerabilities,
   },
 } as const;
 

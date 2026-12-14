@@ -13,12 +13,17 @@ from app.core.errors import register_error_handlers
 from app.core.middleware import SecurityHeadersMiddleware
 from app.core.ratelimit import RateLimiter
 from app.core.spa import mount_frontend
+from app.modules.activity.router import router as activity_router
 from app.modules.auth.router import router as auth_router
+from app.modules.evidence.router import router as evidence_router
+from app.modules.findings.router import router as findings_router
 from app.modules.hosts.router import router as hosts_router
+from app.modules.notes.router import router as notes_router
 from app.modules.ports.router import router as ports_router
 from app.modules.projects.router import router as projects_router
 from app.modules.system.router import router as system_router
 from app.modules.targets.router import router as targets_router
+from app.modules.vulnerabilities.router import router as vulnerabilities_router
 
 API_PREFIX = "/api"
 
@@ -50,6 +55,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(targets_router, prefix=API_PREFIX)
     app.include_router(hosts_router, prefix=API_PREFIX)
     app.include_router(ports_router, prefix=API_PREFIX)
+    app.include_router(vulnerabilities_router, prefix=API_PREFIX)
+    app.include_router(findings_router, prefix=API_PREFIX)
+    app.include_router(evidence_router, prefix=API_PREFIX)
+    app.include_router(notes_router, prefix=API_PREFIX)
+    app.include_router(activity_router, prefix=API_PREFIX)
     # Must stay last: its catch-all route would otherwise shadow later routes.
     mount_frontend(app, settings.frontend_dist)
 

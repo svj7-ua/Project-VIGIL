@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-export type Tone = "neutral" | "accent" | "good" | "warn" | "bad" | "info";
+export type Tone = "neutral" | "accent" | "good" | "warn" | "bad" | "info" | "crit" | "high";
 
 const TONES: Record<Tone, string> = {
   neutral: "border-border text-muted",
@@ -10,6 +10,8 @@ const TONES: Record<Tone, string> = {
   warn: "border-sev-medium/50 bg-sev-medium/10 text-sev-medium",
   bad: "border-sev-critical/50 bg-sev-critical/10 text-sev-critical",
   info: "border-sev-low/50 bg-sev-low/10 text-sev-low",
+  crit: "border-sev-critical/60 bg-sev-critical/15 text-sev-critical font-semibold",
+  high: "border-sev-high/50 bg-sev-high/10 text-sev-high",
 };
 
 export function Badge({ tone = "neutral", children }: { tone?: Tone; children: ReactNode }) {
@@ -25,6 +27,9 @@ const ENUM_TONES: Record<string, Record<string, Tone>> = {
   hostStatus: { up: "good", down: "bad", unknown: "neutral" },
   portState: { open: "good", closed: "neutral", filtered: "warn", unknown: "neutral" },
   protocol: { tcp: "info", udp: "info" },
+  severity: { critical: "crit", high: "high", medium: "warn", low: "info", info: "neutral" },
+  vulnerabilityStatus: { open: "bad", confirmed: "bad", accepted_risk: "warn", remediated: "good", false_positive: "neutral" },
+  findingStatus: { draft: "neutral", open: "bad", confirmed: "bad", accepted_risk: "warn", remediated: "good", false_positive: "neutral" },
 };
 
 /** Badge for a backend enum code, translated from the `enums` namespace. */

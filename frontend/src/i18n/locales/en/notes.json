@@ -1,0 +1,10 @@
+{
+  "title": "Notes",
+  "empty": "No notes.",
+  "placeholder": "Write a note (Markdown supported)…",
+  "add": "Add note",
+  "markdownHint": "Markdown allowed; HTML is shown as text.",
+  "by": "{{name}} · {{date}}",
+  "edited": "(edited)",
+  "deleteTitle": "Delete this note?"
+}

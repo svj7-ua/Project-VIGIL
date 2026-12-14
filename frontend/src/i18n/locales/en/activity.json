@@ -1,0 +1,27 @@
+{
+  "title": "Activity log",
+  "empty": "No activity recorded.",
+  "allEntities": "All entities",
+  "allActions": "All actions",
+  "entity": {
+    "project": "Project",
+    "target": "Target",
+    "host": "Host",
+    "port": "Port",
+    "vulnerability": "Vulnerability",
+    "finding": "Finding",
+    "evidence": "Evidence",
+    "note": "Note"
+  },
+  "action": {
+    "created": "created",
+    "updated": "updated",
+    "deleted": "deleted",
+    "archived": "archived"
+  },
+  "line": "{{user}} {{action}} {{entity}}",
+  "system": "System",
+  "changes": "Changes",
+  "from": "before",
+  "to": "now"
+}

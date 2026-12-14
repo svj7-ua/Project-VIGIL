@@ -85,3 +85,17 @@ describe("CSRF and 401 handling", () => {
     setUnauthorizedHandler(null);
   });
 });
+
+describe("upload", () => {
+  it("sends FormData without forcing a Content-Type (the browser adds the boundary)", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 201, json: async () => ({}) });
+    vi.stubGlobal("fetch", fetchMock);
+    const { upload } = await import("./api");
+    const form = new FormData();
+    form.set("title", "x");
+    await upload("/up", form);
+    const init = fetchMock.mock.calls[0][1];
+    expect(init.body).toBe(form);
+    expect((init.headers as Headers).has("Content-Type")).toBe(false);
+  });
+});

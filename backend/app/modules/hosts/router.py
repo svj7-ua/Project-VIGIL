@@ -5,7 +5,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, status
 
-from app.core.deps import DbSession
+from app.core.deps import AppSettings, DbSession
 from app.modules.hosts import service
 from app.modules.hosts.schemas import HostCreate, HostOut, HostUpdate, TagOut
 from app.modules.projects.deps import ProjectEditor, ProjectReader
@@ -58,8 +58,10 @@ def update_host(
 
 
 @router.delete("/hosts/{host_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_host(host_id: uuid.UUID, access: ProjectEditor, db: DbSession) -> None:
-    service.delete_host(db, access, host_id)
+def delete_host(
+    host_id: uuid.UUID, access: ProjectEditor, db: DbSession, settings: AppSettings
+) -> None:
+    service.delete_host(db, access, settings, host_id)
 
 
 @router.get("/tags", response_model=list[TagOut])

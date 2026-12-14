@@ -4,7 +4,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Query, Request, status
 
-from app.core.deps import CurrentAuth, DbSession, client_info
+from app.core.deps import AppSettings, CurrentAuth, DbSession, client_info
 from app.modules.projects import service
 from app.modules.projects.deps import ProjectEditor, ProjectOwner, ProjectReader
 from app.modules.projects.schemas import ProjectCreate, ProjectOut, ProjectUpdate
@@ -39,6 +39,8 @@ def update_project(data: ProjectUpdate, access: ProjectEditor, db: DbSession) ->
 
 
 @router.delete("/{project_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_project(request: Request, access: ProjectOwner, db: DbSession) -> None:
+def delete_project(
+    request: Request, access: ProjectOwner, db: DbSession, settings: AppSettings
+) -> None:
     ip, ua = client_info(request)
-    service.delete_project(db, access, ip=ip, ua=ua)
+    service.delete_project(db, access, settings, ip=ip, ua=ua)

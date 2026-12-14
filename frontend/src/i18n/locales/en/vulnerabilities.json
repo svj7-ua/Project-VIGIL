@@ -1,0 +1,48 @@
+{
+  "title": "Vulnerabilities",
+  "new": "New vulnerability",
+  "edit": "Edit vulnerability",
+  "empty": "No vulnerabilities recorded.",
+  "search": "Search by title, description or CVE",
+  "fields": {
+    "title": "Title",
+    "description": "Description",
+    "host": "Host",
+    "port": "Affected port",
+    "wholeHost": "Whole host",
+    "cve": "CVE",
+    "cwe": "CWE",
+    "cvss": "CVSS",
+    "cvssVector": "CVSS vector",
+    "severity": "Severity",
+    "status": "Status",
+    "discoveredAt": "Discovered",
+    "remediation": "Remediation",
+    "references": "References",
+    "referencesHint": "One per line",
+    "evidence": "Evidence",
+    "findings": "Findings"
+  },
+  "filters": {
+    "allSeverities": "All severities",
+    "allStatuses": "All statuses",
+    "allHosts": "All hosts",
+    "sort": "Sort",
+    "sortOptions": {
+      "severity": "By severity",
+      "newest": "Newest",
+      "oldest": "Oldest",
+      "title": "By title"
+    }
+  },
+  "suggest": "Severity suggested by CVSS: {{severity}}",
+  "apply": "Apply",
+  "detail": {
+    "back": "Back to vulnerabilities",
+    "notFound": "The vulnerability does not exist in this project.",
+    "affects": "Affects",
+    "linkedFindings": "Related findings",
+    "none": "None"
+  },
+  "needHost": "Add a host first to be able to record vulnerabilities."
+}

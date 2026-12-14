@@ -3,16 +3,20 @@ from __future__ import annotations
 import re
 import uuid
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import Settings
 from app.core.database import utcnow
 from app.core.errors import ConflictError, NotFoundError, ValidationFailedError
 from app.modules.activity import service as activity
+from app.modules.evidence import service as evidence_service
 from app.modules.hosts import repository as repo
 from app.modules.hosts.models import Host
 from app.modules.hosts.schemas import HostCreate, HostOut, HostUpdate, TagOut
 from app.modules.projects.service import ProjectContext
 from app.modules.targets import repository as targets_repo
+from app.modules.vulnerabilities.models import Vulnerability
 from app.shared.enums import HostStatus
 from app.shared.pagination import Page, PageParams
 from app.shared.validators import normalize_hostname, normalize_ip
@@ -206,8 +210,18 @@ def update_host(db: Session, ctx: ProjectContext, host_id: uuid.UUID, data: Host
     return host
 
 
-def delete_host(db: Session, ctx: ProjectContext, host_id: uuid.UUID) -> None:
+def delete_host(db: Session, ctx: ProjectContext, settings: Settings, host_id: uuid.UUID) -> None:
     host = get_host(db, ctx, host_id)
+    # The database cascades the host's vulnerabilities and their evidence rows, but not the
+    # attachments or files: purge those explicitly first.
+    vuln_ids = list(
+        db.scalars(
+            select(Vulnerability.id).where(
+                Vulnerability.project_id == ctx.project.id, Vulnerability.host_id == host.id
+            )
+        )
+    )
+    evidence_service.purge_for_vulnerabilities(db, ctx, settings, vuln_ids)
     activity.record(
         db,
         project_id=ctx.project.id,

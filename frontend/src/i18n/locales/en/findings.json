@@ -1,0 +1,49 @@
+{
+  "title": "Findings",
+  "new": "New finding",
+  "edit": "Edit finding",
+  "empty": "No findings recorded.",
+  "search": "Search by title or description",
+  "fields": {
+    "title": "Title",
+    "description": "Description",
+    "technicalDetails": "Technical details",
+    "impact": "Impact",
+    "severity": "Severity",
+    "status": "Status",
+    "reproductionSteps": "Steps to reproduce",
+    "remediation": "Remediation",
+    "references": "References",
+    "referencesHint": "One per line",
+    "assets": "Affected assets",
+    "vulnerabilities": "Related vulnerabilities",
+    "evidence": "Evidence"
+  },
+  "assets": {
+    "add": "Add asset",
+    "host": "Host",
+    "port": "Port",
+    "wholeHost": "Whole host",
+    "none": "No assets assigned.",
+    "remove": "Remove"
+  },
+  "vulns": {
+    "add": "Link vulnerability",
+    "choose": "Select a vulnerability",
+    "none": "No linked vulnerabilities."
+  },
+  "filters": {
+    "allSeverities": "All severities",
+    "allStatuses": "All statuses",
+    "allHosts": "All hosts"
+  },
+  "counts": {
+    "assets": "{{count}} assets",
+    "vulns": "{{count}} vulnerabilities",
+    "evidence": "{{count}} evidence items"
+  },
+  "detail": {
+    "back": "Back to findings",
+    "notFound": "The finding does not exist in this project."
+  }
+}

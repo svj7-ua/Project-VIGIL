@@ -112,6 +112,18 @@ def normalize_cve(value: str) -> str:
     return cve
 
 
+_DANGEROUS_SCHEMES = ("javascript:", "data:", "vbscript:", "file:")
+
+
+def safe_reference(value: str) -> str:
+    """A reference is free text or a URL; reject schemes a browser would execute or load."""
+    # Browsers ignore whitespace/control characters inside a scheme ("java\tscript:").
+    compact = re.sub(r"[\s\x00-\x1f]", "", value).lower()
+    if compact.startswith(_DANGEROUS_SCHEMES):
+        raise ValueError("reference.invalid_scheme")
+    return value
+
+
 def normalize_cwe(value: str) -> str:
     cwe = value.strip().upper()
     if not _CWE_RE.match(cwe):

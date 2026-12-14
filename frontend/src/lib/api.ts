@@ -85,6 +85,11 @@ export function send<T = void>(
   });
 }
 
+/** Multipart upload. The browser sets the Content-Type (with the boundary) itself. */
+export function upload<T>(path: string, form: FormData): Promise<T> {
+  return api<T>(path, { method: "POST", body: form });
+}
+
 /** Builds a query string, skipping empty values. */
 export function qs(params: Record<string, string | number | boolean | null | undefined>): string {
   const search = new URLSearchParams();

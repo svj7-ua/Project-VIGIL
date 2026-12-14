@@ -1,0 +1,48 @@
+{
+  "title": "Vulnerabilidades",
+  "new": "Nueva vulnerabilidad",
+  "edit": "Editar vulnerabilidad",
+  "empty": "No hay vulnerabilidades registradas.",
+  "search": "Buscar por título, descripción o CVE",
+  "fields": {
+    "title": "Título",
+    "description": "Descripción",
+    "host": "Host",
+    "port": "Puerto afectado",
+    "wholeHost": "Todo el host",
+    "cve": "CVE",
+    "cwe": "CWE",
+    "cvss": "CVSS",
+    "cvssVector": "Vector CVSS",
+    "severity": "Severidad",
+    "status": "Estado",
+    "discoveredAt": "Descubierta",
+    "remediation": "Remediación",
+    "references": "Referencias",
+    "referencesHint": "Una por línea",
+    "evidence": "Evidencias",
+    "findings": "Hallazgos"
+  },
+  "filters": {
+    "allSeverities": "Todas las severidades",
+    "allStatuses": "Todos los estados",
+    "allHosts": "Todos los hosts",
+    "sort": "Ordenar",
+    "sortOptions": {
+      "severity": "Por severidad",
+      "newest": "Más recientes",
+      "oldest": "Más antiguas",
+      "title": "Por título"
+    }
+  },
+  "suggest": "Severidad sugerida por el CVSS: {{severity}}",
+  "apply": "Aplicar",
+  "detail": {
+    "back": "Volver a vulnerabilidades",
+    "notFound": "La vulnerabilidad no existe en este proyecto.",
+    "affects": "Afecta a",
+    "linkedFindings": "Hallazgos relacionados",
+    "none": "Ninguno"
+  },
+  "needHost": "Registra primero un host para poder añadir vulnerabilidades."
+}

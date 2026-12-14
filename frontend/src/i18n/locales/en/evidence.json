@@ -1,0 +1,23 @@
+{
+  "title": "Evidence",
+  "empty": "No evidence.",
+  "addText": "Add text",
+  "addFile": "Upload file",
+  "fields": {
+    "title": "Title",
+    "content": "Content",
+    "file": "File"
+  },
+  "download": "Download",
+  "preview": "Preview",
+  "size": "{{size}}",
+  "hash": "SHA-256",
+  "allowed": "Allowed: png, jpg, gif, webp, pdf, zip, pcap, txt, log, md, csv, json.",
+  "uploading": "Uploading…",
+  "kind": {
+    "text": "Text",
+    "image": "Image",
+    "file": "File"
+  },
+  "deleteTitle": "Delete evidence “{{name}}”?"
+}

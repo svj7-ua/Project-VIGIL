@@ -1,0 +1,27 @@
+{
+  "title": "Registro de actividad",
+  "empty": "Sin actividad registrada.",
+  "allEntities": "Todas las entidades",
+  "allActions": "Todas las acciones",
+  "entity": {
+    "project": "Proyecto",
+    "target": "Objetivo",
+    "host": "Host",
+    "port": "Puerto",
+    "vulnerability": "Vulnerabilidad",
+    "finding": "Hallazgo",
+    "evidence": "Evidencia",
+    "note": "Nota"
+  },
+  "action": {
+    "created": "creó",
+    "updated": "actualizó",
+    "deleted": "eliminó",
+    "archived": "archivó"
+  },
+  "line": "{{user}} {{action}} {{entity}}",
+  "system": "Sistema",
+  "changes": "Cambios",
+  "from": "antes",
+  "to": "ahora"
+}

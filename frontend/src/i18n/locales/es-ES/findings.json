@@ -1,0 +1,49 @@
+{
+  "title": "Hallazgos",
+  "new": "Nuevo hallazgo",
+  "edit": "Editar hallazgo",
+  "empty": "No hay hallazgos registrados.",
+  "search": "Buscar por título o descripción",
+  "fields": {
+    "title": "Título",
+    "description": "Descripción",
+    "technicalDetails": "Detalles técnicos",
+    "impact": "Impacto",
+    "severity": "Severidad",
+    "status": "Estado",
+    "reproductionSteps": "Pasos de reproducción",
+    "remediation": "Remediación",
+    "references": "Referencias",
+    "referencesHint": "Una por línea",
+    "assets": "Activos afectados",
+    "vulnerabilities": "Vulnerabilidades relacionadas",
+    "evidence": "Evidencias"
+  },
+  "assets": {
+    "add": "Añadir activo",
+    "host": "Host",
+    "port": "Puerto",
+    "wholeHost": "Todo el host",
+    "none": "Sin activos asignados.",
+    "remove": "Quitar"
+  },
+  "vulns": {
+    "add": "Vincular vulnerabilidad",
+    "choose": "Selecciona una vulnerabilidad",
+    "none": "Sin vulnerabilidades vinculadas."
+  },
+  "filters": {
+    "allSeverities": "Todas las severidades",
+    "allStatuses": "Todos los estados",
+    "allHosts": "Todos los hosts"
+  },
+  "counts": {
+    "assets": "{{count}} activos",
+    "vulns": "{{count}} vulnerabilidades",
+    "evidence": "{{count}} evidencias"
+  },
+  "detail": {
+    "back": "Volver a hallazgos",
+    "notFound": "El hallazgo no existe en este proyecto."
+  }
+}

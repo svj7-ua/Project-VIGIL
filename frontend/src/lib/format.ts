@@ -38,3 +38,13 @@ export const formatDateTime = (value: Date | string) => {
 
 export const formatNumber = (value: number, options?: Intl.NumberFormatOptions) =>
   new Intl.NumberFormat(intlLocale(), options).format(value);
+
+/** A reference is rendered as a link only when it is a real http(s) URL; otherwise as text. */
+export function safeHttpUrl(value: string): string | null {
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}

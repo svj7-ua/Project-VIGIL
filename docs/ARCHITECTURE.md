@@ -78,10 +78,18 @@ Tracked here so they are handled in the phase that makes them reachable:
   `target_id`/`parent_host_id` stay in the project). The database does not enforce it (it would need
   composite FKs and `SET NULL` does not combine with them). Phase 2/3 services must enforce it and
   have tests for every case.
-* **Attachment files on disk** are not removed by `ON DELETE CASCADE`. Phase 3 stores them under
-  `attachments/<project_id>/` and deletes the folder after a project is deleted; deleting evidence
-  must delete its attachment too. Validate `evidence.attachment_id RESTRICT` on PostgreSQL before
-  declaring PostgreSQL supported (only SQLite is tested today).
+* **Attachment files on disk** are not removed by `ON DELETE CASCADE`, so the services do it
+  (Phase 3, see "Evidence and uploads"). Any new code path that deletes vulnerabilities, findings or
+  evidence through a cascade must purge their attachments first (`evidence.service.purge_for_*`), as
+  `delete_host` does. Validate `evidence.attachment_id RESTRICT` on PostgreSQL before declaring
+  PostgreSQL supported (only SQLite is tested today).
+* **Upload size limit is enforced after spooling.** FastAPI/Starlette parse the multipart body into a
+  temporary file before the endpoint runs; `Content-Length` is pre-checked and the stored size is
+  capped, but a chunked body without `Content-Length` is still spooled first. Acceptable on a local
+  app; a reverse proxy or an ASGI body-size middleware would close it.
+* **Text uploads are validated on their first 4 KB only**, and the selectors for hosts/vulnerabilities
+  list at most 200 items (remote search is pending).
+* **Deleting a port leaves no activity trace on its vulnerabilities** (`port_id` becomes NULL).
 * **Single-process login rate limiter.** The per-IP limiter and the account lockout counter protect
   one process; behind several workers the limiter would need a shared store. Lockout is in the DB.
 * **History of a deleted port is kept but not browsable.** Observations survive the port
@@ -117,15 +125,28 @@ Tracked here so they are handled in the phase that makes them reachable:
 * `Host` header allow-list (`VIGIL_ALLOWED_HOSTS`) against DNS rebinding of the local API.
 * Secret key: min. 32 chars; the generated one is created atomically with mode 0600.
 * SQL injection: ORM / bound parameters only. XSS: React escaping, no raw HTML, Markdown without HTML.
-* Uploads (Phase 3): size limit, extension allow-list + magic bytes, random on-disk name, served as attachment.
+* Uploads: size limit, extension allow-list **and** magic bytes/text check that must agree, MIME decided by the server, random on-disk name, SHA-256 stored, filename sanitised (controls and bidi characters removed) and kept as metadata only. Downloads are `attachment` with `nosniff` and `CSP: default-src 'none'; sandbox`; only verified png/jpg/gif/webp may be inline, never SVG/HTML.
+* References of findings/vulnerabilities reject `javascript:`/`data:`/`vbscript:`/`file:` and the UI links only http(s).
+* Notes are plain text in the database and rendered as Markdown without raw HTML.
 * Secrets: environment / `.env` (ignored by git); secret key generated on first start.
 * Data is sensitive: `data/` is git-ignored.
+
+## Evidence and uploads (Phase 3)
+
+* `core/uploads.py` validates and stores a stream (`<key>.part` then rename); `core/storage.py` ties
+  the files to the database transaction through `Session` events: files created in a transaction are
+  deleted on rollback, and files scheduled for deletion are removed only after commit.
+* Evidence hangs from exactly one finding or vulnerability; deleting either (or a host, or the
+  project) purges its evidence, attachments and files.
+* Severity is chosen by the assessor; the CVSS score only produces a suggestion in the form.
+* Notes target at most one entity; only the author or a project owner edits them. The activity log is
+  read-only and fed by the services.
 
 ## Roadmap
 
 1. **Foundation** (done): skeleton, schema + migration, i18n infrastructure, tests.
-2. **Core** (this phase): authentication, layout, projects, targets/hosts, ports/services with history.
-3. Assessment: vulnerabilities, findings, evidence/attachments, notes, activity timeline.
+2. **Core** (done): authentication, layout, projects, targets/hosts, ports/services with history.
+3. **Assessment** (done): vulnerabilities, findings, evidence/attachments, notes, activity timeline.
 4. Dashboard, search/filters, JSON/CSV export.
 5. Testing and hardening, installation docs.
 6. (Optional, later) desktop packaging with Tauri.

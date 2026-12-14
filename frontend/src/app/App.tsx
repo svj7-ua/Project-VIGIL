@@ -5,6 +5,11 @@ import { Loading } from "../components/ui/States";
 import { LoginPage } from "../features/auth/LoginPage";
 import { SetupPage } from "../features/auth/SetupPage";
 import { SessionProvider, useSession } from "../features/auth/session";
+import { ActivityPage } from "../features/activity/ActivityPage";
+import { FindingDetailPage } from "../features/findings/FindingDetailPage";
+import { FindingsPage } from "../features/findings/FindingsPage";
+import { VulnerabilitiesPage } from "../features/vulnerabilities/VulnerabilitiesPage";
+import { VulnerabilityDetailPage } from "../features/vulnerabilities/VulnerabilityDetailPage";
 import { HostsPage } from "../features/hosts/HostsPage";
 import { ActiveProjectProvider } from "../features/projects/ActiveProject";
 import { ProjectsPage } from "../features/projects/ProjectsPage";
@@ -41,6 +46,9 @@ const IMPLEMENTED: Record<string, JSX.Element> = {
   "/projects": <ProjectsPage />,
   "/hosts": <HostsPage />,
   "/ports": <PortsPage />,
+  "/vulnerabilities": <VulnerabilitiesPage />,
+  "/findings": <FindingsPage />,
+  "/activity": <ActivityPage />,
   "/settings": <SettingsPage />,
 };
 
@@ -58,6 +66,8 @@ function AuthenticatedRoutes() {
             />
           ))}
           <Route path="/hosts/:hostId" element={<HostDetailPage />} />
+          <Route path="/vulnerabilities/:id" element={<VulnerabilityDetailPage />} />
+          <Route path="/findings/:id" element={<FindingDetailPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

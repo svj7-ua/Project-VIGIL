@@ -40,5 +40,17 @@
   "validation.url_invalid": "La URL no es válida (se admite http o https).",
   "validation.cve_invalid": "El identificador CVE no es válido.",
   "validation.cwe_invalid": "El identificador CWE no es válido.",
-  "validation.datetime_timezone_required": "La fecha y hora debe incluir zona horaria."
+  "validation.datetime_timezone_required": "La fecha y hora debe incluir zona horaria.",
+  "vulnerability.not_found": "La vulnerabilidad no existe.",
+  "finding.not_found": "El hallazgo no existe.",
+  "evidence.not_found": "La evidencia no existe.",
+  "evidence.not_text": "Solo se puede editar el contenido de evidencias de texto.",
+  "attachment.not_found": "El archivo no existe.",
+  "attachment.too_large": "El archivo supera el tamaño máximo permitido.",
+  "attachment.type_not_allowed": "Este tipo de archivo no está permitido.",
+  "attachment.content_mismatch": "El contenido del archivo no coincide con su extensión.",
+  "attachment.empty": "El archivo está vacío.",
+  "note.not_found": "La nota no existe.",
+  "note.not_author": "Solo el autor o el propietario del proyecto puede modificar esta nota.",
+  "note.single_target": "Una nota solo puede referirse a un elemento."
 }

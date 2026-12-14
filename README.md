@@ -4,7 +4,7 @@
 information gathered during **authorised** penetration tests and security assessments.
 It records data; it never scans or exploits anything.
 
-Status: **Phase 2 (core)**: accounts, projects, scope targets, hosts and ports/services with history. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Status: **Phase 3 (assessment)**: accounts, projects, scope targets, hosts and ports/services with history, vulnerabilities, findings, evidence (text and safe file uploads), Markdown notes and an activity log. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Requirements
 Python 3.12+, Node.js 20+.

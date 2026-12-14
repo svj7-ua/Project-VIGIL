@@ -1,0 +1,23 @@
+{
+  "title": "Evidencias",
+  "empty": "Sin evidencias.",
+  "addText": "Añadir texto",
+  "addFile": "Subir archivo",
+  "fields": {
+    "title": "Título",
+    "content": "Contenido",
+    "file": "Archivo"
+  },
+  "download": "Descargar",
+  "preview": "Vista previa",
+  "size": "{{size}}",
+  "hash": "SHA-256",
+  "allowed": "Permitidos: png, jpg, gif, webp, pdf, zip, pcap, txt, log, md, csv, json.",
+  "uploading": "Subiendo…",
+  "kind": {
+    "text": "Texto",
+    "image": "Imagen",
+    "file": "Archivo"
+  },
+  "deleteTitle": "¿Eliminar la evidencia «{{name}}»?"
+}
