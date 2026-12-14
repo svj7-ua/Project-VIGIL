@@ -1,31 +1,33 @@
 import { expect, test } from "@playwright/test";
 
-// Runs after main-flow (file order, one worker): the instance already has its admin.
+// Personal mode: there is no sign-in, so the guards are the ones that stop other web pages and
+// other hostnames from using the local app.
 
-test("without a session the API refuses and the app only shows the login", async ({ page, request }) => {
-  const anonymous = await request.get("/api/projects");
-  expect(anonymous.status()).toBe(401);
-
-  await page.goto("/projects");
-  await expect(page.getByRole("heading", { name: "Iniciar sesión" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Navegación principal" })).toHaveCount(0);
+test("the app opens straight on the dashboard: no login, no sign-up, no sign-out", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Panel" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Cerrar sesión" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /Iniciar sesión|Configuración inicial/ })).toHaveCount(0);
+  const status = await (await page.request.get("/api/auth/status")).json();
+  expect(status).toEqual({ setup_required: false, auth_required: false });
 });
 
-test("a cross-site style request without the CSRF header is refused", async ({ page, request }) => {
-  await page.goto("/");
-  await page.getByLabel("Usuario").fill("tester");
-  await page.getByLabel("Contraseña", { exact: true }).fill("e2e-test-password-1234");
-  await page.getByRole("button", { name: "Entrar" }).click();
-  await expect(page.getByRole("heading", { name: "Panel" })).toBeVisible();
-
-  const cookies = await page.context().cookies();
-  const session = cookies.find((c) => c.name === "vigil_session")!;
-  expect(session.httpOnly).toBe(true);
-  expect(session.sameSite).toBe("Strict");
-
-  // Same cookies, but no X-CSRF-Token: a forged form post from another site looks like this.
-  const forged = await page.request.post("/api/projects", { data: { name: "forged" } });
+test("a write coming from another site is refused", async ({ request }) => {
+  const forged = await request.post("/api/projects", {
+    data: { name: "forged", start_date: "2026-01-01" },
+    headers: { "Sec-Fetch-Site": "cross-site", Origin: "https://evil.example" },
+  });
   expect(forged.status()).toBe(403);
+  const mine = await request.post("/api/projects", {
+    data: { name: "mine", start_date: "2026-01-01" },
+    headers: { "Sec-Fetch-Site": "same-origin" },
+  });
+  expect(mine.status()).toBe(201);
+});
+
+test("sign-in endpoints do not exist", async ({ request }) => {
+  const r = await request.post("/api/auth/login", { data: { username: "a", password: "b".repeat(12) } });
+  expect(r.status()).toBe(404);
 });
 
 test("security headers are present on the app shell", async ({ request }) => {

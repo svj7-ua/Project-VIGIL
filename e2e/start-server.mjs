@@ -24,6 +24,7 @@ const env = {
   // Never inherit a real database from the shell or from <repo>/.env.
   VIGIL_DATABASE_URL: `sqlite:///${join(dataDir, "vigil.db").replaceAll("\\", "/")}`,
   VIGIL_MAX_UPLOAD_MB: "25",
+  VIGIL_AUTH_ENABLED: "false",
   VIGIL_ENVIRONMENT: "development",
   VIGIL_SECRET_KEY: "",
   VIGIL_ALLOWED_HOSTS: '["127.0.0.1","localhost"]',

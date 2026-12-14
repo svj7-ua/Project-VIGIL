@@ -46,6 +46,10 @@ class Settings(BaseSettings):
     # Host header allow-list: blocks DNS-rebinding attacks against the local API.
     allowed_hosts: list[str] = ["127.0.0.1", "localhost", "[::1]"]
 
+    # Personal mode (default): no accounts, sign-in or sessions; the app runs as one local user.
+    # Set VIGIL_AUTH_ENABLED=true to require accounts and sessions again.
+    auth_enabled: bool = False
+
     session_idle_minutes: int = 60
     session_absolute_hours: int = 12
     cookie_name: str = "vigil_session"

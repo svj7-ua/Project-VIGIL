@@ -22,6 +22,11 @@ function dropDataCache(qc: QueryClient): void {
 export interface SessionValue {
   user: User | null;
   loading: boolean;
+  /** The session or the auth mode could not be read (network, server). */
+  error: unknown;
+  retry: () => void;
+  /** False in personal mode: there are no accounts, sign-in or sessions. */
+  authRequired: boolean;
   /** True while no account exists yet (first run). */
   setupRequired: boolean;
   login: (username: string, password: string) => Promise<User>;
@@ -47,7 +52,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const status = useQuery({
     queryKey: STATUS_KEY,
     queryFn: () => api<AuthStatus>("/auth/status"),
-    enabled: me.isSuccess && me.data === null,
   });
 
   // A 401 on any authenticated call means the session is gone: show the login screen.
@@ -108,14 +112,21 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const value = useMemo<SessionValue>(
     () => ({
       user,
-      loading: me.isPending,
+      loading: me.isPending || status.isPending,
+      error: me.error ?? status.error,
+      retry: () => {
+        void me.refetch();
+        void status.refetch();
+      },
+      // Unknown counts as "accounts on": the safe side for the sign-out and password controls.
+      authRequired: status.data?.auth_required ?? true,
       setupRequired: status.data?.setup_required ?? false,
       login,
       setup,
       logout,
       setUser,
     }),
-    [user, me.isPending, status.data, login, setup, logout, setUser],
+    [user, me, status, login, setup, logout, setUser],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

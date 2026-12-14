@@ -108,6 +108,10 @@ Tracked here so they are handled in the phase that makes them reachable:
 
 ## Security model
 
+**Personal mode (default, `VIGIL_AUTH_ENABLED=false`)**: no sign-up, sign-in or sessions; requests run as one
+local user and unsafe methods must be same-origin (see [ADR-0005](adr/0005-personal-mode.md)). The
+account-mode controls below apply only with `VIGIL_AUTH_ENABLED=true`.
+
 * Passwords: Argon2id. Sessions/CSRF tokens: 256-bit random, only SHA-256 hashes stored.
 * Session cookie `vigil_session`: `HttpOnly`, `SameSite=Strict`, `Secure` in production. Idle (60 min) and
   absolute (12 h) expiry; changing the password signs out the other sessions.

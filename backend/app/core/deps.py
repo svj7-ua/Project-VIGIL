@@ -6,6 +6,7 @@ Project-level authorisation lives in ``app.modules.projects.deps``.
 from __future__ import annotations
 
 from typing import Annotated
+from urllib.parse import urlsplit
 
 from fastapi import Depends, Request
 from sqlalchemy.orm import Session
@@ -36,6 +37,9 @@ def client_info(request: Request) -> tuple[str | None, str | None]:
 
 def current_auth(request: Request, db: DbSession, settings: AppSettings) -> AuthContext:
     """Authenticate the session cookie and, for state-changing requests, check the CSRF token."""
+    if not settings.auth_enabled:
+        require_same_origin(request)
+        return auth_service.local_context(db)
     token = request.cookies.get(settings.cookie_name)
     ctx = auth_service.resolve_session(db, token, settings) if token else None
     if ctx is None:
@@ -45,6 +49,27 @@ def current_auth(request: Request, db: DbSession, settings: AppSettings) -> Auth
         if not header or not tokens_match(hash_token(header), ctx.session.csrf_token_hash):
             raise ForbiddenError("auth.csrf_invalid")
     return ctx
+
+
+def require_same_origin(request: Request) -> None:
+    """Personal mode has no session cookie, so only our own pages may talk to the API.
+
+    Every browser request carries `Sec-Fetch-Site`; anything but `same-origin` (our pages) or
+    `none` (typed address, bookmark) is refused, for reads too, so another site cannot trigger
+    exports or probe responses. Old browsers without Fetch Metadata fall back to comparing the
+    `Origin` of writes with this request's `Host`. Scripts and curl send neither header and are
+    allowed: anything on this machine can reach the port (see docs/SECURITY.md).
+    """
+    site = request.headers.get("sec-fetch-site")
+    if site is not None:
+        if site not in ("same-origin", "none"):
+            raise ForbiddenError("auth.csrf_invalid")
+        return
+    origin = request.headers.get("origin")
+    if origin is not None and request.method not in SAFE_METHODS:
+        host = request.headers.get("host", "")
+        if urlsplit(origin).netloc != host or origin == "null":
+            raise ForbiddenError("auth.csrf_invalid")
 
 
 def require_same_site_json(request: Request) -> None:

@@ -9,6 +9,7 @@ import { App } from "./App";
 const HEALTH = { body: { status: "ok", version: "0.1.0", database: "ok" } };
 const LOGGED_IN = {
   "GET /api/auth/me": { body: USER },
+  "GET /api/auth/status": { body: { setup_required: false, auth_required: false } },
   "GET /api/health": HEALTH,
   "GET /api/projects": { body: [] },
 };
@@ -50,11 +51,46 @@ describe("App when signed in", () => {
   });
 });
 
+describe("personal mode and account mode", () => {
+  it("goes straight into the app, with no sign-out button, when accounts are off", async () => {
+    mockApi(LOGGED_IN);
+    renderWithProviders(<App />);
+    await screen.findByRole("navigation", { name: "Navegación principal" });
+    expect(screen.queryByRole("button", { name: "Cerrar sesión" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Iniciar sesión" })).not.toBeInTheDocument();
+  });
+
+  it("shows the sign-out button when accounts are on", async () => {
+    mockApi({ ...LOGGED_IN, "GET /api/auth/status": { body: { setup_required: false, auth_required: true } } });
+    renderWithProviders(<App />);
+    expect(await screen.findByRole("button", { name: "Cerrar sesión" })).toBeInTheDocument();
+  });
+});
+
+describe("when the session cannot be read", () => {
+  it("offers a retry instead of a login form that cannot work in personal mode", async () => {
+    let up = false;
+    mockApi({
+      "GET /api/auth/me": () =>
+        up ? { body: USER } : { status: 500, body: { error: { code: "internal", params: {} } } },
+      "GET /api/auth/status": { body: { setup_required: false, auth_required: false } },
+      "GET /api/projects": { body: [] },
+      "GET /api/health": HEALTH,
+    });
+    renderWithProviders(<App />);
+    const retry = await screen.findByRole("button", { name: "Reintentar" });
+    expect(screen.queryByRole("heading", { name: "Iniciar sesión" })).not.toBeInTheDocument();
+    up = true;
+    await userEvent.setup().click(retry);
+    expect(await screen.findByRole("navigation", { name: "Navegación principal" })).toBeInTheDocument();
+  });
+});
+
 describe("App when signed out", () => {
   it("shows the login page instead of the app and never the navigation", async () => {
     mockApi({
       "GET /api/auth/me": { status: 401, body: { error: { code: "auth.required", params: {} } } },
-      "GET /api/auth/status": { body: { setup_required: false } },
+      "GET /api/auth/status": { body: { setup_required: false, auth_required: true } },
     });
     renderWithProviders(<App />);
     expect(await screen.findByRole("heading", { name: "Iniciar sesión" })).toBeInTheDocument();
@@ -64,7 +100,7 @@ describe("App when signed out", () => {
   it("shows the first-run setup when no account exists", async () => {
     mockApi({
       "GET /api/auth/me": { status: 401, body: { error: { code: "auth.required", params: {} } } },
-      "GET /api/auth/status": { body: { setup_required: true } },
+      "GET /api/auth/status": { body: { setup_required: true, auth_required: true } },
     });
     renderWithProviders(<App />);
     expect(await screen.findByRole("heading", { name: "Configuración inicial" })).toBeInTheDocument();
@@ -73,7 +109,7 @@ describe("App when signed out", () => {
   it("shows a translated error for wrong credentials and stays on the login page", async () => {
     mockApi({
       "GET /api/auth/me": { status: 401, body: { error: { code: "auth.required", params: {} } } },
-      "GET /api/auth/status": { body: { setup_required: false } },
+      "GET /api/auth/status": { body: { setup_required: false, auth_required: true } },
       "POST /api/auth/login": {
         status: 401,
         body: { error: { code: "auth.invalid_credentials", params: {} } },
@@ -90,7 +126,7 @@ describe("App when signed out", () => {
   it("validates required fields client-side without calling the API", async () => {
     const { calls } = mockApi({
       "GET /api/auth/me": { status: 401, body: { error: { code: "auth.required", params: {} } } },
-      "GET /api/auth/status": { body: { setup_required: false } },
+      "GET /api/auth/status": { body: { setup_required: false, auth_required: true } },
     });
     renderWithProviders(<App />);
     await userEvent.setup().click(await screen.findByRole("button", { name: "Entrar" }));
@@ -105,7 +141,7 @@ describe("session transitions", () => {
     mockApi({
       "GET /api/auth/me": () =>
         loggedIn ? { body: USER } : { status: 401, body: { error: { code: "auth.required", params: {} } } },
-      "GET /api/auth/status": { body: { setup_required: false } },
+      "GET /api/auth/status": { body: { setup_required: false, auth_required: true } },
       "POST /api/auth/login": () => {
         loggedIn = true;
         return { body: USER };

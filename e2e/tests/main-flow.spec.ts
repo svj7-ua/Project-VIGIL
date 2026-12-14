@@ -2,10 +2,6 @@ import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
-// Throwaway account in a throwaway database (see start-server.mjs); not a real credential.
-const USER = "tester";
-const PASSWORD = "e2e-test-password-1234";
-
 // 1x1 transparent PNG.
 const PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
@@ -22,17 +18,7 @@ async function go(page: Page, nav: string) {
   await page.getByRole("navigation").getByRole("link", { name: nav, exact: true }).click();
 }
 
-test.describe.serial("main flow (es-ES)", () => {
-  test("first-run setup creates the admin and signs in", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Configuración inicial" })).toBeVisible();
-    await page.getByLabel("Usuario").fill(USER);
-    await page.getByLabel("Contraseña", { exact: true }).fill(PASSWORD);
-    await page.getByLabel("Repite la contraseña").fill(PASSWORD);
-    await page.getByRole("button", { name: "Crear cuenta" }).click();
-    await expect(page.getByRole("heading", { name: "Panel" })).toBeVisible();
-  });
-
+test.describe.serial("main flow (es-ES, personal mode)", () => {
   test("records a project, host, port, vulnerability and finding with evidence and a note", async ({ page }) => {
     await login(page);
 
@@ -122,7 +108,7 @@ test.describe.serial("main flow (es-ES)", () => {
     const data = JSON.parse(readFileSync(await json.path(), "utf-8"));
     expect(data.vigil_export_version).toBe(1);
     expect(JSON.stringify(data)).toContain("TLS 1.0 habilitado");
-    expect(JSON.stringify(data)).not.toContain(PASSWORD);
+    expect(JSON.stringify(data)).not.toContain("password_hash");
 
     const [csv] = await Promise.all([
       page.waitForEvent("download"),
@@ -136,23 +122,10 @@ test.describe.serial("main flow (es-ES)", () => {
     await page.getByLabel("Language").selectOption("es-ES");
     await expect(page.getByRole("heading", { name: "Panel" })).toBeVisible();
   });
-
-  test("logging out ends the session", async ({ page }) => {
-    await login(page);
-    await page.getByRole("button", { name: "Cerrar sesión" }).click();
-    await expect(page.getByRole("heading", { name: "Iniciar sesión" })).toBeVisible();
-    await page.goto("/vulnerabilities");
-    await expect(page.getByRole("heading", { name: "Iniciar sesión" })).toBeVisible();
-    await expect(page.getByText("TLS 1.0 habilitado")).toHaveCount(0);
-  });
 });
 
+// Personal mode: no sign-in, the app opens straight on the dashboard.
 async function login(page: Page) {
   await page.goto("/");
-  if (await page.getByRole("heading", { name: "Iniciar sesión" }).isVisible()) {
-    await page.getByLabel("Usuario").fill(USER);
-    await page.getByLabel("Contraseña", { exact: true }).fill(PASSWORD);
-    await page.getByRole("button", { name: "Entrar" }).click();
-  }
   await expect(page.getByRole("heading", { name: /Panel|Dashboard/ })).toBeVisible();
 }

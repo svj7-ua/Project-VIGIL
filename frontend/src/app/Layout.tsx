@@ -11,7 +11,7 @@ import { NAV_ITEMS } from "./navigation";
 
 export function Layout() {
   const { t } = useTranslation();
-  const { user, logout } = useSession();
+  const { user, logout, authRequired } = useSession();
   const { projects, project, setProjectId } = useActiveProject();
 
   return (
@@ -69,12 +69,16 @@ export function Layout() {
           <div className="flex flex-wrap items-center gap-2 md:gap-4">
             <GlobalSearch />
             <LanguageSwitcher />
-            <span className="hidden text-xs text-muted lg:inline">
-              {t("userMenu.signedInAs", { name: user?.display_name || user?.username })}
-            </span>
-            <Button small onClick={() => void logout()}>
-              {t("userMenu.logout")}
-            </Button>
+            {authRequired && (
+              <>
+                <span className="hidden text-xs text-muted lg:inline">
+                  {t("userMenu.signedInAs", { name: user?.display_name || user?.username })}
+                </span>
+                <Button small onClick={() => void logout()}>
+                  {t("userMenu.logout")}
+                </Button>
+              </>
+            )}
           </div>
         </header>
         <main className="flex-1 overflow-auto p-3 md:p-6">

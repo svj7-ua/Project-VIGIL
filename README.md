@@ -4,7 +4,7 @@
 information gathered during **authorised** penetration tests and security assessments.
 It records data; it never scans or exploits anything.
 
-Status: **Phase 5 (testing and hardening)** — feature complete for a local, single-user tool: accounts, projects, scope targets, hosts and ports/services with history, vulnerabilities, findings, evidence (text and safe file uploads), Markdown notes, an activity log, a project dashboard, global search, JSON/CSV export, and the `vigil` maintenance CLI (check, backup, restore). See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Status: **Phase 5 (testing and hardening)** — feature complete for a local, single-user tool: projects, scope targets, hosts and ports/services with history, vulnerabilities, findings, evidence (text and safe file uploads), Markdown notes, an activity log, a project dashboard, global search, JSON/CSV export, and the `vigil` maintenance CLI (check, backup, restore). See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Docs: [Install](docs/INSTALL.md) · [Usage](docs/USAGE.md) · [Operations](docs/OPERATIONS.md) · [Security](docs/SECURITY.md)
 
@@ -24,8 +24,8 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open http://127.0.0.1:8000. On first start the app shows **Initial setup** to create the administrator
-account (only possible while no account exists). The data (SQLite database, secret key) lives in `data/`.
+Open http://127.0.0.1:8000. There is no sign-up or sign-in (personal mode, see [ADR-0005](docs/adr/0005-personal-mode.md)); set
+`VIGIL_AUTH_ENABLED=true` to require accounts. The data (SQLite database, attachments) lives in `data/`.
 
 ## Run (development)
 

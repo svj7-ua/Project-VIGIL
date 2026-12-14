@@ -4,6 +4,9 @@ VIGIL **records** what you find during an *authorised* assessment. It never scan
 commands. / VIGIL **registra** lo que encuentras durante una auditoría *autorizada*. Nunca escanea,
 explota ni ejecuta comandos.
 
+In personal mode there is nothing to sign into: open the app and work. / En modo personal no hay
+inicio de sesión: abre la app y trabaja.
+
 Switch language (Español de España / English) from the top bar. / Cambia el idioma en la barra superior.
 
 ## Typical workflow / Flujo habitual

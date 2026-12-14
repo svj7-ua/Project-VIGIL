@@ -23,10 +23,14 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open <http://127.0.0.1:8000>. The first time, the app asks you to create the administrator account
-(minimum 12-character password); this is only possible while no account exists.
-La primera vez, la aplicación te pide crear la cuenta de administrador (contraseña de al menos 12
-caracteres); solo es posible mientras no exista ninguna cuenta.
+Open <http://127.0.0.1:8000>. There is **no sign-up or sign-in**: VIGIL runs in *personal mode* and opens
+straight on the dashboard. / No hay registro ni inicio de sesión: VIGIL funciona en *modo personal* y
+abre directamente el panel.
+
+Need accounts after all? Set `VIGIL_AUTH_ENABLED=true` and restart: the app asks you to create the
+administrator account (it takes over the data you already have, keeping its authorship) and then
+requires sign-in. With several accounts in the database, personal mode acts as the oldest one (a
+warning is logged), so projects of the others will not show. See [SECURITY.md](SECURITY.md).
 
 ## After an update / Tras actualizar
 
@@ -49,6 +53,7 @@ Environment variables with the `VIGIL_` prefix, or a `.env` file at the reposito
 | `VIGIL_ALLOWED_HOSTS` | `["127.0.0.1","localhost","[::1]"]` | Accepted `Host` headers (anti DNS-rebinding) |
 | `VIGIL_MAX_UPLOAD_MB` | `25` | Largest evidence file |
 | `VIGIL_ENVIRONMENT` | `development` | `production` hides the API docs |
+| `VIGIL_AUTH_ENABLED` | `false` | `true` brings back accounts, sign-in and sessions |
 | `VIGIL_SECRET_KEY` | generated | Leave empty to generate and store one in the data directory |
 
 **Do not expose VIGIL to a network** without HTTPS and a reverse proxy: it is designed as a local,
@@ -58,5 +63,5 @@ single-user tool. / **No expongas VIGIL en una red** sin HTTPS y un proxy invers
 
 * *"frontend build missing"* or a blank page: run `npm run build` in `frontend/`.
 * *Invalid host header* (400): you opened the app with an address not listed in `VIGIL_ALLOWED_HOSTS`.
-* *`secret.key is empty or too short`*: delete `data/secret.key` (this signs everyone out).
+* *`secret.key is empty or too short`*: delete `data/secret.key` (with accounts on, this signs everyone out).
 * Migrations fail: restore your last backup and report the message; never edit the database by hand.

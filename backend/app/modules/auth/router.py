@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Request, Response, status
+from fastapi import APIRouter, Depends, Request, Response, status
 
 from app.core.config import Settings
 from app.core.deps import AppSettings, CurrentAuth, DbSession, SameSiteJson, client_info
-from app.core.errors import RateLimitedError
+from app.core.errors import NotFoundError, RateLimitedError
 from app.modules.auth import service
 from app.modules.auth.schemas import (
     AuthStatus,
@@ -38,6 +38,15 @@ def _clear_cookies(response: Response, settings: Settings) -> None:
     response.delete_cookie(settings.csrf_cookie_name, path="/")
 
 
+def auth_on(settings: AppSettings) -> None:
+    """Sign-in endpoints do not exist in personal mode."""
+    if not settings.auth_enabled:
+        raise NotFoundError("auth.disabled")
+
+
+AuthOn = Depends(auth_on)
+
+
 def _check_rate_limit(request: Request) -> None:
     ip = request.client.host if request.client else "unknown"
     if not request.app.state.login_limiter.allow(ip):
@@ -45,15 +54,17 @@ def _check_rate_limit(request: Request) -> None:
 
 
 @router.get("/status", response_model=AuthStatus)
-def auth_status(db: DbSession) -> AuthStatus:
-    return AuthStatus(setup_required=service.setup_required(db))
+def auth_status(db: DbSession, settings: AppSettings) -> AuthStatus:
+    if not settings.auth_enabled:
+        return AuthStatus(setup_required=False, auth_required=False)
+    return AuthStatus(setup_required=service.setup_required(db), auth_required=True)
 
 
 @router.post(
     "/setup",
     response_model=UserOut,
     status_code=status.HTTP_201_CREATED,
-    dependencies=[SameSiteJson],
+    dependencies=[AuthOn, SameSiteJson],
 )
 def setup(
     data: SetupRequest, request: Request, response: Response, db: DbSession, settings: AppSettings
@@ -66,7 +77,7 @@ def setup(
     return UserOut.model_validate(user)
 
 
-@router.post("/login", response_model=UserOut, dependencies=[SameSiteJson])
+@router.post("/login", response_model=UserOut, dependencies=[AuthOn, SameSiteJson])
 def login(
     data: LoginRequest, request: Request, response: Response, db: DbSession, settings: AppSettings
 ) -> UserOut:
@@ -77,7 +88,7 @@ def login(
     return UserOut.model_validate(user)
 
 
-@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
+@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT, dependencies=[AuthOn])
 def logout(
     request: Request, response: Response, ctx: CurrentAuth, db: DbSession, settings: AppSettings
 ) -> None:
@@ -96,7 +107,7 @@ def update_me(data: ProfileUpdate, ctx: CurrentAuth, db: DbSession) -> UserOut:
     return UserOut.model_validate(service.update_profile(db, ctx.user, data))
 
 
-@router.post("/password", status_code=status.HTTP_204_NO_CONTENT)
+@router.post("/password", status_code=status.HTTP_204_NO_CONTENT, dependencies=[AuthOn])
 def change_password(
     data: PasswordChange, request: Request, ctx: CurrentAuth, db: DbSession
 ) -> None:

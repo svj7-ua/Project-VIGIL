@@ -105,12 +105,13 @@ function PasswordForm() {
 
 export function SettingsPage() {
   const { t } = useTranslation("settings");
+  const { authRequired } = useSession();
   return (
     <section>
       <PageHeader title={t("title")} />
       <div className="grid max-w-2xl gap-4">
         <ProfileForm />
-        <PasswordForm />
+        {authRequired && <PasswordForm />}
       </div>
     </section>
   );

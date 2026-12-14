@@ -18,7 +18,7 @@ def _login(api: Api, username="admin", password=PASSWORD):
 
 
 def test_status_reports_setup_required(api: Api) -> None:
-    assert api.get("/api/auth/status").json() == {"setup_required": True}
+    assert api.get("/api/auth/status").json() == {"setup_required": True, "auth_required": True}
 
 
 def test_setup_creates_user_logs_in_and_locks_itself(api: Api) -> None:
@@ -26,7 +26,7 @@ def test_setup_creates_user_logs_in_and_locks_itself(api: Api) -> None:
     assert r.status_code == 201
     assert r.json()["username"] == "admin"  # normalised to lowercase
     assert "password" not in r.text and "hash" not in r.text
-    assert api.get("/api/auth/status").json() == {"setup_required": False}
+    assert api.get("/api/auth/status").json() == {"setup_required": False, "auth_required": True}
     assert api.get("/api/auth/me").status_code == 200
 
     again = api.client.post("/api/auth/setup", json={"username": "other", "password": PASSWORD})

@@ -21,6 +21,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 def settings(tmp_path: Path) -> Settings:
     return Settings(  # type: ignore[call-arg]
         environment="test",
+        auth_enabled=True,
         data_dir=tmp_path,
         allowed_hosts=["testserver", "127.0.0.1", "localhost"],
         login_rate_limit_per_minute=10_000,

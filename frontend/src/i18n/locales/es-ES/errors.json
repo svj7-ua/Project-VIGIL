@@ -53,5 +53,6 @@
   "note.not_found": "La nota no existe.",
   "note.not_author": "Solo el autor o el propietario del proyecto puede modificar esta nota.",
   "note.single_target": "Una nota solo puede referirse a un elemento.",
-  "export.unknown_entity": "La exportación solicitada no existe."
+  "export.unknown_entity": "La exportación solicitada no existe.",
+  "auth.disabled": "No disponible: VIGIL funciona en modo personal."
 }

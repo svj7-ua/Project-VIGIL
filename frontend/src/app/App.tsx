@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link, Route, Routes } from "react-router-dom";
 
-import { Loading } from "../components/ui/States";
+import { Loading, QueryError } from "../components/ui/States";
 import { LoginPage } from "../features/auth/LoginPage";
 import { SetupPage } from "../features/auth/SetupPage";
 import { SessionProvider, useSession } from "../features/auth/session";
@@ -81,8 +81,10 @@ function AuthenticatedRoutes() {
 
 /** Decides what to show from the session: loading, first-run setup, login or the app. */
 function Gate() {
-  const { user, loading, setupRequired } = useSession();
+  const { user, loading, error, retry, authRequired, setupRequired } = useSession();
   if (loading) return <Loading />;
+  // Never fall back to a login form that cannot work (personal mode) because of a failed request.
+  if (error || (!user && !authRequired)) return <QueryError error={error} onRetry={retry} />;
   if (!user) return setupRequired ? <SetupPage /> : <LoginPage />;
   return <AuthenticatedRoutes />;
 }

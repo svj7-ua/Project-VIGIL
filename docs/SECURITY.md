@@ -3,14 +3,29 @@
 VIGIL stores sensitive assessment data. It is a **local, single-user** tool: bind it to `127.0.0.1`.
 Report problems privately to the maintainer; do not open a public issue with exploit details.
 
+## Personal mode (default) and account mode
+
+By default there is **no sign-in**: the app runs as one implicit local user (the oldest account if the
+database already has one, otherwise a user called `local`). That means **anyone who can reach
+127.0.0.1:8000 on this machine can read and change your data**: use disk encryption and a locked
+screen, and never publish the port. What still protects you in this mode:
+
+* `Host` allow-list and strict CSP (as below).
+* Any request (reads too) is refused when the browser says it comes from another site
+  (`Sec-Fetch-Site`), so a web page you visit cannot make your VIGIL write data, trigger exports or probe
+  responses. Browsers without Fetch Metadata (e.g. Safari before 16.4) fall back to comparing the
+  `Origin` of writes with the `Host`. Covered by `test_personal_mode` and the E2E security spec.
+
+Set `VIGIL_AUTH_ENABLED=true` for account mode: the controls marked *(account mode)* below apply.
+
 ## Controls and how they are checked
 
 | Area | Control | Verified by |
 |---|---|---|
 | Network | Listens on 127.0.0.1; `Host` allow-list (anti DNS-rebinding) | `test_smoke`, `test_review_regressions`, E2E `security.spec` |
-| Passwords | Argon2; 12+ characters; login rate limit and account lockout | `test_auth`, `test_review_regressions` |
-| Sessions | Opaque random token, only its SHA-256 stored; HttpOnly + SameSite=Strict cookie; idle and absolute expiry; revoked on password change/logout | `test_auth`, E2E |
-| CSRF | Double-submit token on every unsafe method; cross-site POST guard | `test_auth`, `test_review_regressions`, E2E |
+| Passwords *(account mode)* | Argon2; 12+ characters; login rate limit and account lockout | `test_auth`, `test_review_regressions` |
+| Sessions *(account mode)* | Opaque random token, only its SHA-256 stored; HttpOnly + SameSite=Strict cookie; idle and absolute expiry; revoked on password change/logout | `test_auth`, E2E |
+| CSRF | Account mode: double-submit token on every unsafe method. Personal mode: same-origin check on every unsafe method | `test_auth`, `test_personal_mode`, E2E |
 | Headers | Strict CSP (`script-src 'self'`, `style-src 'self'`, no inline), `nosniff`, `frame-ancestors 'none'`, no referrer | `test_auth`, `test_review_regressions`, E2E |
 | Authorisation | Every project route resolves the caller's role; non-members get 404 | per-module tests, `test_hardening` |
 | Uploads | Extension allow-list **and** magic bytes must agree; whole-file UTF-8/NUL check for text; size counted by middleware (also chunked); random storage name; SHA-256 | `test_evidence`, `test_hardening` |
@@ -26,6 +41,7 @@ Report problems privately to the maintainer; do not open a public issue with exp
 ## Known limits
 
 * One process: the login limiter is in memory (the lockout counter is in the database).
+* Personal mode has no authentication: see above.
 * No member-management UI: a project has only its creator until one exists.
 * Exports are built in memory.
 * Backups contain plaintext data: encrypt them yourself.

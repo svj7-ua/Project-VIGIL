@@ -15,6 +15,12 @@ def count_users(db: Session) -> int:
     return db.scalar(select(func.count()).select_from(User)) or 0
 
 
+def first_active_user(db: Session) -> User | None:
+    return db.scalar(
+        select(User).where(User.is_active.is_(True)).order_by(User.created_at, User.id).limit(1)
+    )
+
+
 def get_user_by_username(db: Session, username: str) -> User | None:
     return db.scalar(select(User).where(User.username == username))
 

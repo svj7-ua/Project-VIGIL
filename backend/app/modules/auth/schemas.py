@@ -48,6 +48,7 @@ class UserOut(BaseModel):
 
 class AuthStatus(BaseModel):
     setup_required: bool
+    auth_required: bool
 
 
 class ProfileUpdate(BaseModel):

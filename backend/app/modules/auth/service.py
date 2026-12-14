@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 from datetime import timedelta
 
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
@@ -23,6 +25,8 @@ from app.modules.auth import repository as repo
 from app.modules.auth.models import User, UserSession
 from app.modules.auth.schemas import PasswordChange, ProfileUpdate, SetupRequest
 from app.shared.enums import Locale
+
+logger = logging.getLogger(__name__)
 
 # How often last_seen_at is written, so reads do not become writes on every request.
 _TOUCH_INTERVAL = timedelta(seconds=60)
@@ -43,11 +47,53 @@ class NewSession:
 @dataclass(frozen=True)
 class AuthContext:
     user: User
-    session: UserSession
+    session: UserSession | None  # None in personal mode (no sessions)
+
+
+LOCAL_USERNAME = "local"
+
+
+def local_context(db: Session) -> AuthContext:
+    """Personal mode: the one local user (the oldest active account, created on first use).
+
+    Existing accounts are reused so data created earlier keeps its author.
+    """
+    user = repo.first_active_user(db)
+    if user is None:
+        try:
+            with db.begin_nested():  # concurrent first requests: the loser re-reads the row
+                user = User(
+                    username=LOCAL_USERNAME,
+                    # Nobody knows this password; it only satisfies the schema.
+                    password_hash=hash_password(generate_token(32)),
+                )
+                db.add(user)
+                db.flush()
+                audit.log(db, "local_user.created", user_id=user.id)
+        except IntegrityError:
+            user = repo.first_active_user(db)
+            if user is None:
+                raise
+    elif repo.count_users(db) > 1:
+        logger.warning(
+            "personal mode with several accounts: acting as %r, the oldest one", user.username
+        )
+    return AuthContext(user, None)
+
+
+def _implicit_local_user(db: Session) -> User | None:
+    """The placeholder created by personal mode, while nobody has ever signed in as it."""
+    if repo.count_users(db) != 1:
+        return None
+    user = repo.first_active_user(db)
+    if user is not None and user.username == LOCAL_USERNAME and user.last_login_at is None:
+        return user
+    return None
 
 
 def setup_required(db: Session) -> bool:
-    return repo.count_users(db) == 0
+    """True on a fresh database, or when only personal mode's placeholder user exists."""
+    return repo.count_users(db) == 0 or _implicit_local_user(db) is not None
 
 
 def _hash_or_raise(password: str) -> str:
@@ -61,13 +107,23 @@ def create_first_user(db: Session, data: SetupRequest, *, ip: str | None, ua: st
     """Create the initial account. Only possible while there are no users at all."""
     if not setup_required(db):
         raise ConflictError("setup.already_done")
-    user = User(
-        username=data.username,
-        password_hash=_hash_or_raise(data.password),
-        display_name=data.display_name,
-        locale=data.locale,
-    )
-    db.add(user)
+    password_hash = _hash_or_raise(data.password)
+    user = _implicit_local_user(db)
+    if user is not None:
+        # Switching from personal mode: the placeholder becomes the real account, so everything
+        # created so far keeps its author.
+        user.username = data.username
+        user.password_hash = password_hash
+        user.display_name = data.display_name
+        user.locale = data.locale
+    else:
+        user = User(
+            username=data.username,
+            password_hash=password_hash,
+            display_name=data.display_name,
+            locale=data.locale,
+        )
+        db.add(user)
     db.flush()  # takes SQLite's write lock: a concurrent setup waits here until we commit
     if repo.count_users(db) > 1:  # someone else won the race
         raise ConflictError("setup.already_done")
@@ -177,7 +233,8 @@ def resolve_session(db: Session, token: str, settings: Settings) -> AuthContext 
 
 
 def logout(db: Session, ctx: AuthContext, *, ip: str | None, ua: str | None) -> None:
-    repo.delete_session(db, ctx.session)
+    if ctx.session is not None:
+        repo.delete_session(db, ctx.session)
     audit.log(db, "logout", user_id=ctx.user.id, ip_address=ip, user_agent=ua)
 
 
@@ -199,5 +256,7 @@ def change_password(
     if not verify_password(user.password_hash, data.current_password):
         raise ValidationFailedError("auth.wrong_current_password")
     user.password_hash = _hash_or_raise(data.new_password)
-    repo.delete_user_sessions(db, user.id, except_id=ctx.session.id)  # sign out other devices
+    repo.delete_user_sessions(  # sign out other devices
+        db, user.id, except_id=ctx.session.id if ctx.session else None
+    )
     audit.log(db, "password.changed", user_id=user.id, ip_address=ip, user_agent=ua)

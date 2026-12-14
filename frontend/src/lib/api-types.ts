@@ -720,6 +720,8 @@ export interface components {
         };
         /** AuthStatus */
         AuthStatus: {
+            /** Auth Required */
+            auth_required: boolean;
             /** Setup Required */
             setup_required: boolean;
         };
@@ -3615,6 +3617,7 @@ export interface operations {
                 host_id?: string | null;
                 port_id?: string | null;
                 cve?: string | null;
+                active?: boolean;
                 sort?: "severity" | "newest" | "oldest" | "title";
                 limit?: number;
                 offset?: number;
