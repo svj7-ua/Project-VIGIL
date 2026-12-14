@@ -397,6 +397,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/projects/{project_id}/imports/nmap/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Apply Nmap
+         * @description Import the chosen addresses of an Nmap XML, all or nothing.
+         */
+        post: operations["apply_nmap_api_projects__project_id__imports_nmap_apply_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/imports/nmap/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Nmap
+         * @description Read an Nmap XML and report what importing it would do. Writes nothing.
+         */
+        post: operations["preview_nmap_api_projects__project_id__imports_nmap_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/projects/{project_id}/notes": {
         parameters: {
             query?: never;
@@ -662,6 +702,21 @@ export interface components {
             /** User Name */
             user_name?: string | null;
         };
+        /** ApplyOut */
+        ApplyOut: {
+            /** Hosts Created */
+            hosts_created: number;
+            /** Hosts Skipped */
+            hosts_skipped: number;
+            /** Hosts Updated */
+            hosts_updated: number;
+            /** Ports Created */
+            ports_created: number;
+            /** Ports Unchanged */
+            ports_unchanged: number;
+            /** Ports Updated */
+            ports_updated: number;
+        };
         /** AssetOut */
         AssetOut: {
             /**
@@ -744,6 +799,29 @@ export interface components {
             file: string;
             /** Title */
             title: string;
+        };
+        /** Body_apply_nmap_api_projects__project_id__imports_nmap_apply_post */
+        Body_apply_nmap_api_projects__project_id__imports_nmap_apply_post: {
+            /** Addresses */
+            addresses: string[];
+            /**
+             * Create Hosts
+             * @default true
+             */
+            create_hosts: boolean;
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+        };
+        /** Body_preview_nmap_api_projects__project_id__imports_nmap_preview_post */
+        Body_preview_nmap_api_projects__project_id__imports_nmap_preview_post: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
         };
         /** Counts */
         Counts: {
@@ -1355,6 +1433,41 @@ export interface components {
         PortUpdate: {
             service?: components["schemas"]["ServiceIn"] | null;
             state?: components["schemas"]["PortState"] | null;
+        };
+        /** PreviewHost */
+        PreviewHost: {
+            /** Address */
+            address: string;
+            /** Exists */
+            exists: boolean;
+            /** Host Id */
+            host_id: string | null;
+            /** Hostname */
+            hostname: string | null;
+            /** In Scope */
+            in_scope: boolean | null;
+            /** Os Name */
+            os_name: string | null;
+            /** Ports Changed */
+            ports_changed: number;
+            /** Ports New */
+            ports_new: number;
+            /** Ports Skipped */
+            ports_skipped: number;
+            /** Ports Total */
+            ports_total: number;
+            /** Ports Unchanged */
+            ports_unchanged: number;
+            status: components["schemas"]["HostStatus"];
+        };
+        /** PreviewOut */
+        PreviewOut: {
+            /** Hosts */
+            hosts: components["schemas"]["PreviewHost"][];
+            /** Scan Started At */
+            scan_started_at: string | null;
+            /** Skipped Hosts */
+            skipped_hosts: number;
         };
         /** ProfileUpdate */
         ProfileUpdate: {
@@ -3046,6 +3159,76 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PortOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    apply_nmap_api_projects__project_id__imports_nmap_apply_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_apply_nmap_api_projects__project_id__imports_nmap_apply_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApplyOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_nmap_api_projects__project_id__imports_nmap_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_preview_nmap_api_projects__project_id__imports_nmap_preview_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PreviewOut"];
                 };
             };
             /** @description Validation Error */

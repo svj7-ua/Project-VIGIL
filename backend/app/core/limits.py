@@ -19,7 +19,12 @@ from app.core.errors import error_body
 
 logger = logging.getLogger(__name__)
 
-UPLOAD_PATH = re.compile(r"^/api/projects/[^/]+/(findings|vulnerabilities)/[^/]+/evidence/file$")
+UPLOAD_PATH = re.compile(
+    r"^/api/projects/[^/]+/("
+    r"(findings|vulnerabilities)/[^/]+/evidence/file"
+    r"|imports/nmap/(preview|apply)"
+    r")$"
+)
 MULTIPART_OVERHEAD = 64 * 1024  # framing and the title field
 
 

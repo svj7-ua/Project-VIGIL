@@ -78,7 +78,12 @@ def _apply_service(db: Session, port: Port, existing: Service | None, data: Serv
 
 
 def _observe(
-    db: Session, port: Port, service: Service | None, ctx: ProjectContext, host: Host
+    db: Session,
+    port: Port,
+    service: Service | None,
+    ctx: ProjectContext,
+    host: Host,
+    source: ObservationSource = ObservationSource.MANUAL,
 ) -> None:
     """Append a snapshot and bump the ``last_seen`` timestamps of the port and its host."""
     now = utcnow()
@@ -96,7 +101,7 @@ def _observe(
             service_product=service.product if service else None,
             service_version=service.version if service else None,
             banner=service.banner if service else None,
-            source=ObservationSource.MANUAL,
+            source=source,
             user_id=ctx.user.id,
         )
     )
@@ -164,7 +169,13 @@ def list_for_project(
     return Page[ProjectPortOut](items=items, total=total, limit=page.limit, offset=page.offset)
 
 
-def create_port(db: Session, ctx: ProjectContext, host_id: uuid.UUID, data: PortCreate) -> PortOut:
+def create_port(
+    db: Session,
+    ctx: ProjectContext,
+    host_id: uuid.UUID,
+    data: PortCreate,
+    source: ObservationSource = ObservationSource.MANUAL,
+) -> PortOut:
     host = hosts_service.get_host(db, ctx, host_id)
     if repo.find(db, host.id, data.number, data.protocol):
         raise ConflictError("port.duplicate")
@@ -182,7 +193,7 @@ def create_port(db: Session, ctx: ProjectContext, host_id: uuid.UUID, data: Port
     flush_or_conflict(db, "port.duplicate")
     service = _apply_service(db, port, None, data.service) if data.service else None
     db.flush()
-    _observe(db, port, service, ctx, host)
+    _observe(db, port, service, ctx, host, source)
     activity.record(
         db,
         project_id=ctx.project.id,
@@ -196,7 +207,13 @@ def create_port(db: Session, ctx: ProjectContext, host_id: uuid.UUID, data: Port
     return _port_out(port, service)
 
 
-def update_port(db: Session, ctx: ProjectContext, port_id: uuid.UUID, data: PortUpdate) -> PortOut:
+def update_port(
+    db: Session,
+    ctx: ProjectContext,
+    port_id: uuid.UUID,
+    data: PortUpdate,
+    source: ObservationSource = ObservationSource.MANUAL,
+) -> PortOut:
     port, host = get_port(db, ctx, port_id)
     fields = data.model_dump(exclude_unset=True)
     service = repo.get_service(db, port.id)
@@ -214,7 +231,7 @@ def update_port(db: Session, ctx: ProjectContext, port_id: uuid.UUID, data: Port
     db.flush()
 
     # Every update is also an observation, even when nothing changed ("seen again").
-    _observe(db, port, service, ctx, host)
+    _observe(db, port, service, ctx, host, source)
     changes = activity.diff(old, _flat(port, service))
     if changes:
         activity.record(

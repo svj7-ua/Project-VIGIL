@@ -182,6 +182,20 @@ account-mode controls below apply only with `VIGIL_AUTH_ENABLED=true`.
    CI definition, installation/usage/operations docs.
 6. (Optional, later) desktop packaging with Tauri.
 
+## Nmap import
+
+* `modules/imports`: `parser.py` (pure: bytes -> hosts/ports, `defusedxml`, hard limits of 2 048 hosts and
+  20 000 ports), `scope.py` (is an IP inside the in-scope targets: a warning only), `service.py`,
+  `router.py` (`POST /projects/{id}/imports/nmap/preview|apply`, editors only).
+* Two steps over the same uploaded file, so the server stores nothing between them: `preview` writes
+  nothing; `apply` runs in one transaction for the addresses the user chose.
+* Merge rules: an existing host (same IP, preferring the same hostname) only gets its status updated and
+  its OS filled in when empty; an existing port gets Nmap's state and the service fields Nmap provides
+  while keeping notes, references, banner and flags. Every imported port appends a
+  `PortObservation(source=import)`, changed or not. Creation and updates reuse the host/port services
+  (`source` parameter), so activity and validation are the same as by hand.
+* The upload size limit (`core/limits.py`) also covers these routes.
+
 ## Testing and hardening (Phase 5)
 
 * Backend: pytest on a real SQLite database built by the migrations. Frontend: vitest +
@@ -194,5 +208,6 @@ account-mode controls below apply only with `VIGIL_AUTH_ENABLED=true`.
 
 ### Out of scope (not built)
 
-Member/role management UI, PostgreSQL support, PDF/HTML reports, importing scanner output (Nmap),
+Member/role management UI, PostgreSQL support, PDF/HTML reports, importing scanner output other than
+Nmap XML (NSE script output is not imported either),
 real multi-user operation, desktop packaging.

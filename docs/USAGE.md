@@ -15,6 +15,14 @@ Switch language (Español de España / English) from the top bar. / Cambia el id
    else is scoped to it. Roles: owner, editor, viewer.
 2. **Targets and hosts / Objetivos y hosts** — *Authorised scope* holds IPs, domains, CIDR ranges and
    URLs, marked in or out of scope. Hosts are the machines you discover; open a host to add its ports.
+   **Importing an Nmap scan / Importar un escaneo de Nmap**: run Nmap yourself with XML output
+   (`nmap -sV -O -oX salida.xml <objetivo>`) and use **Import Nmap** on the Hosts tab. The XML may hold
+   one or many IPs. Step 1 *Analyse* shows, per host, what is new or changed and warns about IPs outside
+   your authorised scope (nothing is saved); step 2 imports the hosts you tick, all or nothing. Existing
+   hosts and ports are updated without touching what you wrote by hand (names, tags, notes, references,
+   flags), and every imported port adds an *Imported* entry to its history, so re-importing is safe.
+   VIGIL never runs Nmap: it only reads the file. Not imported: NSE script output, traceroute, MAC;
+   `sctp` ports are skipped. Only XML (`-oX`), not `-oN`/`-oG`.
 3. **Ports and services / Puertos y servicios** — added from the host detail. Every save adds an
    observation: the history is never overwritten.
 4. **Vulnerabilities / Vulnerabilidades** — tied to a host (and optionally a port), with CVE/CWE/CVSS.

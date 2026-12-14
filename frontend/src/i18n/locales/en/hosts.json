@@ -58,5 +58,51 @@
     "back": "Back to hosts",
     "notFound": "The host does not exist in this project.",
     "info": "Information"
+  },
+  "nmap": {
+    "button": "Import Nmap",
+    "title": "Import Nmap result",
+    "intro": "Upload the XML result of an Nmap scan (one or several IPs). Hosts, ports and services are added or updated without overwriting what you wrote by hand, and every port gets an \"Imported\" entry in its history.",
+    "exampleFile": "output.xml",
+    "exampleTarget": "target",
+    "file": "Nmap XML file",
+    "neverRuns": "VIGIL does not run Nmap or scan anything: it only reads the file you upload.",
+    "analyse": "Analyse",
+    "analysing": "Analysing…",
+    "pick": "Choose which hosts to import. Nothing is saved until you press Import.",
+    "import": "Import",
+    "selectHost": "Import {{address}}",
+    "columns": {
+      "host": "Host",
+      "os": "Operating system",
+      "ports": "Ports"
+    },
+    "exists": "Already exists",
+    "isNew": "New",
+    "outOfScope": "Outside the authorised scope",
+    "portCounts": "{{total}} ports · {{created}} new · {{changed}} changed",
+    "skippedPorts_one": "{{count}} port skipped (unsupported protocol)",
+    "skippedPorts_other": "{{count}} ports skipped (unsupported protocol)",
+    "skippedHosts_one": "{{count}} host in the file has no IP and is ignored.",
+    "skippedHosts_other": "{{count}} hosts in the file have no IP and are ignored.",
+    "createHosts": "Create hosts that do not exist yet",
+    "importN_one": "Import {{count}} host",
+    "importN_other": "Import {{count}} hosts",
+    "importing": "Importing…",
+    "done": "Import complete.",
+    "result": {
+      "hostsCreated_one": "{{count}} host created",
+      "hostsCreated_other": "{{count}} hosts created",
+      "hostsUpdated_one": "{{count}} host updated",
+      "hostsUpdated_other": "{{count}} hosts updated",
+      "hostsSkipped_one": "{{count}} host skipped (does not exist)",
+      "hostsSkipped_other": "{{count}} hosts skipped (do not exist)",
+      "portsCreated_one": "{{count}} port created",
+      "portsCreated_other": "{{count}} ports created",
+      "portsUpdated_one": "{{count}} port updated",
+      "portsUpdated_other": "{{count}} ports updated",
+      "portsUnchanged_one": "{{count}} port unchanged (observation added)",
+      "portsUnchanged_other": "{{count}} ports unchanged (observations added)"
+    }
   }
 }

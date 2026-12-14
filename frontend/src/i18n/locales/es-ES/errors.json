@@ -54,5 +54,10 @@
   "note.not_author": "Solo el autor o el propietario del proyecto puede modificar esta nota.",
   "note.single_target": "Una nota solo puede referirse a un elemento.",
   "export.unknown_entity": "La exportación solicitada no existe.",
-  "auth.disabled": "No disponible: VIGIL funciona en modo personal."
+  "auth.disabled": "No disponible: VIGIL funciona en modo personal.",
+  "import.invalid_xml": "El archivo no es un documento XML válido.",
+  "import.not_nmap": "No parece un resultado XML de Nmap (nmap -oX).",
+  "import.too_large": "El archivo tiene demasiados hosts o puertos para importarlo.",
+  "import.nothing_selected": "Selecciona al menos un host para importar.",
+  "import.address_unknown": "La dirección {{address}} no está en el archivo."
 }

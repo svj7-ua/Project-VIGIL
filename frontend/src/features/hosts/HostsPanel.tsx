@@ -15,6 +15,7 @@ import { useDebounced, useInitialParam } from "../../lib/hooks";
 import { HOST_STATUSES } from "../../lib/types";
 import type { Host, HostStatus, Page, Tag } from "../../lib/types";
 import { HostForm } from "./HostForm";
+import { NmapImportDialog } from "./NmapImportDialog";
 
 const LIMIT = 25;
 
@@ -26,6 +27,7 @@ export function HostsPanel({ projectId, canEdit }: { projectId: string; canEdit:
   const [tag, setTag] = useState("");
   const [offset, setOffset] = useState(0);
   const [creating, setCreating] = useState(false);
+  const [importing, setImporting] = useState(false);
   const search = useDebounced(q);
 
   const query = useQuery({
@@ -124,9 +126,12 @@ export function HostsPanel({ projectId, canEdit }: { projectId: string; canEdit:
           ))}
         </Select>
         {canEdit && (
-          <Button variant="primary" className="ml-auto" onClick={() => setCreating(true)}>
-            {t("hosts:hosts.new")}
-          </Button>
+          <div className="ml-auto flex gap-2">
+            <Button onClick={() => setImporting(true)}>{t("hosts:nmap.button")}</Button>
+            <Button variant="primary" onClick={() => setCreating(true)}>
+              {t("hosts:hosts.new")}
+            </Button>
+          </div>
         )}
       </div>
       {query.isPending ? (
@@ -146,6 +151,7 @@ export function HostsPanel({ projectId, canEdit }: { projectId: string; canEdit:
           <Pagination total={query.data.total} limit={LIMIT} offset={offset} onChange={setOffset} />
         </>
       )}
+      {importing && <NmapImportDialog projectId={projectId} onClose={() => setImporting(false)} />}
       {creating && (
         <HostForm
           projectId={projectId}

@@ -31,6 +31,7 @@ Set `VIGIL_AUTH_ENABLED=true` for account mode: the controls marked *(account mo
 | Uploads | Extension allow-list **and** magic bytes must agree; whole-file UTF-8/NUL check for text; size counted by middleware (also chunked); random storage name; SHA-256 | `test_evidence`, `test_hardening` |
 | Downloads | `attachment` by default; inline only for verified raster images; `CSP: default-src 'none'; sandbox` on file responses | `test_evidence` |
 | Content | Markdown without raw HTML; references reject `javascript:`/`data:`/`file:`; no `dangerouslySetInnerHTML` | frontend tests, E2E |
+| Nmap import | Foreign XML parsed with `defusedxml` (no DTD, entities or XXE; billion-laughs rejected); size limit plus 2 048 hosts / 20 000 ports; values clipped and control characters removed; editors only; preview writes nothing; all-or-nothing apply | `test_import_nmap`, E2E |
 | Export | Formula-injection-safe CSV; no attachment bytes, storage keys or user ids | `test_export` |
 | Search | LIKE patterns are bound and escaped | `test_search` |
 | Secrets | `secret.key` created atomically with mode 0600; `.env`, `data/`, `*.db` git-ignored | `test_review_regressions` |

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<nmaprun scanner="nmap" args="nmap -sV -O -oX scan.xml 10.0.0.0/30" start="4102444800" version="7.95">
+<host starttime="4102444801" endtime="1767225700"><status state="up" reason="echo-reply"/>
+<address addr="10.0.0.5" addrtype="ipv4"/><address addr="AA:BB:CC:DD:EE:FF" addrtype="mac"/>
+<hostnames><hostname name="web-01.example.com" type="PTR"/></hostnames>
+<ports>
+<extraports state="closed" count="995"/>
+<port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh" product="OpenSSH" version="8.9p1" extrainfo="Ubuntu Linux; protocol 2.0" method="probed"/></port>
+<port protocol="tcp" portid="443"><state state="open"/><service name="https" product="nginx" version="1.24.0"/></port>
+<port protocol="tcp" portid="8080"><state state="open|filtered"/></port>
+<port protocol="udp" portid="161"><state state="open"/><service name="snmp"/></port>
+<port protocol="sctp" portid="132"><state state="open"/></port>
+</ports>
+<os><osmatch name="Linux 4.15" accuracy="80"/><osmatch name="Linux 5.4 - 5.15" accuracy="97"/></os>
+</host>
+<host starttime="4102444802"><status state="up"/><address addr="2001:db8::1" addrtype="ipv6"/>
+<hostnames><hostname name="v6.example.com" type="user"/></hostnames>
+<ports><port protocol="tcp" portid="80"><state state="closed"/></port></ports></host>
+<host><status state="down"/><address addr="10.0.0.6" addrtype="ipv4"/></host>
+<host><status state="up"/><address addr="AA:BB:CC:00:00:01" addrtype="mac"/></host>
+</nmaprun>

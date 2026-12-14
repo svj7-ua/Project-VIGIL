@@ -58,5 +58,51 @@
     "back": "Volver a hosts",
     "notFound": "El host no existe en este proyecto.",
     "info": "Información"
+  },
+  "nmap": {
+    "button": "Importar Nmap",
+    "title": "Importar resultado de Nmap",
+    "intro": "Sube el resultado XML de un escaneo de Nmap (una o varias IP). Los hosts, puertos y servicios se añaden o actualizan sin pisar lo que escribiste a mano, y cada puerto queda en su historial como «Importado».",
+    "exampleFile": "salida.xml",
+    "exampleTarget": "objetivo",
+    "file": "Archivo XML de Nmap",
+    "neverRuns": "VIGIL no ejecuta Nmap ni escanea nada: solo lee el archivo que subes.",
+    "analyse": "Analizar",
+    "analysing": "Analizando…",
+    "pick": "Elige qué hosts importar. Nada se guarda hasta que pulses Importar.",
+    "import": "Importar",
+    "selectHost": "Importar {{address}}",
+    "columns": {
+      "host": "Host",
+      "os": "Sistema operativo",
+      "ports": "Puertos"
+    },
+    "exists": "Ya existe",
+    "isNew": "Nuevo",
+    "outOfScope": "Fuera del alcance autorizado",
+    "portCounts": "{{total}} puertos · {{created}} nuevos · {{changed}} con cambios",
+    "skippedPorts_one": "{{count}} puerto omitido (protocolo no admitido)",
+    "skippedPorts_other": "{{count}} puertos omitidos (protocolo no admitido)",
+    "skippedHosts_one": "{{count}} host del archivo no tiene IP y se ignora.",
+    "skippedHosts_other": "{{count}} hosts del archivo no tienen IP y se ignoran.",
+    "createHosts": "Crear los hosts que no existan",
+    "importN_one": "Importar {{count}} host",
+    "importN_other": "Importar {{count}} hosts",
+    "importing": "Importando…",
+    "done": "Importación completada.",
+    "result": {
+      "hostsCreated_one": "{{count}} host creado",
+      "hostsCreated_other": "{{count}} hosts creados",
+      "hostsUpdated_one": "{{count}} host actualizado",
+      "hostsUpdated_other": "{{count}} hosts actualizados",
+      "hostsSkipped_one": "{{count}} host omitido (no existe)",
+      "hostsSkipped_other": "{{count}} hosts omitidos (no existen)",
+      "portsCreated_one": "{{count}} puerto creado",
+      "portsCreated_other": "{{count}} puertos creados",
+      "portsUpdated_one": "{{count}} puerto actualizado",
+      "portsUpdated_other": "{{count}} puertos actualizados",
+      "portsUnchanged_one": "{{count}} puerto sin cambios (observación añadida)",
+      "portsUnchanged_other": "{{count}} puertos sin cambios (observación añadida)"
+    }
   }
 }
