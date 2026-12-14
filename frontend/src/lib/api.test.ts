@@ -1,0 +1,59 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { resources } from "../i18n";
+import { ApiError, api, errorKey } from "./api";
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe("api client", () => {
+  it("turns an error body into an ApiError with the backend code", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: false,
+        status: 404,
+        json: async () => ({ error: { code: "error.not_found", params: {} } }),
+      }),
+    );
+    await expect(api("/x")).rejects.toMatchObject({ code: "error.not_found", status: 404 });
+  });
+
+  it("maps a network failure to error.network", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("fail")));
+    await expect(api("/x")).rejects.toMatchObject({ code: "error.network" });
+  });
+
+  it("handles 204 No Content without throwing", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, status: 204 }));
+    await expect(api("/x")).resolves.toBeUndefined();
+  });
+
+  it("keeps caller headers given as a Headers object", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({}) });
+    vi.stubGlobal("fetch", fetchMock);
+    await api("/x", { headers: new Headers({ "X-CSRF-Token": "abc" }) });
+    const sent = fetchMock.mock.calls[0][1].headers as Headers;
+    expect(sent.get("X-CSRF-Token")).toBe("abc");
+    expect(sent.get("Accept")).toBe("application/json");
+  });
+
+  it("errorKey falls back to the generic key for non-API errors", () => {
+    expect(errorKey(new Error("boom"))).toBe("error.internal");
+    expect(errorKey(new ApiError("error.forbidden", 403))).toBe("error.forbidden");
+  });
+});
+
+describe("error codes", () => {
+  it("every backend error code has a translation in both languages", () => {
+    // Keep in sync with backend/app/core/errors.py (_HTTP_CODES, DomainError subclasses).
+    const codes = [
+      "error.bad_request", "error.unauthorized", "error.forbidden", "error.not_found",
+      "error.method_not_allowed", "error.conflict", "error.payload_too_large",
+      "error.rate_limited", "error.validation", "error.http", "error.internal", "error.network",
+    ];
+    for (const locale of ["es-ES", "en"] as const) {
+      const errors = resources[locale].errors as Record<string, string>;
+      for (const code of codes) expect(errors[code]?.trim(), `${locale}:${code}`).toBeTruthy();
+    }
+  });
+});

@@ -1,0 +1,14 @@
+{
+  "error.bad_request": "The request is not valid.",
+  "error.unauthorized": "You need to sign in.",
+  "error.forbidden": "You do not have permission to perform this action.",
+  "error.not_found": "The resource was not found.",
+  "error.method_not_allowed": "Method not allowed.",
+  "error.conflict": "The resource conflicts with an existing one.",
+  "error.payload_too_large": "The file or request is too large.",
+  "error.rate_limited": "Too many attempts. Please try again later.",
+  "error.validation": "The form contains invalid data.",
+  "error.http": "Communication error with the server.",
+  "error.internal": "Internal error. Please try again.",
+  "error.network": "Cannot reach the server."
+}

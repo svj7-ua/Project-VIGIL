@@ -1,0 +1,7 @@
+{
+  "app": { "name": "VIGIL", "tagline": "Vulnerability Identification, Gathering & Inspection Log" },
+  "language": { "label": "Language", "es-ES": "Español (España)", "en": "English" },
+  "status": { "apiOk": "API connected", "apiDown": "API unavailable", "checking": "Checking…" },
+  "placeholder": { "comingSoon": "This section will be available in a later phase." },
+  "notFound": { "title": "Page not found", "back": "Back to dashboard" }
+}

@@ -1,0 +1,14 @@
+{
+  "error.bad_request": "La solicitud no es válida.",
+  "error.unauthorized": "Necesitas iniciar sesión.",
+  "error.forbidden": "No tienes permiso para realizar esta acción.",
+  "error.not_found": "No se ha encontrado el recurso.",
+  "error.method_not_allowed": "Método no permitido.",
+  "error.conflict": "El recurso entra en conflicto con uno existente.",
+  "error.payload_too_large": "El archivo o la petición es demasiado grande.",
+  "error.rate_limited": "Demasiados intentos. Inténtalo de nuevo más tarde.",
+  "error.validation": "Hay datos no válidos en el formulario.",
+  "error.http": "Error de comunicación con el servidor.",
+  "error.internal": "Error interno. Inténtalo de nuevo.",
+  "error.network": "No se puede conectar con el servidor."
+}

@@ -1,0 +1,43 @@
+"""Imports every ORM model so ``Base.metadata`` is complete (used by Alembic and tests)."""
+
+from app.core.database import Base
+from app.modules.activity.models import ActivityEvent
+from app.modules.audit.models import AuditLogEntry
+from app.modules.auth.models import User, UserSession
+from app.modules.findings.models import (
+    Attachment,
+    Evidence,
+    Finding,
+    FindingAsset,
+    finding_vulnerabilities,
+)
+from app.modules.hosts.models import Host, Tag, host_tags
+from app.modules.notes.models import Note
+from app.modules.ports.models import Port, PortObservation, Service
+from app.modules.projects.models import Project, ProjectMember
+from app.modules.targets.models import Target
+from app.modules.vulnerabilities.models import Vulnerability
+
+__all__ = [
+    "ActivityEvent",
+    "Attachment",
+    "AuditLogEntry",
+    "Base",
+    "Evidence",
+    "Finding",
+    "FindingAsset",
+    "Host",
+    "Note",
+    "Port",
+    "PortObservation",
+    "Project",
+    "ProjectMember",
+    "Service",
+    "Tag",
+    "Target",
+    "User",
+    "UserSession",
+    "Vulnerability",
+    "finding_vulnerabilities",
+    "host_tags",
+]

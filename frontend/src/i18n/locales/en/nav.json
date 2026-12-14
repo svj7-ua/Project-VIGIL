@@ -1,0 +1,11 @@
+{
+  "mainNavigation": "Main navigation",
+  "dashboard": "Dashboard",
+  "projects": "Projects",
+  "hosts": "Targets & Hosts",
+  "ports": "Ports & Services",
+  "vulnerabilities": "Vulnerabilities",
+  "findings": "Findings",
+  "activity": "Activity Log",
+  "settings": "Settings"
+}

@@ -1,0 +1,7 @@
+{
+  "app": { "name": "VIGIL", "tagline": "Registro de identificación, recopilación e inspección de vulnerabilidades" },
+  "language": { "label": "Idioma", "es-ES": "Español (España)", "en": "English" },
+  "status": { "apiOk": "API conectada", "apiDown": "API no disponible", "checking": "Comprobando…" },
+  "placeholder": { "comingSoon": "Esta sección estará disponible en una fase posterior." },
+  "notFound": { "title": "Página no encontrada", "back": "Volver al panel" }
+}

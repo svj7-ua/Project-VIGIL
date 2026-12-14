@@ -1,0 +1,11 @@
+{
+  "mainNavigation": "Navegación principal",
+  "dashboard": "Panel",
+  "projects": "Proyectos",
+  "hosts": "Objetivos y hosts",
+  "ports": "Puertos y servicios",
+  "vulnerabilities": "Vulnerabilidades",
+  "findings": "Hallazgos",
+  "activity": "Registro de actividad",
+  "settings": "Ajustes"
+}
