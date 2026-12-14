@@ -9,6 +9,7 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.database import utcnow
@@ -28,6 +29,7 @@ from app.modules.ports.schemas import (
     ServiceOut,
 )
 from app.modules.projects.service import ProjectContext
+from app.modules.vulnerabilities.models import Vulnerability
 from app.shared.enums import ObservationSource, PortProtocol, PortState
 from app.shared.pagination import Page, PageParams
 from app.shared.persistence import flush_or_conflict
@@ -239,6 +241,24 @@ def delete_port(db: Session, ctx: ProjectContext, port_id: uuid.UUID) -> None:
         action="deleted",
         summary=_label(host, port),
     )
+    # Vulnerabilities on this port fall back to "whole host" (port_id -> NULL): say so in their
+    # own history instead of letting them change silently.
+    label = _label(host, port)
+    for vuln in db.scalars(
+        select(Vulnerability).where(
+            Vulnerability.project_id == ctx.project.id, Vulnerability.port_id == port.id
+        )
+    ):
+        activity.record(
+            db,
+            project_id=ctx.project.id,
+            user_id=ctx.user.id,
+            entity_type="vulnerability",
+            entity_id=vuln.id,
+            action="updated",
+            summary=vuln.title,
+            changes={"port": [label, None]},
+        )
     # The service goes with the port (CASCADE); observations are kept (port_id -> NULL).
     db.delete(port)
 

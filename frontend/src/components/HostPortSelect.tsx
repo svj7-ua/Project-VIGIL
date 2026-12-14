@@ -1,11 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
-import { api } from "../lib/api";
+import { api, qs } from "../lib/api";
 import type { Host, Page, Port } from "../lib/types";
+import { AsyncSelect } from "./ui/AsyncSelect";
+import type { SelectOption } from "./ui/AsyncSelect";
 import { Select } from "./ui/Field";
 
-/** The project's hosts (up to 200) for selectors. */
+export const hostOption = (h: Host): SelectOption => ({
+  id: h.id,
+  label: h.ip_address ? `${h.name} (${h.ip_address})` : h.name,
+});
+
+/** The project's first hosts (up to 200), for the simple filter dropdowns of the lists. */
 export function useProjectHosts(projectId: string) {
   return useQuery({
     queryKey: ["hosts", projectId, "options"],
@@ -37,7 +44,11 @@ export function HostPortSelect({
   portLabel,
 }: Props) {
   const { t } = useTranslation("common");
-  const hosts = useProjectHosts(projectId);
+  const selectedHost = useQuery({
+    queryKey: ["hosts", projectId, "one", hostId],
+    queryFn: async () => hostOption(await api<Host>(`/projects/${projectId}/hosts/${hostId}`)),
+    enabled: !!hostId,
+  });
   const ports = useQuery({
     queryKey: ["host-ports", projectId, hostId],
     queryFn: () => api<Port[]>(`/projects/${projectId}/hosts/${hostId}/ports`),
@@ -50,19 +61,19 @@ export function HostPortSelect({
         <label htmlFor={`${idPrefix}-host`} className="mb-1 block text-xs font-medium text-muted">
           {hostLabel}
         </label>
-        <Select
+        <AsyncSelect
           id={`${idPrefix}-host`}
+          ariaLabel={hostLabel}
           value={hostId}
-          onChange={(e) => onChange({ hostId: e.target.value, portId: "" })}
-        >
-          <option value="">{t("labels.none")}</option>
-          {(hosts.data?.items ?? []).map((h) => (
-            <option key={h.id} value={h.id}>
-              {h.name}
-              {h.ip_address ? ` (${h.ip_address})` : ""}
-            </option>
-          ))}
-        </Select>
+          onChange={(id) => onChange({ hostId: id, portId: "" })}
+          emptyLabel={t("labels.none")}
+          searchPlaceholder={t("labels.search")}
+          queryKey={["hosts", projectId, "options"]}
+          fetchOptions={async (q) =>
+            (await api<Page<Host>>(`/projects/${projectId}/hosts${qs({ q, limit: 50 })}`)).items.map(hostOption)
+          }
+          selected={selectedHost.data ?? null}
+        />
       </div>
       <div>
         <label htmlFor={`${idPrefix}-port`} className="mb-1 block text-xs font-medium text-muted">

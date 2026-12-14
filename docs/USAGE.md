@@ -1,0 +1,37 @@
+# Usage / Uso
+
+VIGIL **records** what you find during an *authorised* assessment. It never scans, exploits or runs
+commands. / VIGIL **registra** lo que encuentras durante una auditoría *autorizada*. Nunca escanea,
+explota ni ejecuta comandos.
+
+Switch language (Español de España / English) from the top bar. / Cambia el idioma en la barra superior.
+
+## Typical workflow / Flujo habitual
+
+1. **Projects / Proyectos** — create one per engagement and make it the *active project*; everything
+   else is scoped to it. Roles: owner, editor, viewer.
+2. **Targets and hosts / Objetivos y hosts** — *Authorised scope* holds IPs, domains, CIDR ranges and
+   URLs, marked in or out of scope. Hosts are the machines you discover; open a host to add its ports.
+3. **Ports and services / Puertos y servicios** — added from the host detail. Every save adds an
+   observation: the history is never overwritten.
+4. **Vulnerabilities / Vulnerabilidades** — tied to a host (and optionally a port), with CVE/CWE/CVSS.
+   The severity is *yours*: CVSS only suggests one. "Active" excludes remediated and false positives.
+5. **Findings / Hallazgos** — the item you would put in a report: affected assets, linked
+   vulnerabilities (searchable selector), impact, reproduction steps, remediation.
+6. **Evidence / Evidencias** — text snippets or files (png, jpg, gif, webp, pdf, zip, pcap, txt, log,
+   md, csv, json; 25 MB by default). Images are previewed; everything else downloads.
+7. **Notes / Notas** — Markdown on hosts, ports, services, vulnerabilities and findings. HTML is shown
+   as text, never executed.
+8. **Dashboard / Panel** — counts and charts; every bar opens the filtered list.
+9. **Search / Búsqueda** — the box in the top bar (press `/`) searches the whole active project.
+10. **Export** — in the dashboard: full project as JSON, or CSV for hosts, ports, vulnerabilities and
+    findings (Excel-safe; spreadsheet formulas are neutralised). Attachments are not exported, only
+    their metadata.
+11. **Activity log / Registro de actividad** — who changed what, read-only.
+
+## Tips / Consejos
+
+* Everything you type is data, never a command. Paste scanner output as text evidence if you want it
+  kept.
+* Deleting a host deletes its ports, vulnerabilities' links, notes and attachments: you are asked first.
+* Back up before big changes: `vigil backup` ([OPERATIONS.md](OPERATIONS.md)).

@@ -4,16 +4,16 @@ import type { ReactElement } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { vi } from "vitest";
 
-type Handler = (init: RequestInit | undefined) => { status?: number; body?: unknown };
+type Handler = (init: RequestInit | undefined, url: string) => { status?: number; body?: unknown };
 
 /** Stubs `fetch` with per-route handlers keyed "METHOD /api/path"; unknown routes answer 404. */
 export function mockApi(routes: Record<string, Handler | { status?: number; body?: unknown }>) {
-  const calls: { key: string; init?: RequestInit }[] = [];
+  const calls: { key: string; url: string; init?: RequestInit }[] = [];
   const fn = vi.fn(async (url: string, init?: RequestInit) => {
     const key = `${(init?.method ?? "GET").toUpperCase()} ${url.split("?")[0]}`;
-    calls.push({ key, init });
+    calls.push({ key, url, init });
     const route = routes[key];
-    const res = typeof route === "function" ? route(init) : route;
+    const res = typeof route === "function" ? route(init, url) : route;
     if (!res) {
       return { ok: false, status: 404, json: async () => ({ error: { code: "error.not_found", params: {} } }) };
     }

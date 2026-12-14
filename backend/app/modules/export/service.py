@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from app import __version__
 from app.core.errors import NotFoundError
 from app.modules.activity.models import ActivityEvent
+from app.modules.auth.models import User
 from app.modules.findings.models import (
     Attachment,
     Evidence,
@@ -83,6 +84,26 @@ def _ports_with_hosts(db: Session, project_id: uuid.UUID):
     ).all()
 
 
+_USER_KEYS = ("created_by", "author_id", "user_id", "uploaded_by")
+
+
+def _names_for_user_ids(db: Session, data: dict[str, Any]) -> None:
+    """Replace internal user ids with the visible name (``created_by`` -> ``created_by_name``)."""
+    sections = [v for v in data.values() if isinstance(v, list)] + [data["project"]]
+    rows = [r for s in sections for r in (s if isinstance(s, list) else [s]) if isinstance(r, dict)]
+    ids = {uuid.UUID(r[k]) for r in rows for k in _USER_KEYS if r.get(k)}
+    names = {}
+    if ids:
+        for uid, display, username in db.execute(
+            select(User.id, User.display_name, User.username).where(User.id.in_(ids))
+        ):
+            names[str(uid)] = display or username
+    for r in rows:
+        for k in _USER_KEYS:
+            if k in r:
+                r[f"{k.removesuffix('_id')}_name"] = names.get(r.pop(k) or "")
+
+
 def export_json(db: Session, project: Project) -> dict[str, Any]:
     pid = project.id
     tags = _tags_by_host(db, pid)
@@ -148,7 +169,7 @@ def export_json(db: Session, project: Project) -> dict[str, Any]:
         d["tags"] = tags.get(h.id, [])
         hosts.append(d)
 
-    return {
+    data = {
         "vigil_export_version": EXPORT_VERSION,
         "app_version": __version__,
         "exported_at": datetime.now(UTC).isoformat(),
@@ -170,6 +191,8 @@ def export_json(db: Session, project: Project) -> dict[str, Any]:
             for a in _all(db, ActivityEvent, pid, (ActivityEvent.occurred_at, ActivityEvent.id))
         ],
     }
+    _names_for_user_ids(db, data)
+    return data
 
 
 def _iso(value: Any) -> Any:

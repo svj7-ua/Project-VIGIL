@@ -12,6 +12,7 @@ Defence in depth, because an uploaded file comes from the outside even in a loca
 
 from __future__ import annotations
 
+import codecs
 import hashlib
 import secrets
 import unicodedata
@@ -96,13 +97,34 @@ def sniff(head: bytes) -> FileType | None:
 
 def looks_like_text(head: bytes) -> bool:
     """Plain text: no NUL bytes and decodable as UTF-8 (a cut multibyte tail is tolerated)."""
-    if b"\x00" in head:
-        return False
-    try:
-        head.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        return exc.start >= len(head) - 3 and exc.reason == "unexpected end of data"
-    return True
+    checker = TextChecker()
+    return checker.feed(head) and checker.finish(final=False)
+
+
+class TextChecker:
+    """Incremental "is this plain UTF-8 text?" check over the whole of a stream."""
+
+    def __init__(self) -> None:
+        self._decoder = codecs.getincrementaldecoder("utf-8")()
+
+    def feed(self, chunk: bytes) -> bool:
+        if b"\x00" in chunk:
+            return False
+        try:
+            self._decoder.decode(chunk)
+        except UnicodeDecodeError:
+            return False
+        return True
+
+    def finish(self, *, final: bool = True) -> bool:
+        """With ``final`` a dangling partial character at the end of the stream is invalid."""
+        if not final:
+            return True
+        try:
+            self._decoder.decode(b"", final=True)
+        except UnicodeDecodeError:
+            return False
+        return True
 
 
 def clean_filename(name: str | None) -> str:
@@ -146,6 +168,8 @@ def store_upload(
     digest = hashlib.sha256()
     size = 0
     head = b""
+    text_ok = TextChecker() if expected is TEXT else None
+    text_valid = True
     try:
         with partial.open("wb") as out:
             while chunk := source.read(CHUNK):
@@ -155,11 +179,16 @@ def store_upload(
                 if len(head) < 4096:
                     head += chunk[: 4096 - len(head)]
                 digest.update(chunk)
+                if text_ok is not None and text_valid:
+                    text_valid = text_ok.feed(chunk)
                 out.write(chunk)
         if size == 0:
             raise ValidationFailedError("attachment.empty")
         detected = sniff(head)
-        content_ok = looks_like_text(head) if expected is TEXT else detected == expected
+        if text_ok is not None:
+            content_ok = text_valid and text_ok.finish()
+        else:
+            content_ok = detected == expected
         if not content_ok:
             raise ValidationFailedError("attachment.content_mismatch")
         partial.replace(final)

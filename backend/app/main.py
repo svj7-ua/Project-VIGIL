@@ -10,6 +10,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from app import __version__
 from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
+from app.core.limits import UploadSizeLimitMiddleware
 from app.core.middleware import SecurityHeadersMiddleware
 from app.core.ratelimit import RateLimiter
 from app.core.spa import mount_frontend
@@ -47,6 +48,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.login_limiter = RateLimiter(settings.login_rate_limit_per_minute)
 
+    app.add_middleware(UploadSizeLimitMiddleware, max_upload_mb=lambda: settings.max_upload_mb)
     app.add_middleware(SecurityHeadersMiddleware)
     # Added last = outermost: rejects foreign Host headers (DNS rebinding) before anything runs.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)

@@ -55,7 +55,8 @@
     "name": "Name",
     "status": "Status",
     "type": "Type",
-    "tags": "Tags"
+    "tags": "Tags",
+    "search": "Search…"
   },
   "confirm": {
     "deleteTitle": "Delete “{{name}}”?",

@@ -30,7 +30,8 @@
   "vulns": {
     "add": "Link vulnerability",
     "choose": "Select a vulnerability",
-    "none": "No linked vulnerabilities."
+    "none": "No linked vulnerabilities.",
+    "search": "Search vulnerabilities…"
   },
   "filters": {
     "allSeverities": "All severities",

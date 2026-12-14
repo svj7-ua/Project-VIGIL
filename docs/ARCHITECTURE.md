@@ -83,13 +83,12 @@ Tracked here so they are handled in the phase that makes them reachable:
   evidence through a cascade must purge their attachments first (`evidence.service.purge_for_*`), as
   `delete_host` does. Validate `evidence.attachment_id RESTRICT` on PostgreSQL before declaring
   PostgreSQL supported (only SQLite is tested today).
-* **Upload size limit is enforced after spooling.** FastAPI/Starlette parse the multipart body into a
-  temporary file before the endpoint runs; `Content-Length` is pre-checked and the stored size is
-  capped, but a chunked body without `Content-Length` is still spooled first. Acceptable on a local
-  app; a reverse proxy or an ASGI body-size middleware would close it.
-* **Text uploads are validated on their first 4 KB only**, and the selectors for hosts/vulnerabilities
-  list at most 200 items (remote search is pending).
-* **Deleting a port leaves no activity trace on its vulnerabilities** (`port_id` becomes NULL).
+* **Closed in Phase 5:** the upload size limit is enforced by an ASGI middleware that counts the bytes
+  (`core/limits.py`, also for chunked bodies without `Content-Length`); text uploads are validated
+  over the whole file; deleting a port records an activity event on its vulnerabilities; the audit log
+  copies the username (migration 0002); host/vulnerability selectors use server-side search; the JSON
+  export carries display names instead of internal user ids. `vigil check` verifies the cross-table
+  rules above on real data.
 * **Single-process login rate limiter.** The per-IP limiter and the account lockout counter protect
   one process; behind several workers the limiter would need a shared store. Lockout is in the DB.
 * **History of a deleted port is kept but not browsable.** Observations survive the port
@@ -102,8 +101,8 @@ Tracked here so they are handled in the phase that makes them reachable:
   enforces them, but only the creator (owner) exists until a member-management screen is built.
 * `targets.value` is `String(2048)` inside a unique index: too long for a PostgreSQL btree key with
   multibyte text. Reduce or hash before PostgreSQL support.
-* `audit_log` is append-only by convention, and loses the actor when a user is deleted
-  (`SET NULL`). Phase 2: copy the username into the row; consider triggers against UPDATE/DELETE.
+* `audit_log` is append-only by convention (no triggers against UPDATE/DELETE); it keeps the actor's
+  username when the account is deleted.
 * The expression index `uq_tags_project_id_name_lower` is written by hand in the migration:
   Alembic cannot autogenerate or compare it on SQLite.
 
@@ -162,7 +161,6 @@ Tracked here so they are handled in the phase that makes them reachable:
   included) may export; each export is written to the audit log (`project.exported`).
 * Exports are built in memory: fine for the size of a pentest; switch to streaming if projects grow
   to hundreds of thousands of rows.
-* The JSON export includes internal user ids (`created_by`, `author_id`, `user_id`) without names.
 * List filters read their initial value from the URL only when the page mounts: following a link to
   the same route with other parameters does not refresh them (today every link crosses routes).
 * The dashboard's "Services" and "Evidence" cards link to the nearest list (`/ports`, `/findings`),
@@ -176,5 +174,21 @@ Tracked here so they are handled in the phase that makes them reachable:
 2. **Core** (done): authentication, layout, projects, targets/hosts, ports/services with history.
 3. **Assessment** (done): vulnerabilities, findings, evidence/attachments, notes, activity timeline.
 4. **Dashboard, search/filters, JSON/CSV export** (done).
-5. Testing and hardening, installation docs.
+5. Testing and hardening (done): coverage, Playwright E2E, `vigil` maintenance CLI, security review,
+   CI definition, installation/usage/operations docs.
 6. (Optional, later) desktop packaging with Tauri.
+
+## Testing and hardening (Phase 5)
+
+* Backend: pytest on a real SQLite database built by the migrations. Frontend: vitest +
+  Testing Library. End to end: Playwright (`e2e/`), which starts its own backend on a temporary data
+  directory and serves `frontend/dist`.
+* `vigil` (`backend/app/cli.py`): `check` (SQLite integrity, foreign keys, cross-table rules, orphan and
+  missing attachment files, optional SHA-256 verification), `backup` and `restore`. See
+  [OPERATIONS.md](OPERATIONS.md).
+* Security checklist and the review's results: [SECURITY.md](SECURITY.md).
+
+### Out of scope (not built)
+
+Member/role management UI, PostgreSQL support, PDF/HTML reports, importing scanner output (Nmap),
+real multi-user operation, desktop packaging.

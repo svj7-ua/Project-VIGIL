@@ -30,7 +30,8 @@
   "vulns": {
     "add": "Vincular vulnerabilidad",
     "choose": "Selecciona una vulnerabilidad",
-    "none": "Sin vulnerabilidades vinculadas."
+    "none": "Sin vulnerabilidades vinculadas.",
+    "search": "Buscar vulnerabilidad…"
   },
   "filters": {
     "allSeverities": "Todas las severidades",

@@ -41,7 +41,7 @@ export function GlobalSearch() {
         maxLength={100}
         aria-label={t("label")}
         placeholder={t("placeholder")}
-        className="w-56 rounded border border-border bg-surface-2 px-2 py-1 text-sm text-text placeholder:text-muted"
+        className="w-40 rounded md:w-56 border border-border bg-surface-2 px-2 py-1 text-sm text-text placeholder:text-muted"
       />
     </form>
   );

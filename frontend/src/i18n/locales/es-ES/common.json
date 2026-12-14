@@ -55,7 +55,8 @@
     "name": "Nombre",
     "status": "Estado",
     "type": "Tipo",
-    "tags": "Etiquetas"
+    "tags": "Etiquetas",
+    "search": "Buscar…"
   },
   "confirm": {
     "deleteTitle": "¿Eliminar «{{name}}»?",

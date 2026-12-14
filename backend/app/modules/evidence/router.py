@@ -3,11 +3,11 @@ from __future__ import annotations
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, File, Form, Request, UploadFile, status
+from fastapi import APIRouter, File, Form, UploadFile, status
 from fastapi.responses import FileResponse
 
 from app.core.deps import AppSettings, DbSession
-from app.core.uploads import FileTooLargeError, file_type_for_mime
+from app.core.uploads import file_type_for_mime
 from app.modules.evidence import service
 from app.modules.evidence.schemas import (
     EvidenceOut,
@@ -18,21 +18,6 @@ from app.modules.evidence.schemas import (
 from app.modules.projects.deps import ProjectEditor, ProjectReader
 
 router = APIRouter(prefix="/projects/{project_id}", tags=["evidence"])
-
-# Multipart framing adds a little to the file size.
-_OVERHEAD = 64 * 1024
-
-
-def _reject_oversized(request: Request, settings: AppSettings) -> None:
-    """Refuse early when the declared size is already over the limit (before spooling)."""
-    declared = request.headers.get("content-length")
-    if (
-        declared
-        and declared.isdigit()
-        and int(declared) > settings.max_upload_mb * 1024 * 1024 + _OVERHEAD
-    ):
-        raise FileTooLargeError
-
 
 # --- findings -------------------------------------------------------------------------------
 
@@ -62,14 +47,12 @@ def add_finding_text(
 )
 def add_finding_file(
     finding_id: uuid.UUID,
-    request: Request,
     access: ProjectEditor,
     db: DbSession,
     settings: AppSettings,
     title: Annotated[Title, Form()],
     file: Annotated[UploadFile, File()],
 ) -> EvidenceOut:
-    _reject_oversized(request, settings)
     return service.create_file(
         db,
         access,
@@ -109,14 +92,12 @@ def add_vulnerability_text(
 )
 def add_vulnerability_file(
     vuln_id: uuid.UUID,
-    request: Request,
     access: ProjectEditor,
     db: DbSession,
     settings: AppSettings,
     title: Annotated[Title, Form()],
     file: Annotated[UploadFile, File()],
 ) -> EvidenceOut:
-    _reject_oversized(request, settings)
     return service.create_file(
         db,
         access,

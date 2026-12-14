@@ -4,7 +4,9 @@
 information gathered during **authorised** penetration tests and security assessments.
 It records data; it never scans or exploits anything.
 
-Status: **Phase 4 (dashboard and reporting)**: accounts, projects, scope targets, hosts and ports/services with history, vulnerabilities, findings, evidence (text and safe file uploads), Markdown notes, an activity log, a project dashboard, global search and JSON/CSV export. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Status: **Phase 5 (testing and hardening)** — feature complete for a local, single-user tool: accounts, projects, scope targets, hosts and ports/services with history, vulnerabilities, findings, evidence (text and safe file uploads), Markdown notes, an activity log, a project dashboard, global search, JSON/CSV export, and the `vigil` maintenance CLI (check, backup, restore). See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+Docs: [Install](docs/INSTALL.md) · [Usage](docs/USAGE.md) · [Operations](docs/OPERATIONS.md) · [Security](docs/SECURITY.md)
 
 ## Requirements
 Python 3.12+, Node.js 20+.
@@ -56,6 +58,14 @@ After changing the API, regenerate the frontend types: `cd frontend; npm run api
 cd backend; .\.venv\Scripts\pytest
 cd frontend; npm test
 ```
+
+End to end (Playwright, starts its own backend on a temporary data directory; needs `npm run build` in `frontend/` first):
+
+```powershell
+cd e2e; npm install; npx playwright install chromium; npx playwright test
+```
+
+Coverage: `pytest --cov=app` and `npm run test -- --coverage`. CI definition: `.github/workflows/ci.yml`.
 
 ## Language
 The UI is available in Spanish (Spain) and English; switch it from the top bar.

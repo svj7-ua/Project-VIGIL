@@ -14,6 +14,9 @@ secret.key
 __pycache__/
 *.pyc
 .pytest_cache/
+.coverage
+coverage/
+htmlcov/
 .ruff_cache/
 *.egg-info/
 

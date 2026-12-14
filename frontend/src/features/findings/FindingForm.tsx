@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -8,9 +8,11 @@ import { z } from "zod";
 import { HostPortSelect } from "../../components/HostPortSelect";
 import { Alert } from "../../components/ui/Alert";
 import { Button } from "../../components/ui/Button";
+import { AsyncSelect } from "../../components/ui/AsyncSelect";
+import type { SelectOption } from "../../components/ui/AsyncSelect";
 import { Field, Input, Select, Textarea } from "../../components/ui/Field";
 import { Modal } from "../../components/ui/Modal";
-import { api, send } from "../../lib/api";
+import { api, qs, send } from "../../lib/api";
 import { useErrorText } from "../../lib/errors";
 import { invalidateProjectData } from "../../lib/hooks";
 import { FINDING_STATUSES, SEVERITIES } from "../../lib/types";
@@ -42,7 +44,7 @@ interface Props {
 }
 
 export function FindingForm({ projectId, finding: f, onClose, onSaved }: Props) {
-  const { t } = useTranslation(["findings", "common", "enums", "vulnerabilities"]);
+  const { t, i18n } = useTranslation(["findings", "common", "enums", "vulnerabilities"]);
   const errorText = useErrorText();
   const qc = useQueryClient();
   const [rows, setRows] = useState<AssetRow[]>(
@@ -53,13 +55,13 @@ export function FindingForm({ projectId, finding: f, onClose, onSaved }: Props) 
   const [pick, setPick] = useState("");
   const [rowError, setRowError] = useState(false);
 
-  const vulns = useQuery({
-    queryKey: ["vulnerabilities", projectId, "options"],
-    queryFn: () => api<Page<Vulnerability>>(`/projects/${projectId}/vulnerabilities?limit=200`),
-  });
-  const vulnById = new Map((vulns.data?.items ?? []).map((v) => [v.id, v]));
-  // Linked vulnerabilities that are not in the first 200 still show their title.
-  for (const v of f?.vulnerabilities ?? []) if (!vulnById.has(v.id)) vulnById.set(v.id, v as unknown as Vulnerability);
+  // Titles of the vulnerabilities already linked (they may not be among the search results).
+  const known = new Map<string, SelectOption>(
+    (f?.vulnerabilities ?? []).map((v) => [v.id, { id: v.id, label: v.title }]),
+  );
+  const [pickOption, setPickOption] = useState<SelectOption | null>(null);
+  const [picked, setPicked] = useState<Map<string, SelectOption>>(new Map());
+  const titleOf = (id: string) => (picked.get(id) ?? known.get(id))?.label ?? id;
 
   const {
     register,
@@ -187,7 +189,7 @@ export function FindingForm({ projectId, finding: f, onClose, onSaved }: Props) 
           <ul className="space-y-1 text-sm">
             {vulnIds.map((id) => (
               <li key={id} className="flex items-center justify-between gap-2">
-                <span>{vulnById.get(id)?.title ?? id}</span>
+                <span>{titleOf(id)}</span>
                 <Button small variant="ghost" onClick={() => setVulnIds(vulnIds.filter((x) => x !== id))}>
                   {t("findings:assets.remove")}
                 </Button>
@@ -195,21 +197,34 @@ export function FindingForm({ projectId, finding: f, onClose, onSaved }: Props) 
             ))}
           </ul>
           <div className="flex gap-2">
-            <Select aria-label={t("findings:vulns.add")} value={pick} onChange={(e) => setPick(e.target.value)}>
-              <option value="">{t("findings:vulns.choose")}</option>
-              {(vulns.data?.items ?? [])
-                .filter((v) => !vulnIds.includes(v.id))
-                .map((v) => (
-                  <option key={v.id} value={v.id}>
-                    [{t(`enums:severity.${v.severity}`)}] {v.title}
-                  </option>
-                ))}
-            </Select>
+            <div className="flex-1">
+              <AsyncSelect
+                id="f-vuln-pick"
+                ariaLabel={t("findings:vulns.add")}
+                value={pick}
+                onChange={(id, option) => {
+                  setPick(id);
+                  setPickOption(option ?? null);
+                }}
+                emptyLabel={t("findings:vulns.choose")}
+                searchPlaceholder={t("findings:vulns.search")}
+                queryKey={["vulnerabilities", projectId, "options", i18n.language]}
+                selected={pickOption}
+                exclude={vulnIds}
+                fetchOptions={async (q) =>
+                  (await api<Page<Vulnerability>>(`/projects/${projectId}/vulnerabilities${qs({ q, limit: 50 })}`)).items.map(
+                    (v) => ({ id: v.id, label: `[${t(`enums:severity.${v.severity}`)}] ${v.title}` }),
+                  )
+                }
+              />
+            </div>
             <Button
               disabled={!pick}
               onClick={() => {
+                setPicked(new Map(picked).set(pick, { id: pick, label: pickOption?.label ?? pick }));
                 setVulnIds([...vulnIds, pick]);
                 setPick("");
+                setPickOption(null);
               }}
             >
               {t("findings:vulns.add")}

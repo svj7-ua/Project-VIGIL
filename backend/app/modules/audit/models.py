@@ -23,6 +23,8 @@ class AuditLogEntry(UUIDPrimaryKeyMixin, Base):
     user_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"), index=True
     )
+    # Copied at write time: still readable after the account is deleted (user_id -> NULL).
+    username: Mapped[str | None] = mapped_column(String(64))
     event: Mapped[str] = mapped_column(String(64), nullable=False)
     ip_address: Mapped[str | None] = mapped_column(String(45))
     user_agent: Mapped[str | None] = mapped_column(String(512))
