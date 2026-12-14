@@ -1,0 +1,18 @@
+{
+  "title": "Settings",
+  "profile": "Profile",
+  "displayName": "Display name",
+  "language": "Interface language",
+  "languageHint": "Saved to your account and applied when you sign in.",
+  "saved": "Changes saved",
+  "password": {
+    "section": "Change password",
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Repeat new password",
+    "hint": "At least 12 characters. Your other sessions will be signed out.",
+    "submit": "Change password",
+    "changed": "Password updated",
+    "mismatch": "Passwords do not match"
+  }
+}

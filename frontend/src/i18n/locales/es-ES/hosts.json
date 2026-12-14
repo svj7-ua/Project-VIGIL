@@ -1,0 +1,62 @@
+{
+  "title": "Objetivos y hosts",
+  "tabs": {
+    "hosts": "Hosts",
+    "scope": "Alcance autorizado"
+  },
+  "hosts": {
+    "new": "Nuevo host",
+    "edit": "Editar host",
+    "empty": "No hay hosts registrados.",
+    "search": "Buscar por nombre, IP o hostname",
+    "allTags": "Todas las etiquetas",
+    "fields": {
+      "name": "Nombre",
+      "ip": "Dirección IP",
+      "hostname": "Hostname",
+      "os": "Sistema operativo",
+      "osVersion": "Versión del SO",
+      "status": "Estado",
+      "target": "Objetivo de alcance",
+      "parent": "Host padre",
+      "tags": "Etiquetas",
+      "tagsHint": "Separadas por comas",
+      "firstSeen": "Descubierto",
+      "lastSeen": "Última vez visto"
+    },
+    "ports": "Puertos",
+    "open": "{{open}} abiertos de {{total}}",
+    "noParent": "Sin padre",
+    "noTarget": "Sin objetivo",
+    "addressHint": "Indica al menos una IP o un hostname."
+  },
+  "scope": {
+    "new": "Nuevo objetivo",
+    "edit": "Editar objetivo",
+    "empty": "No hay objetivos de alcance.",
+    "search": "Buscar por valor o etiqueta",
+    "inScope": "En alcance",
+    "outOfScope": "Fuera de alcance",
+    "fields": {
+      "type": "Tipo",
+      "value": "Valor",
+      "label": "Etiqueta",
+      "inScope": "Dentro del alcance",
+      "description": "Descripción"
+    },
+    "allTypes": "Todos los tipos",
+    "valueHint": {
+      "ipv4": "p. ej. 192.0.2.10",
+      "ipv6": "p. ej. 2001:db8::1",
+      "domain": "p. ej. ejemplo.com",
+      "hostname": "p. ej. web-01",
+      "cidr": "p. ej. 10.0.0.0/24",
+      "url": "p. ej. https://ejemplo.com/app"
+    }
+  },
+  "detail": {
+    "back": "Volver a hosts",
+    "notFound": "El host no existe en este proyecto.",
+    "info": "Información"
+  }
+}

@@ -4,10 +4,26 @@
 information gathered during **authorised** penetration tests and security assessments.
 It records data; it never scans or exploits anything.
 
-Status: **Phase 1 (foundation)**. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Status: **Phase 2 (core)**: accounts, projects, scope targets, hosts and ports/services with history. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Requirements
 Python 3.12+, Node.js 20+.
+
+## Run (local, single process)
+
+Build the frontend once and let FastAPI serve it:
+
+```powershell
+cd frontend; npm install; npm run build; cd ..
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\pip install -e ".[dev]"
+.\.venv\Scripts\alembic upgrade head
+.\.venv\Scripts\uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000. On first start the app shows **Initial setup** to create the administrator
+account (only possible while no account exists). The data (SQLite database, secret key) lives in `data/`.
 
 ## Run (development)
 
@@ -31,6 +47,8 @@ npm run dev
 
 Open http://127.0.0.1:5173 (the Vite dev server proxies `/api` to the backend on port 8000).
 API docs (development only): http://127.0.0.1:8000/api/docs
+
+After changing the API, regenerate the frontend types: `cd frontend; npm run api:types`.
 
 ## Tests
 

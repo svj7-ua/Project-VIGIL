@@ -1,12 +1,26 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
+import enAuth from "./locales/en/auth.json";
 import enCommon from "./locales/en/common.json";
+import enEnums from "./locales/en/enums.json";
 import enErrors from "./locales/en/errors.json";
+import enHosts from "./locales/en/hosts.json";
 import enNav from "./locales/en/nav.json";
+import enPorts from "./locales/en/ports.json";
+import enProjects from "./locales/en/projects.json";
+import enSettings from "./locales/en/settings.json";
+import enValidation from "./locales/en/validation.json";
+import esAuth from "./locales/es-ES/auth.json";
 import esCommon from "./locales/es-ES/common.json";
+import esEnums from "./locales/es-ES/enums.json";
 import esErrors from "./locales/es-ES/errors.json";
+import esHosts from "./locales/es-ES/hosts.json";
 import esNav from "./locales/es-ES/nav.json";
+import esPorts from "./locales/es-ES/ports.json";
+import esProjects from "./locales/es-ES/projects.json";
+import esSettings from "./locales/es-ES/settings.json";
+import esValidation from "./locales/es-ES/validation.json";
 
 export const SUPPORTED_LOCALES = ["es-ES", "en"] as const;
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
@@ -14,9 +28,33 @@ export const DEFAULT_LOCALE: Locale = "es-ES";
 const STORAGE_KEY = "vigil.locale";
 
 export const resources = {
-  "es-ES": { common: esCommon, nav: esNav, errors: esErrors },
-  en: { common: enCommon, nav: enNav, errors: enErrors },
+  "es-ES": {
+    common: esCommon,
+    nav: esNav,
+    errors: esErrors,
+    auth: esAuth,
+    validation: esValidation,
+    enums: esEnums,
+    projects: esProjects,
+    hosts: esHosts,
+    ports: esPorts,
+    settings: esSettings,
+  },
+  en: {
+    common: enCommon,
+    nav: enNav,
+    errors: enErrors,
+    auth: enAuth,
+    validation: enValidation,
+    enums: enEnums,
+    projects: enProjects,
+    hosts: enHosts,
+    ports: enPorts,
+    settings: enSettings,
+  },
 } as const;
+
+export const NAMESPACES = Object.keys(resources["es-ES"]);
 
 export function isLocale(value: string | null | undefined): value is Locale {
   return !!value && (SUPPORTED_LOCALES as readonly string[]).includes(value);
@@ -57,7 +95,7 @@ void i18n.use(initReactI18next).init({
   lng: initialLocale(),
   fallbackLng: DEFAULT_LOCALE,
   defaultNS: "common",
-  ns: ["common", "nav", "errors"],
+  ns: NAMESPACES,
   interpolation: { escapeValue: false }, // React already escapes
 });
 document.documentElement.lang = i18n.language;

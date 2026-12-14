@@ -1,0 +1,50 @@
+{
+  "title": "Puertos y servicios",
+  "empty": "No hay puertos registrados.",
+  "search": "Buscar servicio, host o puerto",
+  "new": "Añadir puerto",
+  "edit": "Editar puerto",
+  "fields": {
+    "number": "Puerto",
+    "protocol": "Protocolo",
+    "state": "Estado",
+    "host": "Host",
+    "service": "Servicio",
+    "firstSeen": "Descubierto",
+    "lastSeen": "Última observación"
+  },
+  "service": {
+    "section": "Servicio",
+    "name": "Nombre del servicio",
+    "product": "Producto",
+    "version": "Versión",
+    "banner": "Banner",
+    "extra": "Información adicional",
+    "config": "Observaciones de configuración",
+    "references": "Referencias",
+    "referencesHint": "Una por línea",
+    "outdated": "Posiblemente desactualizado",
+    "misconfigured": "Posiblemente mal configurado",
+    "none": "Sin servicio",
+    "remove": "Quitar servicio"
+  },
+  "filters": {
+    "allStates": "Todos los estados",
+    "allProtocols": "Todos los protocolos",
+    "outdated": "Desactualizados",
+    "misconfigured": "Mal configurados"
+  },
+  "flags": {
+    "outdated": "Desactualizado",
+    "misconfigured": "Mal configurado"
+  },
+  "history": {
+    "title": "Historial de observaciones",
+    "empty": "Sin observaciones.",
+    "observedAt": "Observado",
+    "source": "Origen",
+    "by": "Cada guardado añade una observación; el historial nunca se sobrescribe."
+  },
+  "reobserve": "Marcar como visto de nuevo",
+  "emptyHost": "Este host no tiene puertos."
+}

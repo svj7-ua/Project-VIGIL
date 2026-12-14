@@ -1,0 +1,28 @@
+{
+  "title": "Proyectos",
+  "new": "Nuevo proyecto",
+  "edit": "Editar proyecto",
+  "empty": "Todavía no hay proyectos.",
+  "emptyHint": "Crea el primero para empezar a registrar activos.",
+  "fields": {
+    "name": "Nombre",
+    "client": "Cliente u organización",
+    "description": "Descripción",
+    "startDate": "Fecha de inicio",
+    "endDate": "Fecha de fin",
+    "status": "Estado",
+    "notes": "Notas generales"
+  },
+  "role": {
+    "owner": "Propietario",
+    "editor": "Editor",
+    "viewer": "Lector"
+  },
+  "filters": {
+    "search": "Buscar por nombre",
+    "allStatuses": "Todos los estados"
+  },
+  "active": "Activo",
+  "setActive": "Usar este proyecto",
+  "archiveConfirm": "El proyecto pasará a «Archivado»."
+}

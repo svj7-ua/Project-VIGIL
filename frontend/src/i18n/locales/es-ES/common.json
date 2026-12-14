@@ -1,7 +1,74 @@
 {
-  "app": { "name": "VIGIL", "tagline": "Registro de identificación, recopilación e inspección de vulnerabilidades" },
-  "language": { "label": "Idioma", "es-ES": "Español (España)", "en": "English" },
-  "status": { "apiOk": "API conectada", "apiDown": "API no disponible", "checking": "Comprobando…" },
-  "placeholder": { "comingSoon": "Esta sección estará disponible en una fase posterior." },
-  "notFound": { "title": "Página no encontrada", "back": "Volver al panel" }
+  "app": {
+    "name": "VIGIL",
+    "tagline": "Registro de identificación, recopilación e inspección de vulnerabilidades"
+  },
+  "language": {
+    "label": "Idioma",
+    "es-ES": "Español (España)",
+    "en": "English"
+  },
+  "status": {
+    "apiOk": "API conectada",
+    "apiDown": "API no disponible",
+    "checking": "Comprobando…"
+  },
+  "placeholder": {
+    "comingSoon": "Esta sección estará disponible en una fase posterior."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "back": "Volver al panel"
+  },
+  "actions": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "create": "Crear",
+    "add": "Añadir",
+    "close": "Cerrar",
+    "confirm": "Confirmar",
+    "search": "Buscar",
+    "clear": "Limpiar",
+    "archive": "Archivar",
+    "back": "Volver",
+    "details": "Detalle",
+    "history": "Historial",
+    "retry": "Reintentar"
+  },
+  "labels": {
+    "yes": "Sí",
+    "no": "No",
+    "none": "—",
+    "all": "Todos",
+    "loading": "Cargando…",
+    "noResults": "Sin resultados",
+    "total": "{{count}} en total",
+    "page": "Mostrando {{from}}–{{to}} de {{total}}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "created": "Creado",
+    "updated": "Actualizado",
+    "description": "Descripción",
+    "notes": "Notas",
+    "name": "Nombre",
+    "status": "Estado",
+    "type": "Tipo",
+    "tags": "Etiquetas"
+  },
+  "confirm": {
+    "deleteTitle": "¿Eliminar «{{name}}»?",
+    "deleteBody": "Esta acción no se puede deshacer."
+  },
+  "project": {
+    "none": "Sin proyecto",
+    "select": "Proyecto activo",
+    "needed": "Selecciona o crea un proyecto para continuar.",
+    "goToProjects": "Ir a Proyectos"
+  },
+  "userMenu": {
+    "signedInAs": "Sesión de {{name}}",
+    "logout": "Cerrar sesión"
+  }
 }

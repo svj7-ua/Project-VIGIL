@@ -1,0 +1,28 @@
+{
+  "title": "Projects",
+  "new": "New project",
+  "edit": "Edit project",
+  "empty": "There are no projects yet.",
+  "emptyHint": "Create the first one to start recording assets.",
+  "fields": {
+    "name": "Name",
+    "client": "Client or organisation",
+    "description": "Description",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "status": "Status",
+    "notes": "General notes"
+  },
+  "role": {
+    "owner": "Owner",
+    "editor": "Editor",
+    "viewer": "Viewer"
+  },
+  "filters": {
+    "search": "Search by name",
+    "allStatuses": "All statuses"
+  },
+  "active": "Active",
+  "setActive": "Use this project",
+  "archiveConfirm": "The project will be set to “Archived”."
+}

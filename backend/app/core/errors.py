@@ -55,6 +55,11 @@ class ForbiddenError(DomainError):
     code = "error.forbidden"
 
 
+class RateLimitedError(DomainError):
+    status_code = 429
+    code = "error.rate_limited"
+
+
 def error_body(code: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
     return {"error": {"code": code, "params": params or {}}}
 

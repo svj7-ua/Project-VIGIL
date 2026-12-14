@@ -1,58 +1,130 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import i18n, { setLocale } from "../i18n";
+import { USER, mockApi, renderWithProviders } from "../test-utils";
 import { App } from "./App";
 
-function renderApp() {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(
-    <QueryClientProvider client={client}>
-      <MemoryRouter>
-        <App />
-      </MemoryRouter>
-    </QueryClientProvider>,
-  );
-}
+const HEALTH = { body: { status: "ok", version: "0.1.0", database: "ok" } };
+const LOGGED_IN = {
+  "GET /api/auth/me": { body: USER },
+  "GET /api/health": HEALTH,
+  "GET /api/projects": { body: [] },
+};
 
-describe("App shell", () => {
-  beforeEach(async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({ status: "ok", version: "0.1.0", database: "ok" }),
-      }),
-    );
-    await setLocale("es-ES");
-  });
+beforeEach(async () => {
+  await setLocale("es-ES");
+});
+afterEach(() => vi.unstubAllGlobals());
 
-  it("renders the 8 main sections in Spanish", () => {
-    renderApp();
-    const nav = screen.getByRole("navigation", { name: "Navegación principal" });
+describe("App when signed in", () => {
+  it("renders the 8 main sections in Spanish", async () => {
+    mockApi(LOGGED_IN);
+    renderWithProviders(<App />);
+    const nav = await screen.findByRole("navigation", { name: "Navegación principal" });
     expect(nav.querySelectorAll("a")).toHaveLength(8);
     expect(screen.getAllByText("Vulnerabilidades").length).toBeGreaterThan(0);
   });
 
-  it("shows a not-found page for unknown routes", () => {
-    const client = new QueryClient();
-    render(
-      <QueryClientProvider client={client}>
-        <MemoryRouter initialEntries={["/no-such-page"]}>
-          <App />
-        </MemoryRouter>
-      </QueryClientProvider>,
-    );
-    expect(screen.getByText("Página no encontrada")).toBeInTheDocument();
+  it("shows a not-found page for unknown routes", async () => {
+    mockApi(LOGGED_IN);
+    renderWithProviders(<App />, "/no-such-page");
+    expect(await screen.findByText("Página no encontrada")).toBeInTheDocument();
   });
 
   it("switches language to English at runtime and updates <html lang>", async () => {
-    renderApp();
-    fireEvent.change(screen.getByLabelText("Idioma"), { target: { value: "en" } });
+    mockApi({ ...LOGGED_IN, "PATCH /api/auth/me": { body: { ...USER, locale: "en" } } });
+    renderWithProviders(<App />);
+    await screen.findByRole("navigation");
+    fireEvent.change(screen.getAllByLabelText("Idioma")[0], { target: { value: "en" } });
     expect(await screen.findAllByText("Vulnerabilities")).not.toHaveLength(0);
     expect(document.documentElement.lang).toBe("en");
     expect(i18n.language).toBe("en");
+  });
+
+  it("asks to create a project when there is none", async () => {
+    mockApi(LOGGED_IN);
+    renderWithProviders(<App />, "/hosts");
+    expect(await screen.findByText("Selecciona o crea un proyecto para continuar.")).toBeInTheDocument();
+  });
+});
+
+describe("App when signed out", () => {
+  it("shows the login page instead of the app and never the navigation", async () => {
+    mockApi({
+      "GET /api/auth/me": { status: 401, body: { error: { code: "auth.required", params: {} } } },
+      "GET /api/auth/status": { body: { setup_required: false } },
+    });
+    renderWithProviders(<App />);
+    expect(await screen.findByRole("heading", { name: "Iniciar sesión" })).toBeInTheDocument();
+    expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
+  });
+
+  it("shows the first-run setup when no account exists", async () => {
+    mockApi({
+      "GET /api/auth/me": { status: 401, body: { error: { code: "auth.required", params: {} } } },
+      "GET /api/auth/status": { body: { setup_required: true } },
+    });
+    renderWithProviders(<App />);
+    expect(await screen.findByRole("heading", { name: "Configuración inicial" })).toBeInTheDocument();
+  });
+
+  it("shows a translated error for wrong credentials and stays on the login page", async () => {
+    mockApi({
+      "GET /api/auth/me": { status: 401, body: { error: { code: "auth.required", params: {} } } },
+      "GET /api/auth/status": { body: { setup_required: false } },
+      "POST /api/auth/login": {
+        status: 401,
+        body: { error: { code: "auth.invalid_credentials", params: {} } },
+      },
+    });
+    renderWithProviders(<App />);
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText("Usuario"), "ana");
+    await user.type(screen.getByLabelText("Contraseña"), "wrong-password");
+    await user.click(screen.getByRole("button", { name: "Entrar" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Usuario o contraseña incorrectos.");
+  });
+
+  it("validates required fields client-side without calling the API", async () => {
+    const { calls } = mockApi({
+      "GET /api/auth/me": { status: 401, body: { error: { code: "auth.required", params: {} } } },
+      "GET /api/auth/status": { body: { setup_required: false } },
+    });
+    renderWithProviders(<App />);
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Entrar" }));
+    await waitFor(() => expect(screen.getAllByText("Campo obligatorio")).toHaveLength(2));
+    expect(calls.some((c) => c.key === "POST /api/auth/login")).toBe(false);
+  });
+});
+
+describe("session transitions", () => {
+  it("moves to the app right after login without a reload, and back to login on logout", async () => {
+    let loggedIn = false;
+    mockApi({
+      "GET /api/auth/me": () =>
+        loggedIn ? { body: USER } : { status: 401, body: { error: { code: "auth.required", params: {} } } },
+      "GET /api/auth/status": { body: { setup_required: false } },
+      "POST /api/auth/login": () => {
+        loggedIn = true;
+        return { body: USER };
+      },
+      "POST /api/auth/logout": () => {
+        loggedIn = false;
+        return { status: 204 };
+      },
+      "GET /api/projects": { body: [] },
+      "GET /api/health": HEALTH,
+    });
+    renderWithProviders(<App />);
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText("Usuario"), "ana");
+    await user.type(screen.getByLabelText("Contraseña"), "correct-horse-battery");
+    await user.click(screen.getByRole("button", { name: "Entrar" }));
+    expect(await screen.findByRole("navigation", { name: "Navegación principal" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Cerrar sesión" }));
+    expect(await screen.findByRole("heading", { name: "Iniciar sesión" })).toBeInTheDocument();
   });
 });

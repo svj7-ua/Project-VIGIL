@@ -1,0 +1,6 @@
+{
+  "required": "Required field",
+  "invalid": "Invalid value",
+  "endBeforeStart": "The end date cannot be before the start date",
+  "port": "Must be between 1 and 65535"
+}

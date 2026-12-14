@@ -19,9 +19,7 @@ class Target(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     project_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("projects.id", ondelete="CASCADE"), index=True, nullable=False
     )
-    type: Mapped[TargetType] = mapped_column(
-        enum_column(TargetType, "target_type"), nullable=False
-    )
+    type: Mapped[TargetType] = mapped_column(enum_column(TargetType, "target_type"), nullable=False)
     value: Mapped[str] = mapped_column(String(2048), nullable=False)
     label: Mapped[str | None] = mapped_column(String(200))
     in_scope: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)

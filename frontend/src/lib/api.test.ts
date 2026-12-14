@@ -57,3 +57,31 @@ describe("error codes", () => {
     }
   });
 });
+
+describe("CSRF and 401 handling", () => {
+  it("sends the CSRF cookie in X-CSRF-Token on writes but not on reads", async () => {
+    document.cookie = "vigil_csrf=tok123";
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({}) });
+    vi.stubGlobal("fetch", fetchMock);
+    const { send } = await import("./api");
+    await send("POST", "/x", { a: 1 });
+    await api("/y");
+    expect((fetchMock.mock.calls[0][1].headers as Headers).get("X-CSRF-Token")).toBe("tok123");
+    expect((fetchMock.mock.calls[1][1].headers as Headers).get("X-CSRF-Token")).toBeNull();
+    document.cookie = "vigil_csrf=; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+  });
+
+  it("notifies the unauthorized handler on 401 outside /auth", async () => {
+    const { setUnauthorizedHandler } = await import("./api");
+    const handler = vi.fn();
+    setUnauthorizedHandler(handler);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ ok: false, status: 401, json: async () => ({ error: { code: "auth.required" } }) }),
+    );
+    await expect(api("/projects")).rejects.toMatchObject({ code: "auth.required" });
+    await expect(api("/auth/login")).rejects.toBeInstanceOf(ApiError);
+    expect(handler).toHaveBeenCalledTimes(1);
+    setUnauthorizedHandler(null);
+  });
+});

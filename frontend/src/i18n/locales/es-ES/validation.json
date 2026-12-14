@@ -1,0 +1,6 @@
+{
+  "required": "Campo obligatorio",
+  "invalid": "Valor no válido",
+  "endBeforeStart": "La fecha de fin no puede ser anterior a la de inicio",
+  "port": "Debe estar entre 1 y 65535"
+}

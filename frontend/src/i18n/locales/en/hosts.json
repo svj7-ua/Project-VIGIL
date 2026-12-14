@@ -1,0 +1,62 @@
+{
+  "title": "Targets & Hosts",
+  "tabs": {
+    "hosts": "Hosts",
+    "scope": "Authorised scope"
+  },
+  "hosts": {
+    "new": "New host",
+    "edit": "Edit host",
+    "empty": "No hosts recorded.",
+    "search": "Search by name, IP or hostname",
+    "allTags": "All tags",
+    "fields": {
+      "name": "Name",
+      "ip": "IP address",
+      "hostname": "Hostname",
+      "os": "Operating system",
+      "osVersion": "OS version",
+      "status": "Status",
+      "target": "Scope target",
+      "parent": "Parent host",
+      "tags": "Tags",
+      "tagsHint": "Comma separated",
+      "firstSeen": "Discovered",
+      "lastSeen": "Last seen"
+    },
+    "ports": "Ports",
+    "open": "{{open}} open of {{total}}",
+    "noParent": "No parent",
+    "noTarget": "No target",
+    "addressHint": "Provide at least an IP or a hostname."
+  },
+  "scope": {
+    "new": "New target",
+    "edit": "Edit target",
+    "empty": "No scope targets.",
+    "search": "Search by value or label",
+    "inScope": "In scope",
+    "outOfScope": "Out of scope",
+    "fields": {
+      "type": "Type",
+      "value": "Value",
+      "label": "Label",
+      "inScope": "In scope",
+      "description": "Description"
+    },
+    "allTypes": "All types",
+    "valueHint": {
+      "ipv4": "e.g. 192.0.2.10",
+      "ipv6": "e.g. 2001:db8::1",
+      "domain": "e.g. example.com",
+      "hostname": "e.g. web-01",
+      "cidr": "e.g. 10.0.0.0/24",
+      "url": "e.g. https://example.com/app"
+    }
+  },
+  "detail": {
+    "back": "Back to hosts",
+    "notFound": "The host does not exist in this project.",
+    "info": "Information"
+  }
+}

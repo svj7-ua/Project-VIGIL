@@ -3,10 +3,15 @@ import { NavLink, Outlet } from "react-router-dom";
 
 import { ApiStatus } from "../components/ApiStatus";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { Button } from "../components/ui/Button";
+import { useSession } from "../features/auth/session";
+import { useActiveProject } from "../features/projects/ActiveProject";
 import { NAV_ITEMS } from "./navigation";
 
 export function Layout() {
   const { t } = useTranslation();
+  const { user, logout } = useSession();
+  const { projects, project, setProjectId } = useActiveProject();
 
   return (
     <div className="flex h-full">
@@ -41,8 +46,34 @@ export function Layout() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between border-b border-border bg-surface px-6 py-3">
-          <p className="truncate text-xs text-muted">{t("app.tagline")}</p>
-          <LanguageSwitcher />
+          <div className="flex min-w-0 items-center gap-2">
+            <label htmlFor="active-project" className="text-xs text-muted">
+              {t("project.select")}
+            </label>
+            <select
+              id="active-project"
+              value={project?.id ?? ""}
+              onChange={(e) => setProjectId(e.target.value)}
+              disabled={projects.length === 0}
+              className="max-w-[16rem] truncate rounded border border-border bg-surface-2 px-2 py-1 text-sm text-text"
+            >
+              {projects.length === 0 && <option value="">{t("project.none")}</option>}
+              {projects.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex items-center gap-4">
+            <LanguageSwitcher />
+            <span className="text-xs text-muted">
+              {t("userMenu.signedInAs", { name: user?.display_name || user?.username })}
+            </span>
+            <Button small onClick={() => void logout()}>
+              {t("userMenu.logout")}
+            </Button>
+          </div>
         </header>
         <main className="flex-1 overflow-auto p-6">
           <Outlet />

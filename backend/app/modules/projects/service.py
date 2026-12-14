@@ -1,0 +1,123 @@
+"""Project business logic, including the authorisation rule used by every nested route."""
+
+from __future__ import annotations
+
+import uuid
+from dataclasses import dataclass
+
+from sqlalchemy.orm import Session
+
+from app.core.errors import ForbiddenError, NotFoundError, ValidationFailedError
+from app.modules.activity import service as activity
+from app.modules.audit import service as audit
+from app.modules.auth.models import User
+from app.modules.projects import repository as repo
+from app.modules.projects.models import Project, ProjectMember
+from app.modules.projects.schemas import ProjectCreate, ProjectOut, ProjectUpdate
+from app.shared.enums import ProjectRole, ProjectStatus
+
+_RANK = {ProjectRole.VIEWER: 0, ProjectRole.EDITOR: 1, ProjectRole.OWNER: 2}
+
+_UPDATABLE = ("name", "description", "client", "start_date", "end_date", "status", "general_notes")
+
+
+@dataclass(frozen=True)
+class ProjectContext:
+    """A project the current user may access, with their role and identity."""
+
+    project: Project
+    role: ProjectRole
+    user: User
+
+
+def get_access(
+    db: Session, user: User, project_id: uuid.UUID, min_role: ProjectRole
+) -> ProjectContext:
+    """The single authorisation check for ``/projects/{project_id}/...`` routes.
+
+    A project the user is not a member of is reported as 404 (not 403) so ids cannot be
+    probed. A member with too low a role gets 403.
+    """
+    found = repo.get_with_membership(db, user.id, project_id)
+    if found is None:
+        raise NotFoundError("project.not_found")
+    project, member = found
+    if _RANK[member.role] < _RANK[min_role]:
+        raise ForbiddenError("project.insufficient_role")
+    return ProjectContext(project, member.role, user)
+
+
+def to_out(project: Project, role: ProjectRole) -> ProjectOut:
+    data = {name: getattr(project, name) for name in ProjectOut.model_fields if name != "role"}
+    return ProjectOut(**data, role=role)
+
+
+def list_projects(
+    db: Session, user: User, *, status: ProjectStatus | None, q: str | None
+) -> list[ProjectOut]:
+    return [to_out(p, m.role) for p, m in repo.list_for_user(db, user.id, status=status, q=q)]
+
+
+def create_project(db: Session, user: User, data: ProjectCreate) -> ProjectOut:
+    project = Project(**data.model_dump(), created_by=user.id)
+    repo.add(db, project)
+    repo.add_member(
+        db, ProjectMember(project_id=project.id, user_id=user.id, role=ProjectRole.OWNER)
+    )
+    activity.record(
+        db,
+        project_id=project.id,
+        user_id=user.id,
+        entity_type="project",
+        entity_id=project.id,
+        action="created",
+        summary=project.name,
+    )
+    return to_out(project, ProjectRole.OWNER)
+
+
+def update_project(db: Session, ctx: ProjectContext, data: ProjectUpdate) -> ProjectOut:
+    project = ctx.project
+    fields = data.model_dump(exclude_unset=True)
+    # name/start_date/status are NOT NULL: an explicit null is ignored rather than failing in SQL.
+    for required in ("name", "start_date", "status", "description", "general_notes"):
+        if fields.get(required, 0) is None:
+            del fields[required]
+
+    start = fields.get("start_date", project.start_date)
+    end = fields.get("end_date", project.end_date)
+    if end is not None and end < start:
+        raise ValidationFailedError("project.end_before_start")
+
+    old = {k: getattr(project, k) for k in _UPDATABLE}
+    for key, value in fields.items():
+        setattr(project, key, value)
+    changes = activity.diff(old, {k: getattr(project, k) for k in fields})
+    if changes:
+        action = "archived" if changes.get("status", [None, None])[1] == "archived" else "updated"
+        activity.record(
+            db,
+            project_id=project.id,
+            user_id=ctx.user.id,
+            entity_type="project",
+            entity_id=project.id,
+            action=action,
+            summary=project.name,
+            changes=changes,
+        )
+    db.flush()
+    return to_out(project, ctx.role)
+
+
+def delete_project(db: Session, ctx: ProjectContext, *, ip: str | None, ua: str | None) -> None:
+    """Hard delete (cascades to everything in the project). Owner only; audited."""
+    audit.log(
+        db,
+        "project.deleted",
+        user_id=ctx.user.id,
+        ip_address=ip,
+        user_agent=ua,
+        project_id=str(ctx.project.id),
+        name=ctx.project.name,
+    )
+    repo.delete(db, ctx.project)

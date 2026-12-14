@@ -48,7 +48,13 @@ class Settings(BaseSettings):
 
     session_idle_minutes: int = 60
     session_absolute_hours: int = 12
+    cookie_name: str = "vigil_session"
+    csrf_cookie_name: str = "vigil_csrf"
+    login_max_attempts: int = 5
+    login_lockout_minutes: int = 15
+    login_rate_limit_per_minute: int = 20
     max_upload_mb: int = 25
+    frontend_dist: Path = REPO_ROOT / "frontend" / "dist"
 
     @property
     def is_production(self) -> bool:

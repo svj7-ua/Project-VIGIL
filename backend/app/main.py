@@ -11,7 +11,14 @@ from app import __version__
 from app.core.config import Settings, get_settings
 from app.core.errors import register_error_handlers
 from app.core.middleware import SecurityHeadersMiddleware
+from app.core.ratelimit import RateLimiter
+from app.core.spa import mount_frontend
+from app.modules.auth.router import router as auth_router
+from app.modules.hosts.router import router as hosts_router
+from app.modules.ports.router import router as ports_router
+from app.modules.projects.router import router as projects_router
 from app.modules.system.router import router as system_router
+from app.modules.targets.router import router as targets_router
 
 API_PREFIX = "/api"
 
@@ -29,13 +36,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url=f"{API_PREFIX}/openapi.json" if docs_enabled else None,
     )
 
+    app.state.settings = settings
+    app.state.login_limiter = RateLimiter(settings.login_rate_limit_per_minute)
+
     app.add_middleware(SecurityHeadersMiddleware)
     # Added last = outermost: rejects foreign Host headers (DNS rebinding) before anything runs.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.allowed_hosts)
     register_error_handlers(app)
 
     app.include_router(system_router, prefix=API_PREFIX)
-    # Domain routers (projects, targets, hosts, ...) are registered here from Phase 2.
+    app.include_router(auth_router, prefix=API_PREFIX)
+    app.include_router(projects_router, prefix=API_PREFIX)
+    app.include_router(targets_router, prefix=API_PREFIX)
+    app.include_router(hosts_router, prefix=API_PREFIX)
+    app.include_router(ports_router, prefix=API_PREFIX)
+    # Must stay last: its catch-all route would otherwise shadow later routes.
+    mount_frontend(app, settings.frontend_dist)
 
     return app
 

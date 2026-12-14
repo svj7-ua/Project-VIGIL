@@ -187,8 +187,11 @@ def test_port_history_removed_with_host(db: Session) -> None:
     port = _port(db, h, 22)
     db.add(
         PortObservation(
-            port_id=port.id, host_id=h.id, number=22,
-            protocol=PortProtocol.TCP, state=PortState.OPEN,
+            port_id=port.id,
+            host_id=h.id,
+            number=22,
+            protocol=PortProtocol.TCP,
+            state=PortState.OPEN,
         )
     )
     db.flush()
@@ -214,16 +217,24 @@ def test_evidence_payload_must_match_kind(
     attachment_id = None
     if with_attachment:
         a = Attachment(
-            project_id=p.id, storage_key="k", original_filename="a.png",
-            mime_type="image/png", size_bytes=1, sha256="0" * 64,
+            project_id=p.id,
+            storage_key="k",
+            original_filename="a.png",
+            mime_type="image/png",
+            size_bytes=1,
+            sha256="0" * 64,
         )
         db.add(a)
         db.flush()
         attachment_id = a.id
     db.add(
         Evidence(
-            project_id=p.id, finding_id=f.id, kind=kind, title="e",
-            content=content, attachment_id=attachment_id,
+            project_id=p.id,
+            finding_id=f.id,
+            kind=kind,
+            title="e",
+            content=content,
+            attachment_id=attachment_id,
         )
     )
     with pytest.raises(IntegrityError):
@@ -235,8 +246,12 @@ def test_attachment_checks(db: Session, size: int, sha: str) -> None:
     p = _project(db)
     db.add(
         Attachment(
-            project_id=p.id, storage_key="k", original_filename="a",
-            mime_type="text/plain", size_bytes=size, sha256=sha,
+            project_id=p.id,
+            storage_key="k",
+            original_filename="a",
+            mime_type="text/plain",
+            size_bytes=size,
+            sha256=sha,
         )
     )
     with pytest.raises(IntegrityError):

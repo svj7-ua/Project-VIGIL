@@ -1,0 +1,35 @@
+{
+  "projectStatus": {
+    "planning": "Planning",
+    "active": "Active",
+    "completed": "Completed",
+    "archived": "Archived"
+  },
+  "targetType": {
+    "ipv4": "IPv4",
+    "ipv6": "IPv6",
+    "domain": "Domain",
+    "hostname": "Hostname",
+    "cidr": "Range (CIDR)",
+    "url": "URL"
+  },
+  "hostStatus": {
+    "up": "Up",
+    "down": "Down",
+    "unknown": "Unknown"
+  },
+  "portState": {
+    "open": "Open",
+    "closed": "Closed",
+    "filtered": "Filtered",
+    "unknown": "Unknown"
+  },
+  "protocol": {
+    "tcp": "TCP",
+    "udp": "UDP"
+  },
+  "source": {
+    "manual": "Manual",
+    "import": "Imported"
+  }
+}

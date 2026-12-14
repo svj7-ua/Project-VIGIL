@@ -1,6 +1,16 @@
 import { useTranslation } from "react-i18next";
 import { Link, Route, Routes } from "react-router-dom";
 
+import { Loading } from "../components/ui/States";
+import { LoginPage } from "../features/auth/LoginPage";
+import { SetupPage } from "../features/auth/SetupPage";
+import { SessionProvider, useSession } from "../features/auth/session";
+import { HostsPage } from "../features/hosts/HostsPage";
+import { ActiveProjectProvider } from "../features/projects/ActiveProject";
+import { ProjectsPage } from "../features/projects/ProjectsPage";
+import { HostDetailPage } from "../features/ports/HostDetailPage";
+import { PortsPage } from "../features/ports/PortsPage";
+import { SettingsPage } from "../features/settings/SettingsPage";
 import { Layout } from "./Layout";
 import { NAV_ITEMS } from "./navigation";
 
@@ -26,20 +36,47 @@ function NotFound() {
   );
 }
 
+/** Routes with a real screen in this phase; the rest are placeholders until their phase. */
+const IMPLEMENTED: Record<string, JSX.Element> = {
+  "/projects": <ProjectsPage />,
+  "/hosts": <HostsPage />,
+  "/ports": <PortsPage />,
+  "/settings": <SettingsPage />,
+};
+
+function AuthenticatedRoutes() {
+  return (
+    <ActiveProjectProvider>
+      <Routes>
+        <Route element={<Layout />}>
+          {NAV_ITEMS.map(({ to, labelKey }) => (
+            <Route
+              key={to}
+              path={to === "/" ? undefined : to}
+              index={to === "/"}
+              element={IMPLEMENTED[to] ?? <Placeholder labelKey={labelKey} />}
+            />
+          ))}
+          <Route path="/hosts/:hostId" element={<HostDetailPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </ActiveProjectProvider>
+  );
+}
+
+/** Decides what to show from the session: loading, first-run setup, login or the app. */
+function Gate() {
+  const { user, loading, setupRequired } = useSession();
+  if (loading) return <Loading />;
+  if (!user) return setupRequired ? <SetupPage /> : <LoginPage />;
+  return <AuthenticatedRoutes />;
+}
+
 export function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        {NAV_ITEMS.map(({ to, labelKey }) => (
-          <Route
-            key={to}
-            path={to === "/" ? undefined : to}
-            index={to === "/"}
-            element={<Placeholder labelKey={labelKey} />}
-          />
-        ))}
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <SessionProvider>
+      <Gate />
+    </SessionProvider>
   );
 }

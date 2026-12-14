@@ -29,21 +29,23 @@ React SPA ──HTTP/JSON (cookie session + CSRF header)──▶ FastAPI
 
 | Path | Purpose |
 |---|---|
-| `backend/app/core` | settings, DB engine, error handling, security primitives, middleware |
-| `backend/app/shared` | enums and reusable ORM mixins |
-| `backend/app/modules/*` | domain modules (`models.py` today; services/routers from Phase 2) |
+| `backend/app/core` | settings, DB engine, errors, security primitives, middleware, request deps (`deps.py`), login rate limiter, SPA serving (`spa.py`) |
+| `backend/app/shared` | enums, ORM mixins, input validators (IP/CIDR/domain/URL/CVE/CWE), pagination, persistence helpers |
+| `backend/app/modules/*` | domain modules: `models`, `schemas`, `repository`, `service`, `router`. Implemented: `auth`, `projects`, `targets`, `hosts`, `ports`, plus the `activity`/`audit` writers |
 | `backend/app/models.py` | imports every model so metadata is complete (Alembic, tests) |
 | `backend/migrations` | Alembic migrations (`0001` = full initial schema) |
-| `backend/tests` | pytest: smoke + database integrity (runs against the migrated schema) |
+| `backend/tests` | pytest: auth, authorisation, validators, cross-table rules, port history, SPA serving, schema integrity |
+| `backend/scripts` | `dump_openapi.py` (feeds the frontend type generator) |
 
 ## Frontend layout
 
 | Path | Purpose |
 |---|---|
-| `frontend/src/app` | router, layout, navigation |
-| `frontend/src/components` | reusable UI components |
+| `frontend/src/app` | router, session gate, layout, navigation |
+| `frontend/src/features` | one folder per feature: `auth`, `projects`, `hosts`, `ports`, `settings` |
+| `frontend/src/components` | reusable UI (`ui/`: Button, Field, Modal, DataTable, Badge...) |
 | `frontend/src/i18n` | i18next setup and `locales/{es-ES,en}/<namespace>.json` |
-| `frontend/src/lib` | API client, locale-aware formatters |
+| `frontend/src/lib` | API client (CSRF, 401 handling), error translation, formatters, `api-types.ts` generated from the OpenAPI schema (`npm run api:types`) |
 | `frontend/src/styles` | Tailwind theme tokens (dark by default, teal accent) |
 
 ## Data model
@@ -80,8 +82,16 @@ Tracked here so they are handled in the phase that makes them reachable:
   `attachments/<project_id>/` and deletes the folder after a project is deleted; deleting evidence
   must delete its attachment too. Validate `evidence.attachment_id RESTRICT` on PostgreSQL before
   declaring PostgreSQL supported (only SQLite is tested today).
-* **The strict CSP applies to API responses only.** In Phase 2 FastAPI will serve `frontend/dist`
-  behind the same middleware so the SPA gets it too.
+* **Single-process login rate limiter.** The per-IP limiter and the account lockout counter protect
+  one process; behind several workers the limiter would need a shared store. Lockout is in the DB.
+* **History of a deleted port is kept but not browsable.** Observations survive the port
+  (`port_id` becomes NULL) yet the history endpoint needs the port to exist. Add a lookup by
+  `(host_id, number, protocol)` when the UI needs it.
+* **Race conditions on duplicates.** Duplicate hosts and concurrent creation of the same tag are checked
+  in the service, not by a DB constraint; the failed-login counter is read-modify-write. Acceptable
+  for a single-user local tool; revisit before multi-user/PostgreSQL.
+* **No role management UI yet.** Projects have `owner`/`editor`/`viewer` members and every route
+  enforces them, but only the creator (owner) exists until a member-management screen is built.
 * `targets.value` is `String(2048)` inside a unique index: too long for a PostgreSQL btree key with
   multibyte text. Reduce or hash before PostgreSQL support.
 * `audit_log` is append-only by convention, and loses the actor when a user is deleted
@@ -92,8 +102,18 @@ Tracked here so they are handled in the phase that makes them reachable:
 ## Security model
 
 * Passwords: Argon2id. Sessions/CSRF tokens: 256-bit random, only SHA-256 hashes stored.
-* Cookie `HttpOnly`, `SameSite=Strict`; CSRF token header on state-changing requests (Phase 2).
-* Strict CSP and other security headers on every API response, including 500s; `Cache-Control: no-store` on `/api`.
+* Session cookie `vigil_session`: `HttpOnly`, `SameSite=Strict`, `Secure` in production. Idle (60 min) and
+  absolute (12 h) expiry; changing the password signs out the other sessions.
+* CSRF: synchronizer token. The `vigil_csrf` cookie is readable by the SPA, which echoes it in
+  `X-CSRF-Token`; the server compares it with the hash stored in the session. Required on every
+  non-GET/HEAD/OPTIONS request.
+* First run: `/setup` creates the first account only while no user exists (409 afterwards). There is no
+  public registration.
+* Login: Argon2id, same error for unknown user / wrong password / locked account, equalised timing,
+  lockout after 5 failures for 15 min, per-IP rate limit, audit-log entries.
+* Authorisation: every `/projects/{id}/...` route goes through one dependency. A non-member gets 404
+  (existence is not revealed); an insufficient role gets 403.
+* Strict CSP and other security headers on every response, API and SPA (served by FastAPI from `frontend/dist`), including 500s; `Cache-Control: no-store` on `/api`.
 * `Host` header allow-list (`VIGIL_ALLOWED_HOSTS`) against DNS rebinding of the local API.
 * Secret key: min. 32 chars; the generated one is created atomically with mode 0600.
 * SQL injection: ORM / bound parameters only. XSS: React escaping, no raw HTML, Markdown without HTML.
@@ -103,8 +123,8 @@ Tracked here so they are handled in the phase that makes them reachable:
 
 ## Roadmap
 
-1. **Foundation** (this phase): skeleton, schema + migration, i18n infrastructure, tests.
-2. Core: authentication, layout, projects, targets/hosts, ports/services with history.
+1. **Foundation** (done): skeleton, schema + migration, i18n infrastructure, tests.
+2. **Core** (this phase): authentication, layout, projects, targets/hosts, ports/services with history.
 3. Assessment: vulnerabilities, findings, evidence/attachments, notes, activity timeline.
 4. Dashboard, search/filters, JSON/CSV export.
 5. Testing and hardening, installation docs.

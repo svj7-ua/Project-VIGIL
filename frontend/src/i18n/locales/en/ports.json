@@ -1,0 +1,50 @@
+{
+  "title": "Ports & Services",
+  "empty": "No ports recorded.",
+  "search": "Search service, host or port",
+  "new": "Add port",
+  "edit": "Edit port",
+  "fields": {
+    "number": "Port",
+    "protocol": "Protocol",
+    "state": "State",
+    "host": "Host",
+    "service": "Service",
+    "firstSeen": "Discovered",
+    "lastSeen": "Last observed"
+  },
+  "service": {
+    "section": "Service",
+    "name": "Service name",
+    "product": "Product",
+    "version": "Version",
+    "banner": "Banner",
+    "extra": "Additional information",
+    "config": "Configuration observations",
+    "references": "References",
+    "referencesHint": "One per line",
+    "outdated": "Possibly outdated",
+    "misconfigured": "Possibly misconfigured",
+    "none": "No service",
+    "remove": "Remove service"
+  },
+  "filters": {
+    "allStates": "All states",
+    "allProtocols": "All protocols",
+    "outdated": "Outdated",
+    "misconfigured": "Misconfigured"
+  },
+  "flags": {
+    "outdated": "Outdated",
+    "misconfigured": "Misconfigured"
+  },
+  "history": {
+    "title": "Observation history",
+    "empty": "No observations.",
+    "observedAt": "Observed",
+    "source": "Source",
+    "by": "Every save adds an observation; the history is never overwritten."
+  },
+  "reobserve": "Mark as seen again",
+  "emptyHost": "This host has no ports."
+}

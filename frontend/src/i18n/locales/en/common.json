@@ -1,7 +1,74 @@
 {
-  "app": { "name": "VIGIL", "tagline": "Vulnerability Identification, Gathering & Inspection Log" },
-  "language": { "label": "Language", "es-ES": "Español (España)", "en": "English" },
-  "status": { "apiOk": "API connected", "apiDown": "API unavailable", "checking": "Checking…" },
-  "placeholder": { "comingSoon": "This section will be available in a later phase." },
-  "notFound": { "title": "Page not found", "back": "Back to dashboard" }
+  "app": {
+    "name": "VIGIL",
+    "tagline": "Vulnerability Identification, Gathering & Inspection Log"
+  },
+  "language": {
+    "label": "Language",
+    "es-ES": "Español (España)",
+    "en": "English"
+  },
+  "status": {
+    "apiOk": "API connected",
+    "apiDown": "API unavailable",
+    "checking": "Checking…"
+  },
+  "placeholder": {
+    "comingSoon": "This section will be available in a later phase."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to dashboard"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "add": "Add",
+    "close": "Close",
+    "confirm": "Confirm",
+    "search": "Search",
+    "clear": "Clear",
+    "archive": "Archive",
+    "back": "Back",
+    "details": "Details",
+    "history": "History",
+    "retry": "Retry"
+  },
+  "labels": {
+    "yes": "Yes",
+    "no": "No",
+    "none": "—",
+    "all": "All",
+    "loading": "Loading…",
+    "noResults": "No results",
+    "total": "{{count}} in total",
+    "page": "Showing {{from}}–{{to}} of {{total}}",
+    "previous": "Previous",
+    "next": "Next",
+    "created": "Created",
+    "updated": "Updated",
+    "description": "Description",
+    "notes": "Notes",
+    "name": "Name",
+    "status": "Status",
+    "type": "Type",
+    "tags": "Tags"
+  },
+  "confirm": {
+    "deleteTitle": "Delete “{{name}}”?",
+    "deleteBody": "This action cannot be undone."
+  },
+  "project": {
+    "none": "No project",
+    "select": "Active project",
+    "needed": "Select or create a project to continue.",
+    "goToProjects": "Go to Projects"
+  },
+  "userMenu": {
+    "signedInAs": "Signed in as {{name}}",
+    "logout": "Sign out"
+  }
 }

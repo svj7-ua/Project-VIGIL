@@ -1,0 +1,18 @@
+{
+  "title": "Ajustes",
+  "profile": "Perfil",
+  "displayName": "Nombre visible",
+  "language": "Idioma de la interfaz",
+  "languageHint": "Se guarda en tu cuenta y se aplica al iniciar sesión.",
+  "saved": "Cambios guardados",
+  "password": {
+    "section": "Cambiar contraseña",
+    "current": "Contraseña actual",
+    "new": "Nueva contraseña",
+    "confirm": "Repite la nueva contraseña",
+    "hint": "Mínimo 12 caracteres. Se cerrarán tus otras sesiones.",
+    "submit": "Cambiar contraseña",
+    "changed": "Contraseña actualizada",
+    "mismatch": "Las contraseñas no coinciden"
+  }
+}
