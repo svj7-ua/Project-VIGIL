@@ -15,7 +15,7 @@ from app.shared.enums import TargetType
 _LABEL = r"(?!-)[a-z0-9-]{1,63}(?<!-)"
 _HOSTNAME_RE = re.compile(rf"^{_LABEL}(\.{_LABEL})*$")
 _DOMAIN_RE = re.compile(rf"^{_LABEL}(\.{_LABEL})+$")
-_CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,}$")
+_CVE_RE = re.compile(r"^CVE-[0-9]{4}-[0-9]{4,10}$")  # ASCII digits only
 _CWE_RE = re.compile(r"^CWE-\d{1,5}$")
 
 MAX_HOSTNAME_LENGTH = 253

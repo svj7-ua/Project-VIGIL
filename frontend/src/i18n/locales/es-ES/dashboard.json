@@ -39,6 +39,8 @@
       "ports": "Puertos",
       "vulnerabilities": "Vulnerabilidades",
       "findings": "Hallazgos"
-    }
+    },
+    "report": "Generar informe PDF",
+    "reportHint": "Informe del proyecto en PDF (resumen, alcance, hallazgos, vulnerabilidades e inventario) en el idioma actual. Pensado para proyectos finalizados; si no lo está, se marca como borrador."
   }
 }

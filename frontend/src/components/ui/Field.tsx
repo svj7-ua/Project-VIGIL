@@ -56,7 +56,7 @@ export const Checkbox = forwardRef<
 >(function Checkbox({ label, id, ...rest }, ref) {
   return (
     <label htmlFor={id} className="flex items-center gap-2 text-sm">
-      <input ref={ref} id={id} type="checkbox" className="h-4 w-4 accent-[#2dd4a7]" {...rest} />
+      <input ref={ref} id={id} type="checkbox" className="h-4 w-4 accent-accent" {...rest} />
       <span>{label}</span>
     </label>
   );

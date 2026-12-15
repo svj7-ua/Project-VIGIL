@@ -39,6 +39,8 @@
       "ports": "Ports",
       "vulnerabilities": "Vulnerabilities",
       "findings": "Findings"
-    }
+    },
+    "report": "Generate PDF report",
+    "reportHint": "Project report as a PDF (summary, scope, findings, vulnerabilities and inventory) in the current language. Meant for finished projects; otherwise it is marked as a draft."
   }
 }

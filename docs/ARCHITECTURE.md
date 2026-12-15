@@ -196,6 +196,19 @@ account-mode controls below apply only with `VIGIL_AUTH_ENABLED=true`.
   (`source` parameter), so activity and validation are the same as by hand.
 * The upload size limit (`core/limits.py`) also covers these routes.
 
+## Archived projects, CVEs, appearance and report
+
+* `ProjectEditor` (every write route) refuses an archived project with 403 `project.archived`;
+  `ProjectStatusEditor` (PATCH of the status and `POST /unarchive`) does not. While archived only the
+  status can change. `projects.status_before_archive` (migration 0003) lets un-archiving restore it.
+* `services.cves` (migration 0004): normalised, de-duplicated CVE ids per service; carried through Nmap
+  imports, searched and exported.
+* Appearance is client-side (`lib/appearance.ts`): attributes on `<html>` select CSS-variable sets in
+  `styles/index.css`; no server state.
+* `modules/report`: `GET /projects/{id}/report.pdf?lang=` (any role, audited). `pdf.py` is a small
+  dependency-free PDF writer (standard fonts, WinAnsi); `builder.py` reads the project (all queries
+  filter by project) and lays it out; user text is drawn literally, never interpreted.
+
 ## Testing and hardening (Phase 5)
 
 * Backend: pytest on a real SQLite database built by the migrations. Frontend: vitest +

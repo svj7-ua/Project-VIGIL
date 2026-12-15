@@ -21,13 +21,14 @@ import { HostForm } from "../hosts/HostForm";
 import { PortForm } from "./PortForm";
 import { PortHistory } from "./PortHistory";
 import { portColumns } from "./PortsTable";
+import { canEditProject } from "../../lib/permissions";
 
 function HostDetail({ project, hostId }: { project: Project; hostId: string }) {
   const { t } = useTranslation(["hosts", "ports", "common", "enums"]);
   const errorText = useErrorText();
   const navigate = useNavigate();
   const qc = useQueryClient();
-  const canEdit = project.role !== "viewer";
+  const canEdit = canEditProject(project);
 
   const [editingHost, setEditingHost] = useState(false);
   const [deletingHost, setDeletingHost] = useState(false);

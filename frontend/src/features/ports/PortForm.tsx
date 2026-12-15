@@ -16,6 +16,10 @@ import type { Port } from "../../lib/types";
 
 const isPort = (v: string) => /^\d+$/.test(v) && Number(v) >= 1 && Number(v) <= 65535;
 
+const CVE_RE = /^CVE-\d{4}-\d{4,}$/i;
+/** CVE ids separated by spaces, commas or new lines. */
+const splitCves = (text: string): string[] => text.split(/[\s,;]+/).filter(Boolean);
+
 const schema = z.object({
   number: z.string().refine(isPort, "port"),
   protocol: z.enum(["tcp", "udp"]),
@@ -27,6 +31,10 @@ const schema = z.object({
   extra_info: z.string().max(10000, "invalid"),
   config_observations: z.string().max(10000, "invalid"),
   references: z.string().max(100000, "invalid"),
+  cves: z
+    .string()
+    .max(10000, "invalid")
+    .refine((v) => splitCves(v).every((c) => CVE_RE.test(c)), "invalid"),
   is_outdated: z.boolean(),
   is_misconfigured: z.boolean(),
 });
@@ -61,6 +69,7 @@ export function PortForm({ projectId, hostId, port, onClose }: Props) {
       extra_info: svc?.extra_info ?? "",
       config_observations: svc?.config_observations ?? "",
       references: svc?.references.join("\n") ?? "",
+      cves: svc?.cves.join("\n") ?? "",
       is_outdated: svc?.is_outdated ?? false,
       is_misconfigured: svc?.is_misconfigured ?? false,
     },
@@ -77,6 +86,7 @@ export function PortForm({ projectId, hostId, port, onClose }: Props) {
             extra_info: v.extra_info,
             config_observations: v.config_observations,
             references: v.references.split("\n").map((x) => x.trim()).filter(Boolean),
+            cves: splitCves(v.cves),
             is_outdated: v.is_outdated,
             is_misconfigured: v.is_misconfigured,
           }
@@ -165,6 +175,9 @@ export function PortForm({ projectId, hostId, port, onClose }: Props) {
             error={errors.references?.message}
           >
             <Textarea id="sv-refs" rows={2} className="font-mono text-xs" {...register("references")} />
+          </Field>
+          <Field label={t("ports:service.cves")} htmlFor="sv-cves" hint={t("ports:service.cvesHint")} error={errors.cves?.message}>
+            <Textarea id="sv-cves" rows={2} className="font-mono text-xs" placeholder="CVE-2011-2523" {...register("cves")} />
           </Field>
           <div className="flex flex-wrap gap-4">
             <Checkbox id="sv-outdated" label={t("ports:service.outdated")} {...register("is_outdated")} />

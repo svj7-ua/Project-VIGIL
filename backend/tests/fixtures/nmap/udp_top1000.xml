@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<nmaprun scanner="nmap" args="nmap -sU -sC -sV --top-ports 1000 -n -Pn -oX udp.xml 192.168.56.101" start="1767225900" startstr="x" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="udp" protocol="udp" numservices="1000" services="7,9,11,13"/>
+<verbose level="3"/>
+<debugging level="0"/>
+<host starttime="1767225900" endtime="1767226500"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="192.168.56.101" addrtype="ipv4"/>
+<hostnames></hostnames>
+<ports><extraports state="closed" count="996"><extrareasons reason="port-unreach" count="996"/></extraports>
+<port protocol="udp" portid="68"><state state="open|filtered" reason="no-response" reason_ttl="64"/><service name="dhcpc" method="table" conf="3"></service></port>
+<port protocol="udp" portid="69"><state state="open|filtered" reason="no-response" reason_ttl="64"/><service name="tftp" method="table" conf="3"></service></port>
+<port protocol="udp" portid="137"><state state="open" reason="udp-response" reason_ttl="64"/><service name="netbios-ns" product="Microsoft Windows netbios-ns" extrainfo="workgroup: WORKGROUP" method="probed" conf="10"></service></port>
+<port protocol="udp" portid="161"><state state="open" reason="udp-response" reason_ttl="64"/><service name="snmp" product="SNMPv1 server" version="public" method="probed" conf="10"></service></port>
+</ports>
+</host>
+<runstats><finished time="1767225912" timestr="x" elapsed="600.2" summary="Nmap done" exit="success"/><hosts up="1" down="0" total="1"/></runstats>
+</nmaprun>

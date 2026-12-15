@@ -32,6 +32,8 @@ Set `VIGIL_AUTH_ENABLED=true` for account mode: the controls marked *(account mo
 | Downloads | `attachment` by default; inline only for verified raster images; `CSP: default-src 'none'; sandbox` on file responses | `test_evidence` |
 | Content | Markdown without raw HTML; references reject `javascript:`/`data:`/`file:`; no `dangerouslySetInnerHTML` | frontend tests, E2E |
 | Nmap import | Foreign XML parsed with `defusedxml` (no DTD, entities or XXE; billion-laughs rejected); size limit plus 2 048 hosts / 20 000 ports; values clipped and control characters removed; editors only; preview writes nothing; all-or-nothing apply | `test_import_nmap`, E2E |
+| PDF report | Own writer, no third-party parser; text is escaped and re-encoded (control characters removed); same access rule as exports; audited; `CSP: default-src 'none'; sandbox` | `test_report_pdf`, E2E |
+| Archived project | Read-only enforced by the server on every write route, not just hidden in the UI | `test_archived_projects` |
 | Export | Formula-injection-safe CSV; no attachment bytes, storage keys or user ids | `test_export` |
 | Search | LIKE patterns are bound and escaped | `test_search` |
 | Secrets | `secret.key` created atomically with mode 0600; `.env`, `data/`, `*.db` git-ignored | `test_review_regressions` |

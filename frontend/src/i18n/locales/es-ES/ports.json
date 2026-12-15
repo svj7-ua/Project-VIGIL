@@ -26,7 +26,10 @@
     "outdated": "Posiblemente desactualizado",
     "misconfigured": "Posiblemente mal configurado",
     "none": "Sin servicio",
-    "remove": "Quitar servicio"
+    "remove": "Quitar servicio",
+    "cves": "CVE conocidas",
+    "cvesHint": "Una por línea o separadas por comas (p. ej. CVE-2011-2523 para vsftpd 2.3.4)",
+    "openCve": "Abrir {{cve}} en NVD (sitio externo)"
   },
   "filters": {
     "allStates": "Todos los estados",

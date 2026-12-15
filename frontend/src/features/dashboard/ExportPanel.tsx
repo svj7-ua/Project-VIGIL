@@ -9,7 +9,7 @@ const link =
  * server answers with `Content-Disposition: attachment`.
  */
 export function ExportPanel({ projectId }: { projectId: string }) {
-  const { t } = useTranslation("dashboard");
+  const { t, i18n } = useTranslation("dashboard");
   const base = `/api/projects/${projectId}`;
   return (
     <section aria-label={t("export.title")} className="rounded-lg border border-border bg-surface p-4">
@@ -25,6 +25,16 @@ export function ExportPanel({ projectId }: { projectId: string }) {
             {t(`export.entities.${e}`)}
           </a>
         ))}
+      </div>
+      <div className="mt-4 border-t border-border pt-3">
+        <p className="mb-2 text-xs text-muted">{t("export.reportHint")}</p>
+        <a
+          className="inline-block rounded bg-accent px-3 py-1.5 text-sm font-medium text-bg hover:brightness-110"
+          href={`${base}/report.pdf?lang=${encodeURIComponent(i18n.language)}`}
+          download
+        >
+          {t("export.report")}
+        </a>
       </div>
     </section>
   );

@@ -17,6 +17,7 @@ import { useDebounced, useInitialParam } from "../../lib/hooks";
 import { SEVERITIES, VULNERABILITY_STATUSES } from "../../lib/types";
 import type { Page, Severity, Vulnerability, VulnerabilityStatus } from "../../lib/types";
 import { VulnerabilityForm } from "./VulnerabilityForm";
+import { canEditProject } from "../../lib/permissions";
 
 const LIMIT = 25;
 const SORTS = ["severity", "newest", "oldest", "title"] as const;
@@ -150,7 +151,7 @@ export function VulnerabilitiesPage() {
   return (
     <section>
       <PageHeader title={t("title")} />
-      <RequireProject>{(p) => <List projectId={p.id} canEdit={p.role !== "viewer"} />}</RequireProject>
+      <RequireProject>{(p) => <List projectId={p.id} canEdit={canEditProject(p)} />}</RequireProject>
     </section>
   );
 }

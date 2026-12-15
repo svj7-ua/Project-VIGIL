@@ -38,6 +38,7 @@ describe("Dashboard", () => {
     expect(screen.getByText(/Ana creó host/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Proyecto completo (JSON)" })).toHaveAttribute("href", "/api/projects/p1/export.json");
     expect(screen.getByRole("link", { name: "Hallazgos" })).toHaveAttribute("href", "/api/projects/p1/export/findings.csv");
+    expect(screen.getByRole("link", { name: "Generar informe PDF" })).toHaveAttribute("href", "/api/projects/p1/report.pdf?lang=es-ES");
     expect(screen.queryByText(/aún no tiene datos/)).toBeNull();
   });
 

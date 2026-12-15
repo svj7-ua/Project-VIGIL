@@ -35,7 +35,8 @@
     "back": "Back",
     "details": "Details",
     "history": "History",
-    "retry": "Retry"
+    "retry": "Retry",
+    "unarchive": "Unarchive"
   },
   "labels": {
     "yes": "Yes",

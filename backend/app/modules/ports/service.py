@@ -42,6 +42,7 @@ _SERVICE_FIELDS = (
     "extra_info",
     "config_observations",
     "references",
+    "cves",
     "is_outdated",
     "is_misconfigured",
 )
@@ -66,6 +67,7 @@ def _flat(port: Port, service: Service | None) -> dict[str, Any]:
 def _apply_service(db: Session, port: Port, existing: Service | None, data: ServiceIn) -> Service:
     values = data.model_dump()
     values["references"] = _clean_references(values["references"])
+    values["cves"] = _clean_references(values["cves"])  # already normalised; drop duplicates
     for key in ("product", "version", "banner"):
         values[key] = values[key] or None
     if existing is None:

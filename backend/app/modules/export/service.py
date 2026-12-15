@@ -215,12 +215,13 @@ def export_csv(db: Session, project: Project, entity: str) -> str:
     elif entity == "ports":
         header = [
             "host", "ip_address", "port", "protocol", "state", "service", "product", "version",
+            "cves",
             "outdated", "misconfigured", "first_seen_at", "last_seen_at",
         ]  # fmt: skip
         rows = [
             [h.name, h.ip_address, p.number, _iso(p.protocol), _iso(p.state),
              s.name if s else None, s.product if s else None, s.version if s else None,
-             s.is_outdated if s else None, s.is_misconfigured if s else None,
+             s.cves if s else [], s.is_outdated if s else None, s.is_misconfigured if s else None,
              _iso(p.first_seen_at), _iso(p.last_seen_at)]
             for p, h, s in _ports_with_hosts(db, pid)
         ]  # fmt: skip

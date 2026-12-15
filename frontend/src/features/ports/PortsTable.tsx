@@ -17,6 +17,18 @@ export function ServiceCell({ port }: { port: Port }) {
       <div className="mt-1 flex flex-wrap gap-1">
         {s.is_outdated && <Badge tone="warn">{t("flags.outdated")}</Badge>}
         {s.is_misconfigured && <Badge tone="bad">{t("flags.misconfigured")}</Badge>}
+        {s.cves.map((cve) => (
+          <a
+            key={cve}
+            href={`https://nvd.nist.gov/vuln/detail/${encodeURIComponent(cve)}`}
+            target="_blank"
+            rel="noreferrer noopener"
+            title={t("service.openCve", { cve })}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Badge tone="crit">{cve}</Badge>
+          </a>
+        ))}
       </div>
     </div>
   );

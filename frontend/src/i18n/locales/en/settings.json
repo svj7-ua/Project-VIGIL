@@ -14,5 +14,31 @@
     "submit": "Change password",
     "changed": "Password updated",
     "mismatch": "Passwords do not match"
+  },
+  "appearance": {
+    "section": "Appearance",
+    "mode": "Colour mode",
+    "modes": {
+      "system": "System",
+      "light": "Day",
+      "dark": "Night"
+    },
+    "modeHint": "\"System\" follows your operating system's light or dark mode.",
+    "palette": "Theme (accent colour)",
+    "palettes": {
+      "vigil": "VIGIL (green)",
+      "ocean": "Ocean (blue)",
+      "violet": "Violet",
+      "amber": "Amber",
+      "rose": "Rose"
+    },
+    "textSize": "Text size",
+    "textSizes": {
+      "small": "Small",
+      "normal": "Normal",
+      "large": "Large"
+    },
+    "reset": "Reset",
+    "hint": "Saved in this browser and applied instantly."
   }
 }

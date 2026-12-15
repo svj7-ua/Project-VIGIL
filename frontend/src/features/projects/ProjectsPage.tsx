@@ -33,6 +33,10 @@ export function ProjectsPage() {
     mutationFn: (p: Project) => send<Project>("PATCH", `/projects/${p.id}`, { status: "archived" }),
     onSuccess: () => qc.invalidateQueries({ queryKey: projectsQueryKey }),
   });
+  const unarchive = useMutation({
+    mutationFn: (p: Project) => send<Project>("POST", `/projects/${p.id}/unarchive`),
+    onSuccess: () => qc.invalidateQueries({ queryKey: projectsQueryKey }),
+  });
   const remove = useMutation({
     mutationFn: (p: Project) => send("DELETE", `/projects/${p.id}`),
     onSuccess: () => {
@@ -86,9 +90,23 @@ export function ProjectsPage() {
               {t("projects:setActive")}
             </Button>
           )}
-          {p.role !== "viewer" && (
+          {p.role !== "viewer" && p.status !== "archived" && (
             <Button small onClick={() => setEditing(p)}>
               {t("common:actions.edit")}
+            </Button>
+          )}
+          {p.role !== "viewer" && p.status === "archived" && (
+            <Button
+              small
+              disabled={unarchive.isPending}
+              title={
+                p.status_before_archive
+                  ? t("projects:unarchiveTo", { status: t(`enums:projectStatus.${p.status_before_archive}`) })
+                  : undefined
+              }
+              onClick={() => unarchive.mutate(p)}
+            >
+              {t("common:actions.unarchive")}
             </Button>
           )}
           {p.role !== "viewer" && p.status !== "archived" && (

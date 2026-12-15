@@ -6,6 +6,7 @@ import { RequireProject } from "../../components/RequireProject";
 import { PageHeader } from "../../components/ui/States";
 import { HostsPanel } from "./HostsPanel";
 import { TargetsPanel } from "./TargetsPanel";
+import { canEditProject } from "../../lib/permissions";
 
 type Tab = "hosts" | "scope";
 
@@ -18,7 +19,7 @@ export function HostsPage() {
       <PageHeader title={t("title")} />
       <RequireProject>
         {(project) => {
-          const canEdit = project.role !== "viewer";
+          const canEdit = canEditProject(project);
           return (
             <>
               <div role="tablist" className="mb-4 flex gap-1 border-b border-border">

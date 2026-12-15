@@ -17,7 +17,8 @@
     "created": "created",
     "updated": "updated",
     "deleted": "deleted",
-    "archived": "archived"
+    "archived": "archived",
+    "unarchived": "unarchived"
   },
   "line": "{{user}} {{action}} {{entity}}",
   "system": "System",

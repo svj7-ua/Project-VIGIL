@@ -89,6 +89,12 @@ def _merged_service(existing: Service | None, parsed: ParsedPort) -> ServiceIn |
         extra_info=parsed.extra_info or (base.extra_info if base else ""),
         config_observations=base.config_observations if base else "",
         references=list(base.references) if base else [],
+        # A different version is a different service: CVEs recorded for the old one no longer apply.
+        cves=(
+            list(base.cves)
+            if base and not (parsed.version and base.version and parsed.version != base.version)
+            else []
+        ),
         is_outdated=base.is_outdated if base else False,
         is_misconfigured=base.is_misconfigured if base else False,
     )
@@ -176,7 +182,6 @@ def apply(
     for address in chosen:
         parsed = by_address[address]
         host = _find_host(db, ctx, parsed)
-        skip_existing = False
         host_counted = False
         if host is None:
             if not create_hosts:
@@ -197,16 +202,11 @@ def apply(
             totals["hosts_created"] += 1
             host_counted = True
         else:
-            # A scan older than what we already know must not overwrite the current picture.
-            stale = parsed.scanned_at is not None and parsed.scanned_at < host.last_seen_at
+            # The scan imported last wins (scan times are not comparable with manual edits).
             fields: dict[str, object] = {}
             if host.ip_address is None:
                 fields["ip_address"] = parsed.address
-            if (
-                not stale
-                and parsed.status is not HostStatus.UNKNOWN
-                and parsed.status != host.status
-            ):
+            if parsed.status is not HostStatus.UNKNOWN and parsed.status != host.status:
                 fields["status"] = parsed.status
             if parsed.os_name and not host.os_name:
                 fields["os_name"] = parsed.os_name
@@ -214,18 +214,13 @@ def apply(
                 hosts_service.update_host(db, ctx, host.id, HostUpdate(**fields))
                 totals["hosts_updated"] += 1
                 host_counted = True
-            if not stale:
-                host.last_seen_at = utcnow()
-            skip_existing = stale
+            host.last_seen_at = utcnow()
 
         current = _ports_of(db, host)
         port_changes_before = totals["ports_created"] + totals["ports_updated"]
         for port in parsed.ports:
             existing, service = current.get((port.number, port.protocol), (None, None))
             change = _classify(existing, service, port)
-            if existing is not None and skip_existing:
-                totals["ports_unchanged"] += 1
-                continue
             if existing is None:
                 ports_service.create_port(
                     db,

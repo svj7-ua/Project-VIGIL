@@ -14,6 +14,7 @@ import { send } from "../../lib/api";
 import { useErrorText } from "../../lib/errors";
 import type { User } from "../../lib/types";
 import { useSession } from "../auth/session";
+import { AppearanceSection } from "./AppearanceSection";
 
 const profileSchema = z.object({ display_name: z.string().trim().max(128, "invalid") });
 const passwordSchema = z
@@ -111,6 +112,7 @@ export function SettingsPage() {
       <PageHeader title={t("title")} />
       <div className="grid max-w-2xl gap-4">
         <ProfileForm />
+        <AppearanceSection />
         {authRequired && <PasswordForm />}
       </div>
     </section>

@@ -40,6 +40,23 @@ Switch language (Español de España / English) from the top bar. / Cambia el id
     their metadata.
 11. **Activity log / Registro de actividad** — who changed what, read-only.
 
+## Archive, appearance, CVEs and PDF report / Archivo, apariencia, CVE e informe PDF
+
+* **Archived projects are read-only / Los proyectos archivados son de solo lectura.** Archiving keeps
+  everything and remembers the status the project had; *Unarchive* (Projects page or the banner shown
+  over an archived project) puts it back there. While archived you can browse, search and export it, but
+  not change it (the server refuses every write with `project.archived`). The owner can still delete it.
+* **Appearance / Apariencia** (Settings): day, night or *system* mode, five accent themes (VIGIL, ocean,
+  violet, amber, rose) and three text sizes. Saved in this browser and applied at once.
+* **CVEs of a service / CVE de un servicio**: in a port's form, *Known CVEs* takes one or more ids (e.g.
+  `CVE-2011-2523` for vsftpd 2.3.4). They appear as badges linking to NVD, are searchable and go to the
+  ports CSV/JSON export. Nmap imports never remove them. For a full vulnerability (severity, CVSS,
+  remediation) use the Vulnerabilities tab as before.
+* **PDF report / Informe PDF** (Dashboard -> Export): *Generate PDF report* downloads a document with
+  summary, scope, findings (with assets, related CVEs, evidence and remediation), vulnerabilities and the
+  host/service inventory, in the current language. Meant for finished projects; any other project gets a
+  *draft* marker. Images and files are listed by name, not embedded.
+
 ## Tips / Consejos
 
 * Everything you type is data, never a command. Paste scanner output as text evidence if you want it

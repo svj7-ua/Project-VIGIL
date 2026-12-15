@@ -24,5 +24,7 @@
   },
   "active": "Activo",
   "setActive": "Usar este proyecto",
-  "archiveConfirm": "El proyecto pasará a «Archivado»."
+  "archiveConfirm": "El proyecto pasará a «Archivado».",
+  "archivedBanner": "Este proyecto está archivado: es de solo lectura. Puedes consultarlo y exportarlo, pero no modificarlo.",
+  "unarchiveTo": "Desarchivar (vuelve a {{status}})"
 }

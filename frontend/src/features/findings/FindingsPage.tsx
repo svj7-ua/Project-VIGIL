@@ -17,6 +17,7 @@ import { useDebounced, useInitialParam } from "../../lib/hooks";
 import { FINDING_STATUSES, SEVERITIES } from "../../lib/types";
 import type { Finding, FindingStatus, Page, Severity } from "../../lib/types";
 import { FindingForm } from "./FindingForm";
+import { canEditProject } from "../../lib/permissions";
 
 const LIMIT = 25;
 
@@ -110,7 +111,7 @@ export function FindingsPage() {
   return (
     <section>
       <PageHeader title={t("title")} />
-      <RequireProject>{(p) => <List projectId={p.id} canEdit={p.role !== "viewer"} />}</RequireProject>
+      <RequireProject>{(p) => <List projectId={p.id} canEdit={canEditProject(p)} />}</RequireProject>
     </section>
   );
 }

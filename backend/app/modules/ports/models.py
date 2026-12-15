@@ -100,5 +100,7 @@ class Service(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     extra_info: Mapped[str] = mapped_column(Text, default="", nullable=False)
     config_observations: Mapped[str] = mapped_column(Text, default="", nullable=False)
     references: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    #: CVE ids known for this service version (e.g. vsftpd 2.3.4 -> CVE-2011-2523).
+    cves: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
     is_outdated: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     is_misconfigured: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)

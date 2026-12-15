@@ -4,14 +4,18 @@ import uuid
 from datetime import datetime
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
 
 from app.shared.enums import ObservationSource, PortProtocol, PortState
+from app.shared.validators import normalize_cve
 
 Short = Annotated[str, StringConstraints(strip_whitespace=True, max_length=128)]
 Reference = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2048)]
 
+Cve = Annotated[str, AfterValidator(normalize_cve)]
+
 MAX_REFERENCES = 50
+MAX_CVES = 100
 
 
 class ServiceIn(BaseModel):
@@ -22,6 +26,7 @@ class ServiceIn(BaseModel):
     extra_info: str = Field(default="", max_length=10_000)
     config_observations: str = Field(default="", max_length=10_000)
     references: list[Reference] = Field(default_factory=list, max_length=MAX_REFERENCES)
+    cves: list[Cve] = Field(default_factory=list, max_length=MAX_CVES)
     is_outdated: bool = False
     is_misconfigured: bool = False
 
@@ -52,6 +57,7 @@ class ServiceOut(BaseModel):
     extra_info: str
     config_observations: str
     references: list[str]
+    cves: list[str]
     is_outdated: bool
     is_misconfigured: bool
     created_at: datetime

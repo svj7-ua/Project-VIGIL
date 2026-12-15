@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<nmaprun scanner="nmap" args="nmap -sn 192.168.1.0/24 -oX red.xml" start="1767226700" startstr="x" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="0" services=""/>
+<verbose level="3"/>
+<debugging level="0"/>
+<host starttime="1767225600" endtime="1767225612"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.1.1" addrtype="ipv4"/>
+<address addr="AA:BB:CC:00:00:01" addrtype="mac" vendor="Router Co"/>
+<hostnames><hostname name="router.lan" type="PTR"/></hostnames>
+</host>
+<host starttime="1767225600" endtime="1767225612"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.1.10" addrtype="ipv4"/>
+<address addr="AA:BB:CC:00:00:10" addrtype="mac" vendor="Dell"/>
+<hostnames><hostname name="pc-dell.lan" type="PTR"/></hostnames>
+</host>
+<host starttime="1767225600" endtime="1767225612"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.1.20" addrtype="ipv4"/>
+<address addr="AA:BB:CC:00:00:20" addrtype="mac" vendor="Raspberry Pi"/>
+<hostnames></hostnames>
+</host>
+<host starttime="1767225600" endtime="1767225612"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.1.30" addrtype="ipv4"/>
+<address addr="AA:BB:CC:00:00:30" addrtype="mac" vendor="VMware"/>
+<hostnames><hostname name="vm-lab.lan" type="PTR"/></hostnames>
+</host>
+<runstats><finished time="1767226712" timestr="x" elapsed="2.5" summary="Nmap done" exit="success"/><hosts up="4" down="252" total="256"/></runstats>
+</nmaprun>

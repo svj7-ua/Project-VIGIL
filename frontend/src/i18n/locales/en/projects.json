@@ -24,5 +24,7 @@
   },
   "active": "Active",
   "setActive": "Use this project",
-  "archiveConfirm": "The project will be set to “Archived”."
+  "archiveConfirm": "The project will be set to “Archived”.",
+  "archivedBanner": "This project is archived: it is read-only. You can browse and export it, but not change it.",
+  "unarchiveTo": "Unarchive (back to {{status}})"
 }

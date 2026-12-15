@@ -31,10 +31,42 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 0.875rem; /* follows the text-size setting on <html> */
 }
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+
+/* ---- Appearance: colour mode and accent palette (see lib/appearance.ts) ---- */
+html {
+  color-scheme: dark;
+}
+
+html[data-mode="light"] {
+  color-scheme: light;
+  --color-bg: #f3f6f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #eaf0f3;
+  --color-border: #cfdae1;
+  --color-text: #16222a;
+  --color-muted: #566a75;
+  --color-sev-critical: #c4203a;
+  --color-sev-high: #b85410;
+  --color-sev-medium: #8f6f00;
+  --color-sev-low: #1767ad;
+  --color-sev-info: #55646e;
+}
+
+/* Accent per palette and mode: [dark accent, dark dim] / [light accent, light dim]. */
+html[data-mode="dark"][data-palette="vigil"] { --color-accent: #2dd4a7; --color-accent-dim: #134e44; }
+html[data-mode="dark"][data-palette="ocean"] { --color-accent: #4aa8ff; --color-accent-dim: #123a5e; }
+html[data-mode="dark"][data-palette="violet"] { --color-accent: #a78bfa; --color-accent-dim: #2e2559; }
+html[data-mode="dark"][data-palette="amber"] { --color-accent: #f5b841; --color-accent-dim: #4d3a0c; }
+html[data-mode="dark"][data-palette="rose"] { --color-accent: #f472b6; --color-accent-dim: #531a38; }
+html[data-mode="light"][data-palette="vigil"] { --color-accent: #07735a; --color-accent-dim: #cdeee5; }
+html[data-mode="light"][data-palette="ocean"] { --color-accent: #1565c0; --color-accent-dim: #d3e6fa; }
+html[data-mode="light"][data-palette="violet"] { --color-accent: #6d4ccf; --color-accent-dim: #e3dcfa; }
+html[data-mode="light"][data-palette="amber"] { --color-accent: #8a5200; --color-accent-dim: #f8e6bf; }
+html[data-mode="light"][data-palette="rose"] { --color-accent: #be2f78; --color-accent-dim: #f8d7e8; }

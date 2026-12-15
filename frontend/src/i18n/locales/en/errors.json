@@ -59,5 +59,7 @@
   "import.not_nmap": "This does not look like an Nmap XML result (nmap -oX).",
   "import.too_large": "The file has too many hosts or ports to import.",
   "import.nothing_selected": "Select at least one host to import.",
-  "import.address_unknown": "The address {{address}} is not in the file."
+  "import.address_unknown": "The address {{address}} is not in the file.",
+  "project.archived": "The project is archived and read-only. Unarchive it to change it.",
+  "project.not_archived": "The project is not archived."
 }

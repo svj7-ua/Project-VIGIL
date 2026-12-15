@@ -35,7 +35,8 @@
     "back": "Volver",
     "details": "Detalle",
     "history": "Historial",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "unarchive": "Desarchivar"
   },
   "labels": {
     "yes": "Sí",

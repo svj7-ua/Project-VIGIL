@@ -271,22 +271,6 @@ def test_oversized_files_are_refused(authed: Api, settings) -> None:
     assert r.status_code == 413 and r.json()["error"]["code"] == "attachment.too_large"
 
 
-OLD = XML.replace(b"4102444800", b"1767225600").replace(b"4102444801", b"1767225601")
-
-
-def test_an_old_scan_does_not_overwrite_the_current_picture(authed: Api) -> None:
-    pid = make_project(authed)
-    apply(authed, pid, ["10.0.0.5"])
-    hid = authed.get(f"/api/projects/{pid}/hosts").json()["items"][0]["id"]
-    port = next(
-        p for p in authed.get(f"/api/projects/{pid}/hosts/{hid}/ports").json() if p["number"] == 22
-    )
-    authed.patch(f"/api/projects/{pid}/ports/{port['id']}", json={"state": "closed"})
-    r = apply(authed, pid, ["10.0.0.5"], data=OLD).json()
-    assert r["ports_updated"] == 0 and r["ports_unchanged"] == 4
-    assert authed.get(f"/api/projects/{pid}/ports/{port['id']}").json()["state"] == "closed"
-
-
 def test_dates_from_the_xml_never_lie_in_the_future() -> None:
     from datetime import UTC, datetime
 

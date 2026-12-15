@@ -362,3 +362,62 @@ def test_validation_errors_follow_adr_format(client: TestClient) -> None:
     body = r.json()["error"]
     assert body["code"] == "error.validation"
     assert body["params"]["fields"][0]["loc"] == ["query", "n"]
+
+
+def test_upgrading_keeps_existing_data(tmp_path: Path) -> None:
+    """Migrating a database that already holds projects must not delete anything.
+
+    (A SQLite table rebuild with foreign keys ON cascades; migrations 0003/0004 use plain ALTER.)
+    """
+    import sqlite3
+    import uuid
+
+    db_file = tmp_path / "upgrade.db"
+    cfg = Config(str(BACKEND_DIR / "alembic.ini"))
+    cfg.set_main_option("script_location", str(BACKEND_DIR / "migrations"))
+    cfg.set_main_option("sqlalchemy.url", f"sqlite:///{db_file.as_posix()}")
+    command.upgrade(cfg, "0002")
+
+    con = sqlite3.connect(db_file)
+    con.execute("PRAGMA foreign_keys=ON")
+
+    def insert(table: str, **given: object) -> None:
+        cols = con.execute(f"PRAGMA table_info({table})").fetchall()
+        row = dict(given)
+        for _, name, ctype, notnull, default, _pk in cols:
+            if name in row or not notnull or default is not None:
+                continue
+            ctype = ctype.upper()
+            row[name] = (
+                "[]" if "JSON" in ctype else 0 if "INT" in ctype or "BOOL" in ctype
+                else "2026-01-01 00:00:00" if "DATE" in ctype or "TIME" in ctype else "x"
+            )  # fmt: skip
+        columns = ",".join(f'"{c}"' for c in row)
+        marks = ",".join("?" * len(row))
+        con.execute(f"INSERT INTO {table} ({columns}) VALUES ({marks})", list(row.values()))
+
+    ids = {k: uuid.uuid4().hex for k in ("user", "project", "host", "port", "service")}
+    insert("users", id=ids["user"], username="u", locale="es-ES", theme="dark")
+    insert("projects", id=ids["project"], name="P", status="planning", start_date="2026-01-01")
+    insert("project_members", project_id=ids["project"], user_id=ids["user"], role="owner")
+    insert(
+        "hosts",
+        id=ids["host"],
+        project_id=ids["project"],
+        name="h",
+        ip_address="10.0.0.1",
+        status="up",
+    )
+    insert("ports", id=ids["port"], host_id=ids["host"], number=80, protocol="tcp", state="open")
+    insert("services", id=ids["service"], port_id=ids["port"], name="http")
+    con.commit()
+    con.close()
+
+    command.upgrade(cfg, "head")
+
+    con = sqlite3.connect(db_file)
+    for table in ("projects", "project_members", "hosts", "ports", "services"):
+        assert con.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] == 1, table
+    assert con.execute("SELECT status_before_archive FROM projects").fetchone() == (None,)
+    assert con.execute("SELECT cves FROM services").fetchone() == ("[]",)
+    con.close()

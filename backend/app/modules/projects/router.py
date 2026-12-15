@@ -6,7 +6,7 @@ from fastapi import APIRouter, Query, Request, status
 
 from app.core.deps import AppSettings, CurrentAuth, DbSession, client_info
 from app.modules.projects import service
-from app.modules.projects.deps import ProjectEditor, ProjectOwner, ProjectReader
+from app.modules.projects.deps import ProjectOwner, ProjectReader, ProjectStatusEditor
 from app.modules.projects.schemas import ProjectCreate, ProjectOut, ProjectUpdate
 from app.shared.enums import ProjectStatus
 
@@ -34,8 +34,14 @@ def get_project(access: ProjectReader) -> ProjectOut:
 
 
 @router.patch("/{project_id}", response_model=ProjectOut)
-def update_project(data: ProjectUpdate, access: ProjectEditor, db: DbSession) -> ProjectOut:
+def update_project(data: ProjectUpdate, access: ProjectStatusEditor, db: DbSession) -> ProjectOut:
     return service.update_project(db, access, data)
+
+
+@router.post("/{project_id}/unarchive", response_model=ProjectOut)
+def unarchive_project(access: ProjectStatusEditor, db: DbSession) -> ProjectOut:
+    """Take an archived project out of the archive, back to the status it had before."""
+    return service.unarchive_project(db, access)
 
 
 @router.delete("/{project_id}", status_code=status.HTTP_204_NO_CONTENT)

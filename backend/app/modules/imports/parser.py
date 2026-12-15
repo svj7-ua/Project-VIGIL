@@ -7,6 +7,7 @@ it never runs Nmap.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from xml.etree.ElementTree import Element, ParseError
@@ -21,6 +22,9 @@ from app.shared.validators import normalize_hostname, normalize_ip
 MAX_HOSTS = 2_048
 MAX_PORTS = 20_000
 _SHORT = 128
+# Real Nmap output starts with this bare declaration (no internal subset, nothing external). It
+# is harmless, so it is dropped; any other DOCTYPE (entities, SYSTEM ids...) is still refused.
+_NMAP_DOCTYPE = re.compile(rb"<!DOCTYPE\s+nmaprun\s*>")
 _EXTRA = 500
 
 _STATES = {
@@ -147,7 +151,7 @@ def _port(item: Element) -> ParsedPort | None:
 
 def parse_nmap_xml(data: bytes) -> ParsedScan:
     try:
-        root = fromstring(data, forbid_dtd=True)
+        root = fromstring(_NMAP_DOCTYPE.sub(b"", data, count=1), forbid_dtd=True)
     except DefusedXmlException as exc:  # DTD, entities, external references
         raise ValidationFailedError("import.invalid_xml") from exc
     except (ParseError, ValueError) as exc:

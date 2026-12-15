@@ -142,7 +142,7 @@ export function NmapImportDialog({ projectId, onClose }: { projectId: string; on
                       <td className="px-2 py-1.5">
                         <input
                           type="checkbox"
-                          className="h-4 w-4 accent-[#2dd4a7]"
+                          className="h-4 w-4 accent-accent"
                           aria-label={t("hosts:nmap.selectHost", { address: h.address })}
                           checked={chosen.has(h.address)}
                           onChange={() => toggle(h.address)}

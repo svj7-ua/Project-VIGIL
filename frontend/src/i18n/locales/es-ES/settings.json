@@ -14,5 +14,31 @@
     "submit": "Cambiar contraseña",
     "changed": "Contraseña actualizada",
     "mismatch": "Las contraseñas no coinciden"
+  },
+  "appearance": {
+    "section": "Apariencia",
+    "mode": "Modo de color",
+    "modes": {
+      "system": "Sistema",
+      "light": "Día",
+      "dark": "Noche"
+    },
+    "modeHint": "«Sistema» sigue el modo claro u oscuro de tu sistema operativo.",
+    "palette": "Tema (color de acento)",
+    "palettes": {
+      "vigil": "VIGIL (verde)",
+      "ocean": "Océano (azul)",
+      "violet": "Violeta",
+      "amber": "Ámbar",
+      "rose": "Rosa"
+    },
+    "textSize": "Tamaño del texto",
+    "textSizes": {
+      "small": "Pequeño",
+      "normal": "Normal",
+      "large": "Grande"
+    },
+    "reset": "Restablecer",
+    "hint": "Se guarda en este navegador y se aplica al instante."
   }
 }

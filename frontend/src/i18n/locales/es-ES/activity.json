@@ -17,7 +17,8 @@
     "created": "creó",
     "updated": "actualizó",
     "deleted": "eliminó",
-    "archived": "archivó"
+    "archived": "archivó",
+    "unarchived": "desarchivó"
   },
   "line": "{{user}} {{action}} {{entity}}",
   "system": "Sistema",

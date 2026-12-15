@@ -19,6 +19,7 @@ import { formatDateTime } from "../../lib/format";
 import { invalidateProjectData } from "../../lib/hooks";
 import type { Finding, Project } from "../../lib/types";
 import { FindingForm } from "./FindingForm";
+import { canEditProject } from "../../lib/permissions";
 
 function Section({ title, body }: { title: string; body: string }) {
   if (!body) return null;
@@ -35,7 +36,7 @@ function Detail({ project, id }: { project: Project; id: string }) {
   const errorText = useErrorText();
   const navigate = useNavigate();
   const qc = useQueryClient();
-  const canEdit = project.role !== "viewer";
+  const canEdit = canEditProject(project);
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
 

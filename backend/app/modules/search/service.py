@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import re
 import uuid
 
-from sqlalchemy import ColumnElement, func, or_, select
+from sqlalchemy import ColumnElement, String, cast, func, or_, select
 from sqlalchemy.orm import Session, aliased
 
 from app.modules.findings.models import Finding
@@ -17,6 +18,9 @@ from app.modules.vulnerabilities.models import Vulnerability
 from app.shared.persistence import escape_like
 
 SNIPPET = 140
+
+
+_CVE_LIKE = re.compile(r"[A-Za-z0-9-]+")
 
 
 def _like(columns: list, pattern: str) -> ColumnElement[bool]:
@@ -63,9 +67,10 @@ def search_project(db: Session, project_id: uuid.UUID, q: str, limit: int) -> Se
     )
 
     # Services (their host is derived from the port)
-    cond = (Host.project_id == project_id) & _like(
-        [Service.name, Service.product, Service.version], pattern
-    )
+    columns = [Service.name, Service.product, Service.version]
+    if _CVE_LIKE.fullmatch(q):  # the CVE list is raw JSON: only match terms that can be a CVE id
+        columns.append(cast(Service.cves, String))
+    cond = (Host.project_id == project_id) & _like(columns, pattern)
     base = select(Service.id, Service.name, Service.product, Service.version, Port, Host.name)
     joined = (
         base.join(Port, Port.id == Service.port_id).join(Host, Host.id == Port.host_id).where(cond)

@@ -597,6 +597,26 @@ export interface paths {
         patch: operations["update_target_api_projects__project_id__targets__target_id__patch"];
         trace?: never;
     };
+    "/api/projects/{project_id}/unarchive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unarchive Project
+         * @description Take an archived project out of the archive, back to the status it had before.
+         */
+        post: operations["unarchive_project_api_projects__project_id__unarchive_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/projects/{project_id}/vulnerabilities": {
         parameters: {
             query?: never;
@@ -1531,6 +1551,7 @@ export interface components {
              */
             start_date: string;
             status: components["schemas"]["ProjectStatus"];
+            status_before_archive?: components["schemas"]["ProjectStatus"] | null;
             /**
              * Updated At
              * Format: date-time
@@ -1691,6 +1712,8 @@ export interface components {
              * @default
              */
             config_observations: string;
+            /** Cves */
+            cves?: string[];
             /**
              * Extra Info
              * @default
@@ -1726,6 +1749,8 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** Cves */
+            cves: string[];
             /** Extra Info */
             extra_info: string;
             /**
@@ -3778,6 +3803,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TargetOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unarchive_project_api_projects__project_id__unarchive_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectOut"];
                 };
             };
             /** @description Validation Error */

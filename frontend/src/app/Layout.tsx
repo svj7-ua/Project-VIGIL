@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { NavLink, Outlet } from "react-router-dom";
 
+import { ArchivedBanner } from "../components/ArchivedBanner";
 import { ApiStatus } from "../components/ApiStatus";
 import { GlobalSearch } from "../components/GlobalSearch";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
@@ -82,6 +83,7 @@ export function Layout() {
           </div>
         </header>
         <main className="flex-1 overflow-auto p-3 md:p-6">
+          {project && <ArchivedBanner project={project} />}
           <Outlet />
         </main>
       </div>

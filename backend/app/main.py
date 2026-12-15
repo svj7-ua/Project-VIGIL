@@ -25,6 +25,7 @@ from app.modules.imports.router import router as imports_router
 from app.modules.notes.router import router as notes_router
 from app.modules.ports.router import router as ports_router
 from app.modules.projects.router import router as projects_router
+from app.modules.report.router import router as report_router
 from app.modules.search.router import router as search_router
 from app.modules.system.router import router as system_router
 from app.modules.targets.router import router as targets_router
@@ -70,6 +71,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(search_router, prefix=API_PREFIX)
     app.include_router(export_router, prefix=API_PREFIX)
     app.include_router(imports_router, prefix=API_PREFIX)
+    app.include_router(report_router, prefix=API_PREFIX)
     # Must stay last: its catch-all route would otherwise shadow later routes.
     mount_frontend(app, settings.frontend_dist)
 

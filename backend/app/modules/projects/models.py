@@ -30,6 +30,8 @@ class Project(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         index=True,
         nullable=False,
     )
+    #: Where an archived project came from, so un-archiving puts it back there.
+    status_before_archive: Mapped[str | None] = mapped_column(String(32))
     general_notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
     created_by: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL")

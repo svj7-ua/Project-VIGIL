@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core import storage
 from app.core.config import Settings
-from app.core.errors import ForbiddenError, NotFoundError, ValidationFailedError
+from app.core.errors import ConflictError, ForbiddenError, NotFoundError, ValidationFailedError
 from app.modules.activity import service as activity
 from app.modules.audit import service as audit
 from app.modules.auth.models import User
@@ -86,6 +86,10 @@ def update_project(db: Session, ctx: ProjectContext, data: ProjectUpdate) -> Pro
         if fields.get(required, 0) is None:
             del fields[required]
 
+    archived = project.status == ProjectStatus.ARCHIVED
+    if archived and set(fields) - {"status"}:
+        raise ForbiddenError("project.archived")  # read-only: only the status may change
+
     start = fields.get("start_date", project.start_date)
     end = fields.get("end_date", project.end_date)
     if end is not None and end < start:
@@ -94,9 +98,17 @@ def update_project(db: Session, ctx: ProjectContext, data: ProjectUpdate) -> Pro
     old = {k: getattr(project, k) for k in _UPDATABLE}
     for key, value in fields.items():
         setattr(project, key, value)
+    _track_archive(project, old["status"])
     changes = activity.diff(old, {k: getattr(project, k) for k in fields})
     if changes:
-        action = "archived" if changes.get("status", [None, None])[1] == "archived" else "updated"
+        before, after = changes.get("status", [None, None])
+        action = (
+            "archived"
+            if after == "archived"
+            else "unarchived"
+            if before == "archived"
+            else "updated"
+        )
         activity.record(
             db,
             project_id=project.id,
@@ -107,6 +119,37 @@ def update_project(db: Session, ctx: ProjectContext, data: ProjectUpdate) -> Pro
             summary=project.name,
             changes=changes,
         )
+    db.flush()
+    return to_out(project, ctx.role)
+
+
+def _track_archive(project: Project, previous: ProjectStatus) -> None:
+    """Remember the status before archiving; forget it once the project leaves the archive."""
+    if project.status == ProjectStatus.ARCHIVED and previous != ProjectStatus.ARCHIVED:
+        project.status_before_archive = previous.value
+    elif project.status != ProjectStatus.ARCHIVED:
+        project.status_before_archive = None
+
+
+def unarchive_project(db: Session, ctx: ProjectContext) -> ProjectOut:
+    project = ctx.project
+    if project.status != ProjectStatus.ARCHIVED:
+        raise ConflictError("project.not_archived")
+    back = ProjectStatus(project.status_before_archive or ProjectStatus.ACTIVE.value)
+    if back == ProjectStatus.ARCHIVED:  # defensive: never "restore" to the archive itself
+        back = ProjectStatus.ACTIVE
+    project.status = back
+    project.status_before_archive = None
+    activity.record(
+        db,
+        project_id=project.id,
+        user_id=ctx.user.id,
+        entity_type="project",
+        entity_id=project.id,
+        action="unarchived",
+        summary=project.name,
+        changes={"status": [ProjectStatus.ARCHIVED.value, back.value]},
+    )
     db.flush()
     return to_out(project, ctx.role)
 

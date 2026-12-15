@@ -48,6 +48,7 @@ class ProjectOut(BaseModel):
     start_date: date
     end_date: date | None
     status: ProjectStatus
+    status_before_archive: ProjectStatus | None = None
     general_notes: str
     created_at: datetime
     updated_at: datetime
