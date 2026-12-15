@@ -32,3 +32,6 @@ Thumbs.db
 
 # TypeScript build cache
 *.tsbuildinfo
+
+# Backups made by scripts/vigil.ps1 (contain assessment data)
+backups/
