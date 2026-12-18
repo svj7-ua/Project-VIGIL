@@ -1,0 +1,21 @@
+{
+  "open": "Help",
+  "openFor": "Help: {{subject}}",
+  "panel": "Contextual help",
+  "close": "Close help",
+  "back": "Back",
+  "openInKb": "Open in the knowledge base",
+  "suggestionsFor": "Suggestions for {{subject}}",
+  "tools": "Tools that may help",
+  "topics": "Methodology notes",
+  "none": "No specific suggestions for this context. Browse the knowledge base instead.",
+  "hint": "Suggestions are only a starting point. Nothing is run for you.",
+  "context": {
+    "service": "Service {{name}}",
+    "port": "Port {{number}}",
+    "host": "Host {{name}}",
+    "vulnerability": "Vulnerability",
+    "credential": "Credential",
+    "generic": "this screen"
+  }
+}

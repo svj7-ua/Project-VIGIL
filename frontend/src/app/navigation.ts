@@ -12,6 +12,10 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { to: "/ports", labelKey: "ports" },
   { to: "/vulnerabilities", labelKey: "vulnerabilities" },
   { to: "/findings", labelKey: "findings" },
+  { to: "/journal", labelKey: "journal" },
+  { to: "/credentials", labelKey: "credentials" },
+  { to: "/commands", labelKey: "commands" },
+  { to: "/tools", labelKey: "tools" },
   { to: "/activity", labelKey: "activity" },
   { to: "/settings", labelKey: "settings" },
 ];

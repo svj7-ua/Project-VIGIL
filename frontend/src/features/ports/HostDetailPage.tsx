@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
+import { HelpButton } from "../../components/help/HelpButton";
 import { NotesPanel } from "../../components/NotesPanel";
 import { RequireProject } from "../../components/RequireProject";
 import { Alert } from "../../components/ui/Alert";
@@ -17,7 +18,9 @@ import { useErrorText } from "../../lib/errors";
 import { formatDateTime } from "../../lib/format";
 import { invalidateProjectData } from "../../lib/hooks";
 import type { Host, Port, Project } from "../../lib/types";
+import { CredentialsPanel } from "../credentials/CredentialsPanel";
 import { HostForm } from "../hosts/HostForm";
+import { JournalPanel } from "../journal/JournalPanel";
 import { PortForm } from "./PortForm";
 import { PortHistory } from "./PortHistory";
 import { portColumns } from "./PortsTable";
@@ -84,7 +87,18 @@ function HostDetail({ project, hostId }: { project: Project; hostId: string }) {
       header: "",
       className: "text-right",
       cell: (p) => (
-        <div className="flex flex-wrap justify-end gap-1">
+        <div className="flex flex-wrap items-center justify-end gap-1">
+          <HelpButton
+            subject={`${p.number}/${p.protocol}`}
+            target={{
+              kind: "context",
+              subject: p.service?.name ?? `${p.number}/${p.protocol}`,
+              info: { service: p.service?.name, port: p.number, product: p.service?.product, os: h.os_name },
+            }}
+          />
+          <Button small onClick={() => navigate(`/ports/${p.id}`)}>
+            {t("common:actions.details")}
+          </Button>
           <Button small onClick={() => setHistoryOf(p)}>
             {t("common:actions.history")}
           </Button>
@@ -114,14 +128,17 @@ function HostDetail({ project, hostId }: { project: Project; hostId: string }) {
       <PageHeader
         title={h.name}
         actions={
-          canEdit && (
-            <>
-              <Button onClick={() => setEditingHost(true)}>{t("common:actions.edit")}</Button>
-              <Button variant="danger" onClick={() => setDeletingHost(true)}>
-                {t("common:actions.delete")}
-              </Button>
-            </>
-          )
+          <>
+            <HelpButton subject={h.name} target={{ kind: "context", subject: h.name, info: { os: h.os_name } }} />
+            {canEdit && (
+              <>
+                <Button onClick={() => setEditingHost(true)}>{t("common:actions.edit")}</Button>
+                <Button variant="danger" onClick={() => setDeletingHost(true)}>
+                  {t("common:actions.delete")}
+                </Button>
+              </>
+            )}
+          </>
         }
       />
       {(reobserve.error || removePort.error || removeHost.error) && (
@@ -171,7 +188,9 @@ function HostDetail({ project, hostId }: { project: Project; hostId: string }) {
         <DataTable columns={columns} rows={ports.data} rowKey={(p) => p.id} caption={t("ports:title")} empty={t("ports:emptyHost")} />
       )}
 
-      <div className="mt-8">
+      <div className="mt-8 space-y-8">
+        <JournalPanel projectId={project.id} filter={{ host_id: hostId }} canWrite={canEdit} />
+        <CredentialsPanel projectId={project.id} filter={{ host_id: hostId }} defaults={{ host_id: hostId }} canWrite={canEdit} />
         <NotesPanel projectId={project.id} target={{ host_id: hostId }} canWrite={canEdit} />
       </div>
 

@@ -7,5 +7,9 @@
   "vulnerabilities": "Vulnerabilities",
   "findings": "Findings",
   "activity": "Activity Log",
-  "settings": "Settings"
+  "settings": "Settings",
+  "journal": "Journal",
+  "credentials": "Credentials",
+  "commands": "Command Library",
+  "tools": "Tool Knowledge Base"
 }

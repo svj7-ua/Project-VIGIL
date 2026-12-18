@@ -3,6 +3,11 @@ import { initReactI18next } from "react-i18next";
 
 import enActivity from "./locales/en/activity.json";
 import enEvidence from "./locales/en/evidence.json";
+import enCommands from "./locales/en/commands.json";
+import enCredentials from "./locales/en/credentials.json";
+import enHelp from "./locales/en/help.json";
+import enJournal from "./locales/en/journal.json";
+import enKnowledge from "./locales/en/knowledge.json";
 import enFindings from "./locales/en/findings.json";
 import enNotes from "./locales/en/notes.json";
 import enVulnerabilities from "./locales/en/vulnerabilities.json";
@@ -20,6 +25,11 @@ import enSettings from "./locales/en/settings.json";
 import enValidation from "./locales/en/validation.json";
 import esActivity from "./locales/es-ES/activity.json";
 import esEvidence from "./locales/es-ES/evidence.json";
+import esCommands from "./locales/es-ES/commands.json";
+import esCredentials from "./locales/es-ES/credentials.json";
+import esHelp from "./locales/es-ES/help.json";
+import esJournal from "./locales/es-ES/journal.json";
+import esKnowledge from "./locales/es-ES/knowledge.json";
 import esFindings from "./locales/es-ES/findings.json";
 import esNotes from "./locales/es-ES/notes.json";
 import esVulnerabilities from "./locales/es-ES/vulnerabilities.json";
@@ -60,6 +70,11 @@ export const resources = {
     findings: esFindings,
     notes: esNotes,
     vulnerabilities: esVulnerabilities,
+    commands: esCommands,
+    credentials: esCredentials,
+    help: esHelp,
+    journal: esJournal,
+    knowledge: esKnowledge,
   },
   en: {
     common: enCommon,
@@ -79,6 +94,11 @@ export const resources = {
     findings: enFindings,
     notes: enNotes,
     vulnerabilities: enVulnerabilities,
+    commands: enCommands,
+    credentials: enCredentials,
+    help: enHelp,
+    journal: enJournal,
+    knowledge: enKnowledge,
   },
 } as const;
 

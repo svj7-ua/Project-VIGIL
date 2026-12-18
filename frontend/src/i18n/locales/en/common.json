@@ -36,7 +36,10 @@
     "details": "Details",
     "history": "History",
     "retry": "Retry",
-    "unarchive": "Unarchive"
+    "unarchive": "Unarchive",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Could not copy"
   },
   "labels": {
     "yes": "Yes",

@@ -8,6 +8,11 @@ import { SessionProvider, useSession } from "../features/auth/session";
 import { DashboardPage } from "../features/dashboard/DashboardPage";
 import { SearchPage } from "../features/search/SearchPage";
 import { ActivityPage } from "../features/activity/ActivityPage";
+import { CommandsPage } from "../features/commands/CommandsPage";
+import { CredentialsPage } from "../features/credentials/CredentialsPage";
+import { JournalPage } from "../features/journal/JournalPage";
+import { ToolsPage } from "../features/knowledge/ToolsPage";
+import { PortDetailPage } from "../features/ports/PortDetailPage";
 import { FindingDetailPage } from "../features/findings/FindingDetailPage";
 import { FindingsPage } from "../features/findings/FindingsPage";
 import { VulnerabilitiesPage } from "../features/vulnerabilities/VulnerabilitiesPage";
@@ -51,6 +56,10 @@ const IMPLEMENTED: Record<string, JSX.Element> = {
   "/ports": <PortsPage />,
   "/vulnerabilities": <VulnerabilitiesPage />,
   "/findings": <FindingsPage />,
+  "/journal": <JournalPage />,
+  "/credentials": <CredentialsPage />,
+  "/commands": <CommandsPage />,
+  "/tools": <ToolsPage />,
   "/activity": <ActivityPage />,
   "/settings": <SettingsPage />,
 };
@@ -69,6 +78,9 @@ function AuthenticatedRoutes() {
             />
           ))}
           <Route path="/hosts/:hostId" element={<HostDetailPage />} />
+          <Route path="/ports/:portId" element={<PortDetailPage />} />
+          <Route path="/tools/topic/:topicId" element={<ToolsPage />} />
+          <Route path="/tools/:toolId" element={<ToolsPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/vulnerabilities/:id" element={<VulnerabilityDetailPage />} />
           <Route path="/findings/:id" element={<FindingDetailPage />} />

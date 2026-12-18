@@ -7,5 +7,9 @@
   "vulnerabilities": "Vulnerabilidades",
   "findings": "Hallazgos",
   "activity": "Registro de actividad",
-  "settings": "Ajustes"
+  "settings": "Ajustes",
+  "journal": "Diario",
+  "credentials": "Credenciales",
+  "commands": "Biblioteca de comandos",
+  "tools": "Base de conocimiento"
 }

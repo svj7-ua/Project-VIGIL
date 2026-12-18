@@ -15,6 +15,7 @@ from app.modules.findings.models import (
     finding_vulnerabilities,
 )
 from app.modules.hosts.models import Host
+from app.modules.journal.models import JournalEntry
 from app.modules.ports.models import Port, Service
 from app.modules.projects.models import Project
 from app.modules.report.pdf import ACCENT, MUTED, PdfDocument
@@ -291,5 +292,32 @@ def build_report(db: Session, project: Project, lang: str) -> bytes:
     if project.general_notes.strip():
         doc.heading(tx["notes"])
         doc.paragraph(project.general_notes)
+
+    # ---- 7. journal (command output and credentials are left out) ----------------------
+    entries = list(
+        db.scalars(
+            select(JournalEntry)
+            .where(JournalEntry.project_id == pid)
+            .order_by(JournalEntry.occurred_at, JournalEntry.id)
+        )
+    )
+    if entries:
+        doc.heading(tx["journal"])
+        for e in entries:
+            when = e.occurred_at.astimezone(UTC).strftime("%Y-%m-%d %H:%M UTC")
+            doc.heading(f"{when} - {e.title}", level=3)
+            meta = [e.category]
+            if e.target_label:
+                target = e.target_label + (f":{e.port_label}" if e.port_label else "")
+                meta.append(f"{tx['journal_target']}: {target}")
+            if e.tool:
+                meta.append(f"{tx['journal_tool']}: {e.tool}")
+            doc.paragraph(" | ".join(meta), size=8, color=MUTED, gap=2)
+            if e.description.strip():
+                doc.paragraph(e.description)
+            if e.command:
+                doc.paragraph(f"{tx['journal_command']}: {e.command}", size=8, font="F3")
+            if e.findings.strip():
+                doc.paragraph(f"{tx['journal_findings']}: {e.findings}")
 
     return doc.finish()

@@ -1,0 +1,35 @@
+{
+  "title": "Tool Knowledge Base",
+  "intro": "Offline reference for common tools. Nothing here is executed.",
+  "search": "Search tools…",
+  "allPhases": "All phases",
+  "empty": "No tool matches.",
+  "notFound": "That tool is not in the knowledge base.",
+  "back": "Back to the list",
+  "commandsCount": "{{count}} commands",
+  "sections": {
+    "description": "What it is",
+    "purpose": "Purpose",
+    "phases": "Phases",
+    "useCases": "Common use cases",
+    "commands": "Important commands",
+    "references": "References",
+    "related": "Related tools and techniques"
+  },
+  "command": {
+    "purpose": "Purpose",
+    "syntax": "Syntax",
+    "parameters": "Parameters",
+    "expected": "Expected output",
+    "interpretation": "Interpretation",
+    "nextSteps": "Next steps",
+    "references": "References",
+    "show": "Show details"
+  },
+  "saveToLibrary": "Save to my library",
+  "saved": "Saved",
+  "needProject": "Select a project to save commands.",
+  "topic": {
+    "title": "Methodology"
+  }
+}

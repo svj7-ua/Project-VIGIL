@@ -49,5 +49,11 @@
     "by": "Every save adds an observation; the history is never overwritten."
   },
   "reobserve": "Mark as seen again",
-  "emptyHost": "This host has no ports."
+  "emptyHost": "This host has no ports.",
+  "detail": {
+    "back": "Back to ports",
+    "info": "Port information",
+    "flags": "Flags",
+    "noVulnerabilities": "No vulnerabilities recorded for this port."
+  }
 }

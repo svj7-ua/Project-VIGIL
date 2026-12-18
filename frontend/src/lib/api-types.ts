@@ -178,6 +178,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/projects/{project_id}/commands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Commands */
+        get: operations["list_commands_api_projects__project_id__commands_get"];
+        put?: never;
+        /** Create Command */
+        post: operations["create_command_api_projects__project_id__commands_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/commands/{command_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Command */
+        delete: operations["delete_command_api_projects__project_id__commands__command_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Command */
+        patch: operations["update_command_api_projects__project_id__commands__command_id__patch"];
+        trace?: never;
+    };
+    "/api/projects/{project_id}/credentials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Credentials */
+        get: operations["list_credentials_api_projects__project_id__credentials_get"];
+        put?: never;
+        /** Create Credential */
+        post: operations["create_credential_api_projects__project_id__credentials_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/credentials/{credential_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Credential */
+        delete: operations["delete_credential_api_projects__project_id__credentials__credential_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Credential */
+        patch: operations["update_credential_api_projects__project_id__credentials__credential_id__patch"];
+        trace?: never;
+    };
     "/api/projects/{project_id}/dashboard": {
         parameters: {
             query?: never;
@@ -437,6 +509,114 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/projects/{project_id}/journal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Entries */
+        get: operations["list_entries_api_projects__project_id__journal_get"];
+        put?: never;
+        /** Create Entry */
+        post: operations["create_entry_api_projects__project_id__journal_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/journal/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Categories */
+        get: operations["list_categories_api_projects__project_id__journal_categories_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/journal/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Entry */
+        get: operations["get_entry_api_projects__project_id__journal__entry_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Entry */
+        delete: operations["delete_entry_api_projects__project_id__journal__entry_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Entry */
+        patch: operations["update_entry_api_projects__project_id__journal__entry_id__patch"];
+        trace?: never;
+    };
+    "/api/projects/{project_id}/journal/{entry_id}/attachments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Attachment */
+        post: operations["add_attachment_api_projects__project_id__journal__entry_id__attachments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/journal/{entry_id}/attachments/{attachment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Attachment */
+        delete: operations["delete_attachment_api_projects__project_id__journal__entry_id__attachments__attachment_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/journal/{entry_id}/attachments/{attachment_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download Attachment
+         * @description Same rules as evidence files: a download unless a verified raster image is asked inline.
+         */
+        get: operations["download_attachment_api_projects__project_id__journal__entry_id__attachments__attachment_id__file_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/projects/{project_id}/notes": {
         parameters: {
             query?: never;
@@ -518,6 +698,23 @@ export interface paths {
         };
         /** Port History */
         get: operations["port_history_api_projects__project_id__ports__port_id__observations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/report.pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Project Report */
+        get: operations["project_report_api_projects__project_id__report_pdf_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -800,6 +997,14 @@ export interface components {
             /** Setup Required */
             setup_required: boolean;
         };
+        /** Body_add_attachment_api_projects__project_id__journal__entry_id__attachments_post */
+        Body_add_attachment_api_projects__project_id__journal__entry_id__attachments_post: {
+            /**
+             * File
+             * Format: binary
+             */
+            file: string;
+        };
         /** Body_add_finding_file_api_projects__project_id__findings__finding_id__evidence_file_post */
         Body_add_finding_file_api_projects__project_id__findings__finding_id__evidence_file_post: {
             /**
@@ -843,6 +1048,120 @@ export interface components {
              */
             file: string;
         };
+        /** CategoriesOut */
+        CategoriesOut: {
+            /** Builtin */
+            builtin: string[];
+            /** Custom */
+            custom: string[];
+        };
+        /** CommandCreate */
+        CommandCreate: {
+            /** Category */
+            category?: string | null;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /**
+             * Expected Output
+             * @default
+             */
+            expected_output: string;
+            /** Name */
+            name: string;
+            /**
+             * Parameters
+             * @default []
+             */
+            parameters: components["schemas"]["CommandParam"][];
+            /** Syntax */
+            syntax: string;
+            /**
+             * Tags
+             * @default []
+             */
+            tags: string[];
+            /** Tool */
+            tool?: string | null;
+        };
+        /** CommandOut */
+        CommandOut: {
+            /** Category */
+            category: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Description */
+            description: string;
+            /** Expected Output */
+            expected_output: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Parameters */
+            parameters: components["schemas"]["CommandParam"][];
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Syntax */
+            syntax: string;
+            /** Tags */
+            tags: string[];
+            /** Tool */
+            tool: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /**
+         * CommandParam
+         * @description A placeholder used in the syntax, e.g. ``<TARGET>``.
+         */
+        CommandParam: {
+            /**
+             * Default
+             * @default
+             */
+            default: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Name */
+            name: string;
+        };
+        /** CommandUpdate */
+        CommandUpdate: {
+            /** Category */
+            category?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Expected Output */
+            expected_output?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Parameters */
+            parameters?: components["schemas"]["CommandParam"][] | null;
+            /** Syntax */
+            syntax?: string | null;
+            /** Tags */
+            tags?: string[] | null;
+            /** Tool */
+            tool?: string | null;
+        };
         /** Counts */
         Counts: {
             /** Evidence */
@@ -861,6 +1180,112 @@ export interface components {
             targets: number;
             /** Vulnerabilities */
             vulnerabilities: number;
+        };
+        /** CredentialCreate */
+        CredentialCreate: {
+            /** Hash Type */
+            hash_type?: string | null;
+            /** Host Id */
+            host_id?: string | null;
+            /**
+             * Kind
+             * @default password
+             * @enum {string}
+             */
+            kind: "password" | "hash" | "key" | "token" | "other";
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            /** Port Id */
+            port_id?: string | null;
+            /**
+             * Secret
+             * @default
+             */
+            secret: string;
+            /**
+             * Source
+             * @default
+             */
+            source: string;
+            /**
+             * Username
+             * @default
+             */
+            username: string;
+            /**
+             * Validated
+             * @default false
+             */
+            validated: boolean;
+        };
+        /** CredentialOut */
+        CredentialOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Hash Type */
+            hash_type: string | null;
+            /** Host Id */
+            host_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Kind */
+            kind: string;
+            /** Notes */
+            notes: string;
+            /** Port Id */
+            port_id: string | null;
+            /** Port Label */
+            port_label: string | null;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Secret */
+            secret: string;
+            /** Source */
+            source: string;
+            /** Target Label */
+            target_label: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Username */
+            username: string;
+            /** Validated */
+            validated: boolean;
+        };
+        /** CredentialUpdate */
+        CredentialUpdate: {
+            /** Hash Type */
+            hash_type?: string | null;
+            /** Host Id */
+            host_id?: string | null;
+            /** Kind */
+            kind?: ("password" | "hash" | "key" | "token" | "other") | null;
+            /** Notes */
+            notes?: string | null;
+            /** Port Id */
+            port_id?: string | null;
+            /** Secret */
+            secret?: string | null;
+            /** Source */
+            source?: string | null;
+            /** Username */
+            username?: string | null;
+            /** Validated */
+            validated?: boolean | null;
         };
         /** DashboardOut */
         DashboardOut: {
@@ -1178,6 +1603,171 @@ export interface components {
             /** Target Id */
             target_id?: string | null;
         };
+        /** JournalAttachmentOut */
+        JournalAttachmentOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Mime Type */
+            mime_type: string;
+            /** Original Filename */
+            original_filename: string;
+            /**
+             * Previewable
+             * @default false
+             */
+            previewable: boolean;
+            /** Size Bytes */
+            size_bytes: number;
+        };
+        /** JournalCreate */
+        JournalCreate: {
+            /**
+             * Category
+             * @default other
+             */
+            category: string;
+            /** Command */
+            command?: string | null;
+            /** Credential Id */
+            credential_id?: string | null;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Finding Id */
+            finding_id?: string | null;
+            /**
+             * Findings
+             * @default
+             */
+            findings: string;
+            /** Host Id */
+            host_id?: string | null;
+            /** Occurred At */
+            occurred_at?: string | null;
+            /** Output */
+            output?: string | null;
+            /** Port Id */
+            port_id?: string | null;
+            /**
+             * Tags
+             * @default []
+             */
+            tags: string[];
+            /** Title */
+            title: string;
+            /** Tool */
+            tool?: string | null;
+            /** Vulnerability Id */
+            vulnerability_id?: string | null;
+        };
+        /** JournalOut */
+        JournalOut: {
+            /**
+             * Attachments
+             * @default []
+             */
+            attachments: components["schemas"]["JournalAttachmentOut"][];
+            /** Author Id */
+            author_id: string | null;
+            /** Author Name */
+            author_name?: string | null;
+            /** Category */
+            category: string;
+            /** Command */
+            command: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Credential Id */
+            credential_id: string | null;
+            /** Description */
+            description: string;
+            /** Finding Id */
+            finding_id: string | null;
+            /** Findings */
+            findings: string;
+            /** Host Id */
+            host_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            /** Output */
+            output: string | null;
+            /** Port Id */
+            port_id: string | null;
+            /** Port Label */
+            port_label: string | null;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Service Id */
+            service_id: string | null;
+            /** Tags */
+            tags: string[];
+            /** Target Label */
+            target_label: string | null;
+            /** Title */
+            title: string;
+            /** Tool */
+            tool: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Vulnerability Id */
+            vulnerability_id: string | null;
+        };
+        /**
+         * JournalUpdate
+         * @description PATCH: only the fields that are sent change.
+         */
+        JournalUpdate: {
+            /** Category */
+            category?: string | null;
+            /** Command */
+            command?: string | null;
+            /** Credential Id */
+            credential_id?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Finding Id */
+            finding_id?: string | null;
+            /** Findings */
+            findings?: string | null;
+            /** Host Id */
+            host_id?: string | null;
+            /** Occurred At */
+            occurred_at?: string | null;
+            /** Output */
+            output?: string | null;
+            /** Port Id */
+            port_id?: string | null;
+            /** Tags */
+            tags?: string[] | null;
+            /** Title */
+            title?: string | null;
+            /** Tool */
+            tool?: string | null;
+            /** Vulnerability Id */
+            vulnerability_id?: string | null;
+        };
         /**
          * Locale
          * @enum {string}
@@ -1304,6 +1894,28 @@ export interface components {
             /** Total */
             total: number;
         };
+        /** Page[CommandOut] */
+        Page_CommandOut_: {
+            /** Items */
+            items: components["schemas"]["CommandOut"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
+        /** Page[CredentialOut] */
+        Page_CredentialOut_: {
+            /** Items */
+            items: components["schemas"]["CredentialOut"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
         /** Page[FindingOut] */
         Page_FindingOut_: {
             /** Items */
@@ -1319,6 +1931,17 @@ export interface components {
         Page_HostOut_: {
             /** Items */
             items: components["schemas"]["HostOut"][];
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+            /** Total */
+            total: number;
+        };
+        /** Page[JournalOut] */
+        Page_JournalOut_: {
+            /** Items */
+            items: components["schemas"]["JournalOut"][];
             /** Limit */
             limit: number;
             /** Offset */
@@ -2486,6 +3109,285 @@ export interface operations {
             };
         };
     };
+    list_commands_api_projects__project_id__commands_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                tool?: string | null;
+                category?: string | null;
+                tag?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_CommandOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_command_api_projects__project_id__commands_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommandCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommandOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_command_api_projects__project_id__commands__command_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                command_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_command_api_projects__project_id__commands__command_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                command_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommandUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommandOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_credentials_api_projects__project_id__credentials_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                host_id?: string | null;
+                port_id?: string | null;
+                kind?: string | null;
+                validated?: boolean | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_CredentialOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_credential_api_projects__project_id__credentials_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CredentialCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CredentialOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_credential_api_projects__project_id__credentials__credential_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                credential_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_credential_api_projects__project_id__credentials__credential_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                credential_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CredentialUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CredentialOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     dashboard_api_projects__project_id__dashboard_get: {
         parameters: {
             query?: never;
@@ -3267,6 +4169,319 @@ export interface operations {
             };
         };
     };
+    list_entries_api_projects__project_id__journal_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                host_id?: string | null;
+                port_id?: string | null;
+                service_id?: string | null;
+                vulnerability_id?: string | null;
+                finding_id?: string | null;
+                credential_id?: string | null;
+                category?: string | null;
+                tool?: string | null;
+                tag?: string | null;
+                date_from?: string | null;
+                date_to?: string | null;
+                order?: "asc" | "desc";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_JournalOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_entry_api_projects__project_id__journal_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JournalCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_categories_api_projects__project_id__journal_categories_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoriesOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_entry_api_projects__project_id__journal__entry_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_entry_api_projects__project_id__journal__entry_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_entry_api_projects__project_id__journal__entry_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JournalUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_attachment_api_projects__project_id__journal__entry_id__attachments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_add_attachment_api_projects__project_id__journal__entry_id__attachments_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JournalOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_attachment_api_projects__project_id__journal__entry_id__attachments__attachment_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+                attachment_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_attachment_api_projects__project_id__journal__entry_id__attachments__attachment_id__file_get: {
+        parameters: {
+            query?: {
+                inline?: boolean;
+            };
+            header?: never;
+            path: {
+                entry_id: string;
+                attachment_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_notes_api_projects__project_id__notes_get: {
         parameters: {
             query?: {
@@ -3568,6 +4783,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Page_ObservationOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    project_report_api_projects__project_id__report_pdf_get: {
+        parameters: {
+            query?: {
+                lang?: string;
+            };
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description Validation Error */

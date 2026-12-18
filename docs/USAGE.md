@@ -57,6 +57,23 @@ Switch language (Español de España / English) from the top bar. / Cambia el id
   host/service inventory, in the current language. Meant for finished projects; any other project gets a
   *draft* marker. Images and files are listed by name, not embedded.
 
+## Journal, commands, credentials and tool help / Diario, comandos, credenciales y ayuda
+
+* **Journal / Diario**: a timeline of what you did (title, when, target host and port, category, tool,
+  command, output, findings, attachments, tags). Filter by text, category, host, tool, tag and dates;
+  click a host, port, tag or tool chip on an entry to filter. The same history appears on the host,
+  port, vulnerability and finding pages. Categories are the built-in ones plus any custom text.
+* **Commands / Comandos**: your library of commands with `<PLACEHOLDERS>`. Fill the parameters and copy.
+  VIGIL never runs them. A port page shows the saved commands that fit its service, already filled with
+  the host address and port.
+* **Credentials / Credenciales**: usernames, passwords, hashes, keys found in a lab. Stored as plain text
+  (see Security); masked until *Show*; excluded from exports and the report.
+* The JSON export and the PDF report (section 7) include the journal and the saved commands.
+* **Tools / Herramientas** and the **?** buttons: a bundled knowledge base (nmap, netcat, gobuster, nikto,
+  smbclient, enum4linux-ng, hydra, john, hashcat, linpeas) with purpose, syntax, parameters, expected
+  output, interpretation, next steps and references. It stays closed until you press a **?** button;
+  from there *Save to my library* copies a command into your library. Works offline.
+
 ## Tips / Consejos
 
 * Everything you type is data, never a command. Paste scanner output as text evidence if you want it

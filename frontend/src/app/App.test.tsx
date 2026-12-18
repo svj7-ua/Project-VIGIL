@@ -20,11 +20,11 @@ beforeEach(async () => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("App when signed in", () => {
-  it("renders the 8 main sections in Spanish", async () => {
+  it("renders the 12 main sections in Spanish", async () => {
     mockApi(LOGGED_IN);
     renderWithProviders(<App />);
     const nav = await screen.findByRole("navigation", { name: "Navegación principal" });
-    expect(nav.querySelectorAll("a")).toHaveLength(8);
+    expect(nav.querySelectorAll("a")).toHaveLength(12);
     expect(screen.getAllByText("Vulnerabilidades").length).toBeGreaterThan(0);
   });
 

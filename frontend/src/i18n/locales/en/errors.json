@@ -61,5 +61,11 @@
   "import.nothing_selected": "Select at least one host to import.",
   "import.address_unknown": "The address {{address}} is not in the file.",
   "project.archived": "The project is archived and read-only. Unarchive it to change it.",
-  "project.not_archived": "The project is not archived."
+  "project.not_archived": "The project is not archived.",
+  "journal.not_found": "The journal entry does not exist.",
+  "journal.port_host_mismatch": "The selected port does not belong to the selected host.",
+  "command.not_found": "The command does not exist.",
+  "credential.not_found": "The credential does not exist.",
+  "credential.empty": "Enter a user name or a secret.",
+  "journal.vuln_host_mismatch": "The vulnerability belongs to a different host or port than the one selected."
 }
