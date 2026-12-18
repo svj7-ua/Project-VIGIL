@@ -16,12 +16,15 @@ from app.core.ratelimit import RateLimiter
 from app.core.spa import mount_frontend
 from app.modules.activity.router import router as activity_router
 from app.modules.auth.router import router as auth_router
+from app.modules.commands.router import router as commands_router
+from app.modules.credentials.router import router as credentials_router
 from app.modules.dashboard.router import router as dashboard_router
 from app.modules.evidence.router import router as evidence_router
 from app.modules.export.router import router as export_router
 from app.modules.findings.router import router as findings_router
 from app.modules.hosts.router import router as hosts_router
 from app.modules.imports.router import router as imports_router
+from app.modules.journal.router import router as journal_router
 from app.modules.notes.router import router as notes_router
 from app.modules.ports.router import router as ports_router
 from app.modules.projects.router import router as projects_router
@@ -66,6 +69,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(findings_router, prefix=API_PREFIX)
     app.include_router(evidence_router, prefix=API_PREFIX)
     app.include_router(notes_router, prefix=API_PREFIX)
+    app.include_router(journal_router, prefix=API_PREFIX)
+    app.include_router(commands_router, prefix=API_PREFIX)
+    app.include_router(credentials_router, prefix=API_PREFIX)
     app.include_router(activity_router, prefix=API_PREFIX)
     app.include_router(dashboard_router, prefix=API_PREFIX)
     app.include_router(search_router, prefix=API_PREFIX)

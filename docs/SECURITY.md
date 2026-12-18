@@ -47,6 +47,11 @@ Set `VIGIL_AUTH_ENABLED=true` for account mode: the controls marked *(account mo
 * Personal mode has no authentication: see above.
 * No member-management UI: a project has only its creator until one exists.
 * Exports are built in memory.
+* **Credentials are stored in plain text** (`credentials.secret`), like the rest of the database. The UI
+  masks them until *Show* is pressed, they never go into the activity log, are not searchable by secret
+  and are excluded from exports and the PDF report. Encrypting them would put the key next to the data
+  (see ADR-0008); protect the database file and its backups instead.
+* VIGIL never executes commands: the library and the knowledge base only display and copy text.
 * Backups contain plaintext data: encrypt them yourself.
 * Not designed for exposure to a network or for several real users.
 

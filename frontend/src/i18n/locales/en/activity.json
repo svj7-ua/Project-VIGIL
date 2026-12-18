@@ -11,7 +11,10 @@
     "vulnerability": "Vulnerability",
     "finding": "Finding",
     "evidence": "Evidence",
-    "note": "Note"
+    "note": "Note",
+    "journal": "Journal entry",
+    "command": "Command",
+    "credential": "Credential"
   },
   "action": {
     "created": "created",

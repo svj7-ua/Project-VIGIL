@@ -61,5 +61,11 @@
   "import.nothing_selected": "Selecciona al menos un host para importar.",
   "import.address_unknown": "La dirección {{address}} no está en el archivo.",
   "project.archived": "El proyecto está archivado y es de solo lectura. Desarchívalo para modificarlo.",
-  "project.not_archived": "El proyecto no está archivado."
+  "project.not_archived": "El proyecto no está archivado.",
+  "journal.not_found": "La entrada del diario no existe.",
+  "journal.port_host_mismatch": "El puerto seleccionado no pertenece al host seleccionado.",
+  "command.not_found": "El comando no existe.",
+  "credential.not_found": "La credencial no existe.",
+  "credential.empty": "Introduce un usuario o un secreto.",
+  "journal.vuln_host_mismatch": "La vulnerabilidad pertenece a otro host o puerto distinto del seleccionado."
 }

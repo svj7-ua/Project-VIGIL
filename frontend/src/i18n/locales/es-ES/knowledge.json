@@ -1,0 +1,35 @@
+{
+  "title": "Base de conocimiento de herramientas",
+  "intro": "Referencia sin conexión de herramientas habituales. Nada de lo que aparece aquí se ejecuta.",
+  "search": "Buscar herramientas…",
+  "allPhases": "Todas las fases",
+  "empty": "Ninguna herramienta coincide.",
+  "notFound": "Esa herramienta no está en la base de conocimiento.",
+  "back": "Volver a la lista",
+  "commandsCount": "{{count}} comandos",
+  "sections": {
+    "description": "Qué es",
+    "purpose": "Propósito",
+    "phases": "Fases",
+    "useCases": "Casos de uso habituales",
+    "commands": "Comandos importantes",
+    "references": "Referencias",
+    "related": "Herramientas y técnicas relacionadas"
+  },
+  "command": {
+    "purpose": "Propósito",
+    "syntax": "Sintaxis",
+    "parameters": "Parámetros",
+    "expected": "Salida esperada",
+    "interpretation": "Interpretación",
+    "nextSteps": "Siguientes pasos",
+    "references": "Referencias",
+    "show": "Ver detalle"
+  },
+  "saveToLibrary": "Guardar en mi biblioteca",
+  "saved": "Guardado",
+  "needProject": "Selecciona un proyecto para guardar comandos.",
+  "topic": {
+    "title": "Metodología"
+  }
+}

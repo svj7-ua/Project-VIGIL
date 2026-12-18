@@ -132,7 +132,7 @@ function ProjectPorts({ projectId }: { projectId: string }) {
             columns={columns}
             rows={query.data.items}
             rowKey={(p) => p.id}
-            onRowClick={(p) => navigate(`/hosts/${p.host_id}`)}
+            onRowClick={(p) => navigate(`/ports/${p.id}`)}
             caption={t("ports:title")}
             empty={t("ports:empty")}
           />

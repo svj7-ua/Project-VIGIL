@@ -63,3 +63,29 @@ export const FINDING_STATUSES: FindingStatus[] = [
 export type Dashboard = S["DashboardOut"];
 export type SearchResult = S["SearchOut"];
 export type SearchHit = S["SearchHit"];
+
+export type JournalEntry = S["JournalOut"];
+export type JournalAttachment = S["JournalAttachmentOut"];
+export type JournalCategories = S["CategoriesOut"];
+export type SavedCommand = S["CommandOut"];
+export type Credential = S["CredentialOut"];
+
+/** Built-in journal categories (also the pentest phases of the knowledge base). */
+export const JOURNAL_CATEGORIES = [
+  "reconnaissance",
+  "enumeration",
+  "scanning",
+  "vulnerability_assessment",
+  "exploitation",
+  "privilege_escalation",
+  "lateral_movement",
+  "post_exploitation",
+  "credential_discovery",
+  "persistence",
+  "remediation",
+  "other",
+] as const;
+export type JournalCategory = (typeof JOURNAL_CATEGORIES)[number];
+
+export const CREDENTIAL_KINDS = ["password", "hash", "key", "token", "other"] as const;
+export type CredentialKind = (typeof CREDENTIAL_KINDS)[number];

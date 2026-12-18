@@ -15,6 +15,7 @@ from app import __version__
 from app.core.errors import NotFoundError
 from app.modules.activity.models import ActivityEvent
 from app.modules.auth.models import User
+from app.modules.commands.models import SavedCommand
 from app.modules.findings.models import (
     Attachment,
     Evidence,
@@ -23,6 +24,7 @@ from app.modules.findings.models import (
     finding_vulnerabilities,
 )
 from app.modules.hosts.models import Host, Tag, host_tags
+from app.modules.journal.models import JournalAttachment, JournalEntry
 from app.modules.notes.models import Note
 from app.modules.ports.models import Port, PortObservation, Service
 from app.modules.projects.models import Project
@@ -169,11 +171,34 @@ def export_json(db: Session, project: Project) -> dict[str, Any]:
         d["tags"] = tags.get(h.id, [])
         hosts.append(d)
 
+    journal_files: dict[uuid.UUID, list[dict]] = {}
+    for link, att in db.execute(
+        select(JournalAttachment, Attachment)
+        .join(Attachment, Attachment.id == JournalAttachment.attachment_id)
+        .join(JournalEntry, JournalEntry.id == JournalAttachment.entry_id)
+        .where(JournalEntry.project_id == pid)
+        .order_by(Attachment.created_at, Attachment.id)
+    ):
+        journal_files.setdefault(link.entry_id, []).append(
+            {
+                "original_filename": att.original_filename,
+                "mime_type": att.mime_type,
+                "size_bytes": att.size_bytes,
+                "sha256": att.sha256,
+            }
+        )
+    journal = []
+    for e in _all(db, JournalEntry, pid, (JournalEntry.occurred_at, JournalEntry.id)):
+        d = row_dict(e)
+        d["attachments"] = journal_files.get(e.id, [])
+        journal.append(d)
+
     data = {
         "vigil_export_version": EXPORT_VERSION,
         "app_version": __version__,
         "exported_at": datetime.now(UTC).isoformat(),
-        "note": "Attachment bytes are not included, only their metadata and SHA-256.",
+        "note": "Attachment bytes are not included, only their metadata and SHA-256. "
+        "Credentials are never exported.",
         "project": row_dict(project),
         "targets": [row_dict(t) for t in _all(db, Target, pid, (Target.value, Target.id))],
         "hosts": hosts,
@@ -186,6 +211,10 @@ def export_json(db: Session, project: Project) -> dict[str, Any]:
         "findings": findings,
         "evidence": evidence,
         "notes": [row_dict(n) for n in _all(db, Note, pid, (Note.created_at, Note.id))],
+        "journal": journal,
+        "commands": [
+            row_dict(c) for c in _all(db, SavedCommand, pid, (SavedCommand.name, SavedCommand.id))
+        ],
         "activity": [
             row_dict(a)
             for a in _all(db, ActivityEvent, pid, (ActivityEvent.occurred_at, ActivityEvent.id))

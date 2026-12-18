@@ -1,0 +1,44 @@
+{
+  "title": "Command library",
+  "new": "New command",
+  "edit": "Edit command",
+  "search": "Search name, description, syntax…",
+  "empty": "No saved commands. Save the ones you reuse; they are only documented and copied, never run.",
+  "emptyFiltered": "No commands match these filters.",
+  "notExecuted": "VIGIL never runs commands: copy them and run them yourself, only against systems you are authorised to test.",
+  "filters": {
+    "allTools": "All tools",
+    "allCategories": "All categories",
+    "tag": "Tag"
+  },
+  "fields": {
+    "name": "Name",
+    "description": "Description",
+    "tool": "Tool",
+    "category": "Related category",
+    "noCategory": "— None —",
+    "syntax": "Syntax",
+    "syntaxHint": "Use placeholders such as <TARGET> or <PORT>.",
+    "parameters": "Parameters and placeholders",
+    "paramName": "Name",
+    "paramDescription": "Meaning",
+    "paramDefault": "Default value",
+    "addParam": "Add parameter",
+    "detectParams": "Detect from syntax",
+    "removeParam": "Remove parameter",
+    "expectedOutput": "Expected output or purpose",
+    "tags": "Tags",
+    "tagsHint": "Separated by commas."
+  },
+  "card": {
+    "parameters": "Fill in the parameters",
+    "expected": "Expected output",
+    "copyFilled": "Copy with values"
+  },
+  "deleteTitle": "Delete “{{name}}”?",
+  "panel": {
+    "title": "Saved commands for this context",
+    "empty": "No saved command matches the tools suggested here. Save some from the Tool Knowledge Base.",
+    "open": "Open the library"
+  }
+}

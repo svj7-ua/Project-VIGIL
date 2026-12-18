@@ -18,6 +18,7 @@ import { useErrorText } from "../../lib/errors";
 import { formatDateTime } from "../../lib/format";
 import { invalidateProjectData } from "../../lib/hooks";
 import type { Finding, Project } from "../../lib/types";
+import { JournalPanel } from "../journal/JournalPanel";
 import { FindingForm } from "./FindingForm";
 import { canEditProject } from "../../lib/permissions";
 
@@ -136,6 +137,7 @@ function Detail({ project, id }: { project: Project; id: string }) {
         </section>
 
         <EvidencePanel projectId={project.id} parent={{ kind: "finding", id }} canEdit={canEdit} />
+        <JournalPanel projectId={project.id} filter={{ finding_id: id }} defaults={{ finding_id: id }} canWrite={canEdit} />
         <NotesPanel projectId={project.id} target={{ finding_id: id }} canWrite={canEdit} />
       </div>
 

@@ -1,0 +1,21 @@
+{
+  "open": "Ayuda",
+  "openFor": "Ayuda: {{subject}}",
+  "panel": "Ayuda contextual",
+  "close": "Cerrar la ayuda",
+  "back": "Atrás",
+  "openInKb": "Abrir en la base de conocimiento",
+  "suggestionsFor": "Sugerencias para {{subject}}",
+  "tools": "Herramientas que pueden ayudar",
+  "topics": "Notas de metodología",
+  "none": "No hay sugerencias específicas para este contexto. Consulta la base de conocimiento.",
+  "hint": "Las sugerencias son solo un punto de partida. No se ejecuta nada por ti.",
+  "context": {
+    "service": "Servicio {{name}}",
+    "port": "Puerto {{number}}",
+    "host": "Host {{name}}",
+    "vulnerability": "Vulnerabilidad",
+    "credential": "Credencial",
+    "generic": "esta pantalla"
+  }
+}

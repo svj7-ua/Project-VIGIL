@@ -3,6 +3,8 @@ import { NavLink, Outlet } from "react-router-dom";
 
 import { ArchivedBanner } from "../components/ArchivedBanner";
 import { ApiStatus } from "../components/ApiStatus";
+import { HelpProvider } from "../components/help/HelpContext";
+import { HelpDrawer } from "../components/help/HelpDrawer";
 import { GlobalSearch } from "../components/GlobalSearch";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
 import { Button } from "../components/ui/Button";
@@ -16,6 +18,7 @@ export function Layout() {
   const { projects, project, setProjectId } = useActiveProject();
 
   return (
+    <HelpProvider>
     <div className="flex h-full flex-col md:flex-row">
       <aside className="flex shrink-0 flex-col border-b border-border bg-surface md:w-60 md:border-b-0 md:border-r">
         <div className="border-b border-border px-4 py-2 md:py-4">
@@ -87,6 +90,8 @@ export function Layout() {
           <Outlet />
         </main>
       </div>
+      <HelpDrawer />
     </div>
+    </HelpProvider>
   );
 }

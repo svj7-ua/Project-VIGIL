@@ -209,6 +209,21 @@ account-mode controls below apply only with `VIGIL_AUTH_ENABLED=true`.
   dependency-free PDF writer (standard fonts, WinAnsi); `builder.py` reads the project (all queries
   filter by project) and lays it out; user text is drawn literally, never interpreted.
 
+## Journal, command library, credentials and knowledge base
+
+* `modules/journal` (`journal_entries`, `journal_attachments`, migration 0005): free-form pentest log.
+  Real FKs to host/port/service/vulnerability/finding/credential with ON DELETE SET NULL plus text
+  snapshots (`target_label`, `port_label`) so history survives deleting an asset. `links.resolve`
+  validates every link belongs to the project and derives host/service from a port. Attachments reuse
+  `core/uploads` + `core/storage`. Named `journal` because `activity` is the system change log.
+* `modules/commands` (`saved_commands`): name, syntax with `<PLACEHOLDER>`s, parameter list. Never executed.
+* `modules/credentials` (`credentials`): plain-text secrets, see ADR-0008 and SECURITY.md.
+* All three use `ProjectReader`/`ProjectEditor` (isolation, archived = read-only) and stable error codes.
+* Frontend knowledge base: static, bundled TypeScript in `src/knowledge` (no network), bilingual text
+  (`L = {en, es-ES}`), commands/flags language-neutral. `components/help` holds the closed-by-default
+  drawer (`HelpProvider`, `HelpButton`, `HelpDrawer`); `knowledge/context.ts` maps an entity (service,
+  port, OS, vulnerability) to suggested tools/topics with pure rules.
+
 ## Testing and hardening (Phase 5)
 
 * Backend: pytest on a real SQLite database built by the migrations. Frontend: vitest +

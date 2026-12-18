@@ -49,5 +49,11 @@
     "by": "Cada guardado añade una observación; el historial nunca se sobrescribe."
   },
   "reobserve": "Marcar como visto de nuevo",
-  "emptyHost": "Este host no tiene puertos."
+  "emptyHost": "Este host no tiene puertos.",
+  "detail": {
+    "back": "Volver a puertos",
+    "info": "Información del puerto",
+    "flags": "Marcas",
+    "noVulnerabilities": "No hay vulnerabilidades registradas para este puerto."
+  }
 }

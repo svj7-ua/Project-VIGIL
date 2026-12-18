@@ -11,7 +11,10 @@
     "vulnerability": "Vulnerabilidad",
     "finding": "Hallazgo",
     "evidence": "Evidencia",
-    "note": "Nota"
+    "note": "Nota",
+    "journal": "Entrada del diario",
+    "command": "Comando",
+    "credential": "Credencial"
   },
   "action": {
     "created": "creó",

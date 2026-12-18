@@ -1,0 +1,44 @@
+{
+  "title": "Biblioteca de comandos",
+  "new": "Nuevo comando",
+  "edit": "Editar comando",
+  "search": "Buscar en nombre, descripción, sintaxis…",
+  "empty": "No hay comandos guardados. Guarda los que reutilizas; solo se documentan y se copian, nunca se ejecutan.",
+  "emptyFiltered": "Ningún comando coincide con estos filtros.",
+  "notExecuted": "VIGIL nunca ejecuta comandos: cópialos y ejecútalos tú, solo contra sistemas que estés autorizado a probar.",
+  "filters": {
+    "allTools": "Todas las herramientas",
+    "allCategories": "Todas las categorías",
+    "tag": "Etiqueta"
+  },
+  "fields": {
+    "name": "Nombre",
+    "description": "Descripción",
+    "tool": "Herramienta",
+    "category": "Categoría relacionada",
+    "noCategory": "— Ninguna —",
+    "syntax": "Sintaxis",
+    "syntaxHint": "Usa marcadores como <TARGET> o <PORT>.",
+    "parameters": "Parámetros y marcadores",
+    "paramName": "Nombre",
+    "paramDescription": "Significado",
+    "paramDefault": "Valor por defecto",
+    "addParam": "Añadir parámetro",
+    "detectParams": "Detectar desde la sintaxis",
+    "removeParam": "Quitar parámetro",
+    "expectedOutput": "Salida esperada o propósito",
+    "tags": "Etiquetas",
+    "tagsHint": "Separadas por comas."
+  },
+  "card": {
+    "parameters": "Rellenar parámetros",
+    "expected": "Salida esperada",
+    "copyFilled": "Copiar con valores"
+  },
+  "deleteTitle": "¿Eliminar «{{name}}»?",
+  "panel": {
+    "title": "Comandos guardados para este contexto",
+    "empty": "Ningún comando guardado coincide con las herramientas sugeridas aquí. Guarda alguno desde la Base de conocimiento.",
+    "open": "Abrir la biblioteca"
+  }
+}
