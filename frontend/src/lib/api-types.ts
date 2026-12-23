@@ -414,6 +414,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/projects/{project_id}/flags": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Flags */
+        get: operations["list_flags_api_projects__project_id__flags_get"];
+        put?: never;
+        /** Create Flag */
+        post: operations["create_flag_api_projects__project_id__flags_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/flags/{flag_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Flag */
+        delete: operations["delete_flag_api_projects__project_id__flags__flag_id__delete"];
+        options?: never;
+        head?: never;
+        /** Update Flag */
+        patch: operations["update_flag_api_projects__project_id__flags__flag_id__patch"];
+        trace?: never;
+    };
     "/api/projects/{project_id}/hosts": {
         parameters: {
             query?: never;
@@ -880,6 +916,26 @@ export interface paths {
         put?: never;
         /** Add Vulnerability File */
         post: operations["add_vulnerability_file_api_projects__project_id__vulnerabilities__vuln_id__evidence_file_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/projects/{project_id}/walkthrough": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Walkthrough
+         * @description Data of the walkthrough report; the browser lays it out and prints it to PDF.
+         */
+        get: operations["walkthrough_api_projects__project_id__walkthrough_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1472,6 +1528,104 @@ export interface components {
             /** Vulnerability Ids */
             vulnerability_ids?: string[] | null;
         };
+        /** FlagCreate */
+        FlagCreate: {
+            /** Captured At */
+            captured_at?: string | null;
+            /** Host Id */
+            host_id?: string | null;
+            /** Journal Entry Id */
+            journal_entry_id?: string | null;
+            /**
+             * Kind
+             * @default user
+             * @enum {string}
+             */
+            kind: "user" | "root" | "other";
+            /**
+             * Location
+             * @default
+             */
+            location: string;
+            /**
+             * Method
+             * @default
+             */
+            method: string;
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Value
+             * @default
+             */
+            value: string;
+        };
+        /** FlagOut */
+        FlagOut: {
+            /**
+             * Captured At
+             * Format: date-time
+             */
+            captured_at: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Host Id */
+            host_id: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Journal Entry Id */
+            journal_entry_id: string | null;
+            /** Kind */
+            kind: string;
+            /** Location */
+            location: string;
+            /** Method */
+            method: string;
+            /** Name */
+            name: string;
+            /**
+             * Project Id
+             * Format: uuid
+             */
+            project_id: string;
+            /** Target Label */
+            target_label: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Value */
+            value: string;
+        };
+        /** FlagUpdate */
+        FlagUpdate: {
+            /** Captured At */
+            captured_at?: string | null;
+            /** Host Id */
+            host_id?: string | null;
+            /** Journal Entry Id */
+            journal_entry_id?: string | null;
+            /** Kind */
+            kind?: ("user" | "root" | "other") | null;
+            /** Location */
+            location?: string | null;
+            /** Method */
+            method?: string | null;
+            /** Name */
+            name?: string | null;
+            /** Value */
+            value?: string | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -1578,6 +1732,24 @@ export interface components {
              */
             updated_at: string;
         };
+        /** HostRow */
+        HostRow: {
+            /** Hostname */
+            hostname: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Ip Address */
+            ip_address: string | null;
+            /** Name */
+            name: string;
+            /** Os Name */
+            os_name: string | null;
+            /** Ports */
+            ports: components["schemas"]["PortRow"][];
+        };
         /**
          * HostStatus
          * @enum {string}
@@ -1647,6 +1819,11 @@ export interface components {
             findings: string;
             /** Host Id */
             host_id?: string | null;
+            /**
+             * In Report
+             * @default true
+             */
+            in_report: boolean;
             /** Occurred At */
             occurred_at?: string | null;
             /** Output */
@@ -1701,6 +1878,11 @@ export interface components {
              */
             id: string;
             /**
+             * In Report
+             * @default true
+             */
+            in_report: boolean;
+            /**
              * Occurred At
              * Format: date-time
              */
@@ -1753,6 +1935,8 @@ export interface components {
             findings?: string | null;
             /** Host Id */
             host_id?: string | null;
+            /** In Report */
+            in_report?: boolean | null;
             /** Occurred At */
             occurred_at?: string | null;
             /** Output */
@@ -2064,6 +2248,21 @@ export interface components {
          * @enum {string}
          */
         PortProtocol: "tcp" | "udp";
+        /** PortRow */
+        PortRow: {
+            /** Number */
+            number: number;
+            /** Product */
+            product: string | null;
+            /** Protocol */
+            protocol: string;
+            /** Service */
+            service: string | null;
+            /** State */
+            state: string;
+            /** Version */
+            version: string | null;
+        };
         /**
          * PortState
          * @enum {string}
@@ -2123,6 +2322,14 @@ export interface components {
         ProjectCreate: {
             /** Client */
             client?: string | null;
+            /** Ctf Author */
+            ctf_author?: string | null;
+            /** Ctf Difficulty */
+            ctf_difficulty?: ("easy" | "medium" | "hard" | "insane") | null;
+            /** Ctf Os */
+            ctf_os?: string | null;
+            /** Ctf Platform */
+            ctf_platform?: string | null;
             /**
              * Description
              * @default
@@ -2135,8 +2342,23 @@ export interface components {
              * @default
              */
             general_notes: string;
+            /**
+             * Is Ctf
+             * @default false
+             */
+            is_ctf: boolean;
             /** Name */
             name: string;
+            /**
+             * Skills Learned
+             * @default
+             */
+            skills_learned: string;
+            /**
+             * Skills Required
+             * @default
+             */
+            skills_required: string;
             /**
              * Start Date
              * Format: date
@@ -2144,6 +2366,11 @@ export interface components {
             start_date: string;
             /** @default planning */
             status: components["schemas"]["ProjectStatus"];
+            /**
+             * Synopsis
+             * @default
+             */
+            synopsis: string;
         };
         /** ProjectOut */
         ProjectOut: {
@@ -2154,6 +2381,14 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** Ctf Author */
+            ctf_author?: string | null;
+            /** Ctf Difficulty */
+            ctf_difficulty?: string | null;
+            /** Ctf Os */
+            ctf_os?: string | null;
+            /** Ctf Platform */
+            ctf_platform?: string | null;
             /** Description */
             description: string;
             /** End Date */
@@ -2165,9 +2400,24 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /**
+             * Is Ctf
+             * @default false
+             */
+            is_ctf: boolean;
             /** Name */
             name: string;
             role: components["schemas"]["ProjectRole"];
+            /**
+             * Skills Learned
+             * @default
+             */
+            skills_learned: string;
+            /**
+             * Skills Required
+             * @default
+             */
+            skills_required: string;
             /**
              * Start Date
              * Format: date
@@ -2175,6 +2425,11 @@ export interface components {
             start_date: string;
             status: components["schemas"]["ProjectStatus"];
             status_before_archive?: components["schemas"]["ProjectStatus"] | null;
+            /**
+             * Synopsis
+             * @default
+             */
+            synopsis: string;
             /**
              * Updated At
              * Format: date-time
@@ -2242,17 +2497,33 @@ export interface components {
         ProjectUpdate: {
             /** Client */
             client?: string | null;
+            /** Ctf Author */
+            ctf_author?: string | null;
+            /** Ctf Difficulty */
+            ctf_difficulty?: ("easy" | "medium" | "hard" | "insane") | null;
+            /** Ctf Os */
+            ctf_os?: string | null;
+            /** Ctf Platform */
+            ctf_platform?: string | null;
             /** Description */
             description?: string | null;
             /** End Date */
             end_date?: string | null;
             /** General Notes */
             general_notes?: string | null;
+            /** Is Ctf */
+            is_ctf?: boolean | null;
             /** Name */
             name?: string | null;
+            /** Skills Learned */
+            skills_learned?: string | null;
+            /** Skills Required */
+            skills_required?: string | null;
             /** Start Date */
             start_date?: string | null;
             status?: components["schemas"]["ProjectStatus"] | null;
+            /** Synopsis */
+            synopsis?: string | null;
         };
         /** RecentAsset */
         RecentAsset: {
@@ -2325,6 +2596,13 @@ export interface components {
             groups: components["schemas"]["SearchGroup"][];
             /** Q */
             q: string;
+        };
+        /** Section */
+        Section: {
+            /** Entries */
+            entries: components["schemas"]["JournalOut"][];
+            /** Key */
+            key: string;
         };
         /** ServiceIn */
         ServiceIn: {
@@ -2691,6 +2969,25 @@ export interface components {
             status?: components["schemas"]["VulnerabilityStatus"] | null;
             /** Title */
             title?: string | null;
+        };
+        /** WalkthroughOut */
+        WalkthroughOut: {
+            /** Credentials */
+            credentials: components["schemas"]["CredentialOut"][];
+            /** Flags */
+            flags: components["schemas"]["FlagOut"][];
+            /**
+             * Generated At
+             * Format: date-time
+             */
+            generated_at: string;
+            /** Hosts */
+            hosts: components["schemas"]["HostRow"][];
+            project: components["schemas"]["ProjectOut"];
+            /** Sections */
+            sections: components["schemas"]["Section"][];
+            /** Skipped Entries */
+            skipped_entries: number;
         };
     };
     responses: never;
@@ -3846,6 +4143,138 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EvidenceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_flags_api_projects__project_id__flags_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FlagOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_flag_api_projects__project_id__flags_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FlagCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FlagOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_flag_api_projects__project_id__flags__flag_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                flag_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_flag_api_projects__project_id__flags__flag_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                flag_id: string;
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FlagUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FlagOut"];
                 };
             };
             /** @description Validation Error */
@@ -5361,6 +5790,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EvidenceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    walkthrough_api_projects__project_id__walkthrough_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WalkthroughOut"];
                 };
             };
             /** @description Validation Error */

@@ -68,11 +68,32 @@ Switch language (Español de España / English) from the top bar. / Cambia el id
   the host address and port.
 * **Credentials / Credenciales**: usernames, passwords, hashes, keys found in a lab. Stored as plain text
   (see Security); masked until *Show*; excluded from exports and the report.
-* The JSON export and the PDF report (section 7) include the journal and the saved commands.
+* The JSON export and the PDF report (section 7) include the journal and the saved commands; the JSON
+  export also includes CTF flags.
 * **Tools / Herramientas** and the **?** buttons: a bundled knowledge base (nmap, netcat, gobuster, nikto,
   smbclient, enum4linux-ng, hydra, john, hashcat, linpeas) with purpose, syntax, parameters, expected
   output, interpretation, next steps and references. It stays closed until you press a **?** button;
   from there *Save to my library* copies a command into your library. Works offline.
+
+## CTF mode, flags and walkthrough / Modo CTF, flags y walkthrough
+
+See also the illustrated guide: [docs/guide/VIGIL-User-Guide.pdf](guide/VIGIL-User-Guide.pdf).
+
+* **CTF mode / Modo CTF** (Projects -> Edit): tick *This project is a CTF or lab machine* and fill platform,
+  difficulty, OS, machine author, synopsis and skills (one per line). Enables *Record flag* on journal
+  entries and fills the walkthrough header.
+* **Screenshots / Capturas**: in a journal entry paste an image with **Ctrl+V** anywhere in the form, drop
+  files on the *Attachments* box, or use *Add files*. Uploaded on *Save*; images show on the entry card.
+* **Flags**: kind (user/root/other), value, where it was and how you got it, linked to the journal entry
+  that led to it. Values are hidden until *Show*; never written to the activity log.
+* **Walkthrough**: the journal laid out like a published write-up: header, synopsis, skills, ports
+  overview, then Enumeration / Foothold / Lateral movement / Privilege escalation / Post-exploitation /
+  Notes (chosen by each entry's category), flags and, optionally, credentials. Untick *Include in the
+  walkthrough report* on an entry to leave it out. *Print / Save as PDF* -> choose "Save as PDF" (if the
+  terminal blocks come out white, tick "Background graphics"). While *Show flag values* is off, a flag
+  value you typed into a command, output or note is replaced by "[flag redacted]".
+* Flags are included in the JSON export. Opening the walkthrough is not written to the audit log
+  (it is a page view, like the journal); the PDF report download still is.
 
 ## Tips / Consejos
 

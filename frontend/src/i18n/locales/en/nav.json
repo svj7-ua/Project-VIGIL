@@ -11,5 +11,7 @@
   "journal": "Journal",
   "credentials": "Credentials",
   "commands": "Command Library",
-  "tools": "Tool Knowledge Base"
+  "tools": "Tool Knowledge Base",
+  "flags": "Flags",
+  "walkthrough": "Walkthrough"
 }

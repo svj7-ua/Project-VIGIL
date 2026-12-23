@@ -79,6 +79,7 @@ class JournalCreate(_Fields):
     output: Output | None = None
     findings: Description = ""
     tags: list[str] = []
+    in_report: bool = True
     host_id: uuid.UUID | None = None
     port_id: uuid.UUID | None = None
     vulnerability_id: uuid.UUID | None = None
@@ -98,6 +99,7 @@ class JournalUpdate(_Fields):
     output: Output | None = None
     findings: Description | None = None
     tags: list[str] | None = None
+    in_report: bool | None = None
     host_id: uuid.UUID | None = None
     port_id: uuid.UUID | None = None
     vulnerability_id: uuid.UUID | None = None
@@ -129,6 +131,7 @@ class JournalOut(BaseModel):
     output: str | None
     findings: str
     tags: list[str]
+    in_report: bool = True
     target_label: str | None
     port_label: str | None
     host_id: uuid.UUID | None

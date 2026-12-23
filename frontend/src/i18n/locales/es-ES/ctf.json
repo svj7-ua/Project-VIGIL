@@ -1,0 +1,81 @@
+{
+  "flags": {
+    "title": "Flags",
+    "new": "Registrar flag",
+    "edit": "Editar flag",
+    "empty": "Aún no hay flags. Cuando captures una, anota dónde estaba y cómo llegaste a ella.",
+    "notCtf": "Este proyecto no está marcado como CTF. Puedes registrar flags igualmente; márcalo como CTF en los ajustes del proyecto para rellenar la cabecera del walkthrough.",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "linkedEntry": "Entrada del diario vinculada",
+    "deleteTitle": "¿Eliminar esta flag?",
+    "deleteBody": "La flag se quitará del proyecto.",
+    "kind": {
+      "user": "Flag de usuario",
+      "root": "Flag de root",
+      "other": "Otra flag"
+    },
+    "fields": {
+      "kind": "Tipo",
+      "name": "Nombre",
+      "value": "Flag",
+      "capturedAt": "Capturada el",
+      "location": "Dónde estaba",
+      "locationHint": "Ruta, URL, tabla… p. ej. /home/user/user.txt",
+      "host": "Máquina",
+      "entry": "Cómo la conseguiste: entrada del diario",
+      "entryHint": "El paso que te llevó a la flag.",
+      "method": "Cómo la encontraste",
+      "methodHint": "Explica el camino con tus palabras (Markdown): qué funcionó y por qué.",
+      "none": "— Ninguna —"
+    }
+  },
+  "walkthrough": {
+    "title": "Informe walkthrough",
+    "print": "Imprimir / Guardar como PDF",
+    "printHint": "En el diálogo de impresión elige «Guardar como PDF». Si los bloques de terminal salen en blanco, activa «Gráficos de fondo».",
+    "skipped_one": "{{count}} entrada del diario queda fuera (marcada como fuera del walkthrough).",
+    "skipped_other": "{{count}} entradas del diario quedan fuera (marcadas como fuera del walkthrough).",
+    "howItWorks": "¿Cómo se construye el informe?",
+    "howItWorksBody": "Cada entrada del diario se convierte en un apartado, en orden cronológico: descripción, comando y salida en un bloque de terminal, capturas y lo que encontraste. La categoría decide la sección:",
+    "options": {
+      "overview": "Resumen de puertos",
+      "timestamps": "Fechas y horas",
+      "showFlags": "Mostrar valor de las flags",
+      "credentials": "Credenciales"
+    },
+    "kicker": "Walkthrough de pentest",
+    "kickerCtf": "Walkthrough CTF",
+    "date": "Fecha",
+    "platform": "Plataforma",
+    "os": "SO",
+    "machineAuthor": "Autor(es) de la máquina",
+    "client": "Cliente",
+    "difficulty": "Dificultad",
+    "synopsis": "Sinopsis",
+    "skillsRequired": "Conocimientos necesarios",
+    "skillsLearned": "Conocimientos aprendidos",
+    "overview": "Resumen",
+    "port": "Puerto",
+    "state": "Estado",
+    "service": "Servicio",
+    "version": "Versión",
+    "flags": "Flags",
+    "howFlag": "Cómo se obtuvo la {{name}}",
+    "credentials": "Credenciales",
+    "user": "Usuario",
+    "secret": "Secreto",
+    "where": "Dónde",
+    "keyFinding": "Hallazgo clave",
+    "attachedFiles": "Archivos adjuntos",
+    "noEntries": "Aún no hay entradas en el diario: lo que registres en el diario aparecerá aquí.",
+    "sections": {
+      "enumeration": "Enumeración",
+      "foothold": "Acceso inicial (foothold)",
+      "lateral_movement": "Movimiento lateral",
+      "privilege_escalation": "Escalada de privilegios",
+      "post_exploitation": "Post-explotación",
+      "notes": "Notas"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "flags": {
+    "title": "Flags",
+    "new": "Record flag",
+    "edit": "Edit flag",
+    "empty": "No flags yet. When you capture one, record where it was and how you got there.",
+    "notCtf": "This project is not marked as a CTF. You can still record flags; mark it as CTF in the project settings to fill the walkthrough header.",
+    "show": "Show",
+    "hide": "Hide",
+    "linkedEntry": "Linked journal entry",
+    "deleteTitle": "Delete this flag?",
+    "deleteBody": "The flag will be removed from the project.",
+    "kind": {
+      "user": "User flag",
+      "root": "Root flag",
+      "other": "Other flag"
+    },
+    "fields": {
+      "kind": "Type",
+      "name": "Name",
+      "value": "Flag",
+      "capturedAt": "Captured at",
+      "location": "Where it was",
+      "locationHint": "Path, URL, table… e.g. /home/user/user.txt",
+      "host": "Machine",
+      "entry": "How you got it: journal entry",
+      "entryHint": "The step that led to the flag.",
+      "method": "How you found it",
+      "methodHint": "Explain the path in your own words (Markdown): what worked and why.",
+      "none": "— None —"
+    }
+  },
+  "walkthrough": {
+    "title": "Walkthrough report",
+    "print": "Print / Save as PDF",
+    "printHint": "In the print dialog choose “Save as PDF”. If the terminal blocks come out white, turn on “Background graphics”.",
+    "skipped_one": "{{count}} journal entry is left out (marked as not in the walkthrough).",
+    "skipped_other": "{{count}} journal entries are left out (marked as not in the walkthrough).",
+    "howItWorks": "How is the report built?",
+    "howItWorksBody": "Every journal entry becomes a sub-section, in chronological order: description, command and output in a terminal block, screenshots, and what you found. The category decides the section:",
+    "options": {
+      "overview": "Ports overview",
+      "timestamps": "Timestamps",
+      "showFlags": "Show flag values",
+      "credentials": "Credentials"
+    },
+    "kicker": "Pentest walkthrough",
+    "kickerCtf": "CTF walkthrough",
+    "date": "Date",
+    "platform": "Platform",
+    "os": "OS",
+    "machineAuthor": "Machine author(s)",
+    "client": "Client",
+    "difficulty": "Difficulty",
+    "synopsis": "Synopsis",
+    "skillsRequired": "Skills required",
+    "skillsLearned": "Skills learned",
+    "overview": "Overview",
+    "port": "Port",
+    "state": "State",
+    "service": "Service",
+    "version": "Version",
+    "flags": "Flags",
+    "howFlag": "How the {{name}} was obtained",
+    "credentials": "Credentials",
+    "user": "User",
+    "secret": "Secret",
+    "where": "Where",
+    "keyFinding": "Key finding",
+    "attachedFiles": "Attached files",
+    "noEntries": "No journal entries yet: what you record in the journal appears here.",
+    "sections": {
+      "enumeration": "Enumeration",
+      "foothold": "Foothold",
+      "lateral_movement": "Lateral movement",
+      "privilege_escalation": "Privilege escalation",
+      "post_exploitation": "Post-exploitation",
+      "notes": "Notes"
+    }
+  }
+}

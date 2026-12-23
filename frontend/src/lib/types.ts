@@ -89,3 +89,14 @@ export type JournalCategory = (typeof JOURNAL_CATEGORIES)[number];
 
 export const CREDENTIAL_KINDS = ["password", "hash", "key", "token", "other"] as const;
 export type CredentialKind = (typeof CREDENTIAL_KINDS)[number];
+
+export type CtfFlag = S["FlagOut"];
+export type Walkthrough = S["WalkthroughOut"];
+export type WalkthroughHost = S["HostRow"];
+
+export const FLAG_KINDS = ["user", "root", "other"] as const;
+export type FlagKind = (typeof FLAG_KINDS)[number];
+export const CTF_DIFFICULTIES = ["easy", "medium", "hard", "insane"] as const;
+export type CtfDifficulty = (typeof CTF_DIFFICULTIES)[number];
+/** Suggestions only: the platform is free text. */
+export const CTF_PLATFORMS = ["HackTheBox", "TryHackMe", "VulnHub", "Proving Grounds", "PortSwigger Academy", "picoCTF"] as const;

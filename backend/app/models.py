@@ -13,6 +13,7 @@ from app.modules.findings.models import (
     FindingAsset,
     finding_vulnerabilities,
 )
+from app.modules.flags.models import CtfFlag
 from app.modules.hosts.models import Host, Tag, host_tags
 from app.modules.journal.models import JournalAttachment, JournalEntry
 from app.modules.notes.models import Note
@@ -27,6 +28,7 @@ __all__ = [
     "AuditLogEntry",
     "Base",
     "Credential",
+    "CtfFlag",
     "Evidence",
     "Finding",
     "FindingAsset",

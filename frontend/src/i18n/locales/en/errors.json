@@ -67,5 +67,7 @@
   "command.not_found": "The command does not exist.",
   "credential.not_found": "The credential does not exist.",
   "credential.empty": "Enter a user name or a secret.",
-  "journal.vuln_host_mismatch": "The vulnerability belongs to a different host or port than the one selected."
+  "journal.vuln_host_mismatch": "The vulnerability belongs to a different host or port than the one selected.",
+  "flag.not_found": "The flag does not exist.",
+  "flag.empty": "Enter the flag or a name for it."
 }

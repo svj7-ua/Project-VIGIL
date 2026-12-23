@@ -22,6 +22,6 @@ class HealthResponse(BaseModel):
 
 
 @router.get("/health", response_model=HealthResponse)
-def health(db: Annotated[Session, Depends(get_db)]) -> HealthResponse:
+def health(db: Annotated[Session, Depends(get_db, scope="function")]) -> HealthResponse:
     db.execute(text("SELECT 1"))
     return HealthResponse(status="ok", version=__version__, database="ok")

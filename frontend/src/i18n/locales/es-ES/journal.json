@@ -55,10 +55,12 @@
     "tagsHint": "Separadas por comas.",
     "attachments": "Adjuntos",
     "addFiles": "Añadir archivos",
-    "attachmentsHint": "Capturas, PCAP, PDF, ZIP o archivos de texto.",
+    "attachmentsHint": "Pega una captura con Ctrl+V en cualquier parte del formulario, arrastra archivos aquí o usa «Añadir archivos». Imágenes, PCAP, PDF, ZIP o archivos de texto.",
     "remove": "Quitar",
     "willRemove": "Se quitará al guardar",
-    "linkedOther": "Elemento vinculado (fuera de esta lista)"
+    "linkedOther": "Elemento vinculado (fuera de esta lista)",
+    "inReport": "Incluir en el informe walkthrough",
+    "pending": "por subir"
   },
   "card": {
     "by": "por {{name}}",
@@ -75,7 +77,10 @@
     "openPort": "Abrir puerto",
     "openVulnerability": "Vulnerabilidad",
     "openFinding": "Hallazgo",
-    "removedAsset": "(eliminado)"
+    "removedAsset": "(eliminado)",
+    "notInReport": "Fuera del walkthrough",
+    "screenshots": "Capturas",
+    "recordFlag": "Registrar flag"
   },
   "deleteTitle": "¿Eliminar esta entrada?",
   "deleteBody": "Se eliminarán la entrada y sus adjuntos. No se puede deshacer.",
@@ -86,5 +91,6 @@
     "viewAll": "Abrir en el diario",
     "empty": "Todavía no hay entradas del diario para esto.",
     "more": "Mostrando las últimas {{count}}."
-  }
+  },
+  "saving": "Guardando…"
 }

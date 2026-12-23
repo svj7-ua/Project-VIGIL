@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -9,7 +9,7 @@ import { HostPortSelect } from "../../components/HostPortSelect";
 import { HelpButton } from "../../components/help/HelpButton";
 import { Alert } from "../../components/ui/Alert";
 import { Button } from "../../components/ui/Button";
-import { Field, Input, Select, Textarea } from "../../components/ui/Field";
+import { Checkbox, Field, Input, Select, Textarea } from "../../components/ui/Field";
 import { Modal } from "../../components/ui/Modal";
 import { findTool, TOOLS } from "../../knowledge";
 import { api, send, upload } from "../../lib/api";
@@ -35,7 +35,35 @@ const schema = z.object({
   output: z.string().max(200000, "invalid"),
   findings: z.string().max(50000, "invalid"),
   tags: z.string().max(1000, "invalid").refine((v) => v.split(",").every((x) => x.trim().length <= 40), "invalid"),
+  in_report: z.boolean(),
 });
+
+/** Extensions the server accepts (see backend core/uploads.py). */
+export const ATTACHMENT_ACCEPT = ".png,.jpg,.jpeg,.gif,.webp,.pdf,.zip,.pcap,.pcapng,.txt,.log,.md,.csv,.json";
+const IMAGE_EXT: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp" };
+
+/**
+ * Clipboard images arrive as "image.png" (or with no name at all): give each a readable,
+ * unique name so several pasted screenshots can be told apart.
+ */
+export function nameScreenshot(file: File, index = 0, now = new Date()): File {
+  const ext = IMAGE_EXT[file.type];
+  if (!ext || (file.name && !/^image\.(png|jpe?g|gif|webp)$/i.test(file.name))) return file;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+  return new File([file], `screenshot-${stamp}${index ? `-${index + 1}` : ""}.${ext}`, { type: file.type });
+}
+
+function PendingThumb({ file }: { file: File }) {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!(file.type in IMAGE_EXT) || typeof URL.createObjectURL !== "function") return;
+    const u = URL.createObjectURL(file);
+    setUrl(u);
+    return () => URL.revokeObjectURL(u);
+  }, [file]);
+  return url ? <img src={url} alt={file.name} className="h-12 w-16 shrink-0 rounded border border-border object-cover" /> : null;
+}
 type Values = z.infer<typeof schema>;
 
 export interface JournalDefaults {
@@ -105,6 +133,7 @@ export function JournalForm({ projectId, entry: initial, defaults = {}, onClose 
       output: entry?.output ?? "",
       findings: entry?.findings ?? "",
       tags: entry?.tags.join(", ") ?? "",
+      in_report: entry?.in_report ?? true,
     },
   });
 
@@ -125,6 +154,7 @@ export function JournalForm({ projectId, entry: initial, defaults = {}, onClose 
         output: f.output || null,
         findings: f.findings,
         tags: parseTags(f.tags),
+        in_report: f.in_report,
         host_id: f.host_id || null,
         port_id: f.port_id || null,
         vulnerability_id: f.vulnerability_id || null,
@@ -179,6 +209,20 @@ export function JournalForm({ projectId, entry: initial, defaults = {}, onClose 
     },
   });
 
+  const [dragging, setDragging] = useState(false);
+  const addFiles = (files: File[]) => {
+    if (files.length) setPending((p) => [...p, ...files.map((f, i) => nameScreenshot(f, p.length + i))]);
+  };
+  // Ctrl+V of a screenshot anywhere in the form. Text pastes are left alone.
+  const onPaste = (event: React.ClipboardEvent) => {
+    // Text copied from a terminal or a page can carry a picture of itself: paste it as text.
+    if (event.clipboardData?.getData("text/plain")) return;
+    const files = Array.from(event.clipboardData?.files ?? []);
+    if (!files.length) return;
+    event.preventDefault();
+    addFiles(files);
+  };
+
   const categoryOptions = [...JOURNAL_CATEGORIES, ...(categories.data?.custom ?? [])];
   if (category && !categoryOptions.includes(category)) categoryOptions.push(category);
   const label = (c: string) => ((JOURNAL_CATEGORIES as readonly string[]).includes(c) ? t(`journal:category.${c}`) : c);
@@ -187,7 +231,7 @@ export function JournalForm({ projectId, entry: initial, defaults = {}, onClose 
 
   return (
     <Modal title={entry ? t("journal:edit") : t("journal:new")} onClose={onClose} wide>
-      <form className="space-y-3" noValidate onSubmit={handleSubmit((f) => save.mutate(f))}>
+      <form className="space-y-3" noValidate onPaste={onPaste} onSubmit={handleSubmit((f) => save.mutate(f))}>
         {save.error && <Alert>{errorText(save.error)}</Alert>}
         {partial && !save.error && <Alert>{t("journal:attachmentFailed")}</Alert>}
 
@@ -322,7 +366,26 @@ export function JournalForm({ projectId, entry: initial, defaults = {}, onClose 
           <Input id="j-tags" {...register("tags")} />
         </Field>
 
-        <div>
+        <Checkbox id="j-in-report" label={t("journal:fields.inReport")} {...register("in_report")} />
+
+        <div
+          data-testid="journal-dropzone"
+          className={`rounded border-2 border-dashed p-2 ${dragging ? "border-accent bg-accent-dim" : "border-border"}`}
+          onDragOver={(event) => {
+            if (!event.dataTransfer?.types.includes("Files")) return;
+            event.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={(event) => {
+            // Moving over a child element also fires dragleave: only reset when leaving the zone.
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false);
+          }}
+          onDrop={(event) => {
+            event.preventDefault();
+            setDragging(false);
+            addFiles(Array.from(event.dataTransfer?.files ?? []));
+          }}
+        >
           <div className="mb-1 flex items-center justify-between">
             <span className="text-xs font-medium text-muted">{t("journal:fields.attachments")}</span>
             <Button small onClick={() => fileInput.current?.click()}>
@@ -334,17 +397,25 @@ export function JournalForm({ projectId, entry: initial, defaults = {}, onClose 
             type="file"
             multiple
             hidden
+            accept={ATTACHMENT_ACCEPT}
             aria-label={t("journal:fields.addFiles")}
             onChange={(e) => {
-              setPending((p) => [...p, ...Array.from(e.target.files ?? [])]);
+              addFiles(Array.from(e.target.files ?? []));
               e.target.value = "";
             }}
           />
           <p className="mb-1 text-xs text-muted">{t("journal:fields.attachmentsHint")}</p>
           <ul className="space-y-1 text-sm">
             {existing.map((a) => (
-              <li key={a.id} className="flex items-center justify-between rounded border border-border px-2 py-1">
-                <span className="truncate">{a.original_filename}</span>
+              <li key={a.id} className="flex items-center justify-between gap-2 rounded border border-border px-2 py-1">
+                {a.previewable && entry && (
+                  <img
+                    src={`/api/projects/${projectId}/journal/${entry.id}/attachments/${a.id}/file?inline=true`}
+                    alt=""
+                    className="h-12 w-16 shrink-0 rounded border border-border object-cover"
+                  />
+                )}
+                <span className="min-w-0 flex-1 truncate">{a.original_filename}</span>
                 <Button small variant="ghost" onClick={() => setRemoved((r) => new Set(r).add(a.id))}>
                   {t("journal:fields.remove")}
                 </Button>
@@ -357,8 +428,10 @@ export function JournalForm({ projectId, entry: initial, defaults = {}, onClose 
               </li>
             ))}
             {pending.map((f, i) => (
-              <li key={`${f.name}-${i}`} className="flex items-center justify-between rounded border border-border px-2 py-1">
-                <span className="truncate">{f.name}</span>
+              <li key={`${f.name}-${i}`} className="flex items-center justify-between gap-2 rounded border border-border px-2 py-1">
+                <PendingThumb file={f} />
+                <span className="min-w-0 flex-1 truncate">{f.name}</span>
+                <span className="text-xs text-muted">{t("journal:fields.pending")}</span>
                 <Button small variant="ghost" onClick={() => setPending((p) => p.filter((_, j) => j !== i))}>
                   {t("journal:fields.remove")}
                 </Button>
@@ -370,7 +443,7 @@ export function JournalForm({ projectId, entry: initial, defaults = {}, onClose 
         <div className="flex justify-end gap-2">
           <Button onClick={onClose}>{t("common:actions.cancel")}</Button>
           <Button type="submit" variant="primary" disabled={save.isPending}>
-            {t("common:actions.save")}
+            {save.isPending ? t("journal:saving") : t("common:actions.save")}
           </Button>
         </div>
       </form>

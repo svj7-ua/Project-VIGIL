@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from sqlalchemy import JSON, ForeignKey, Index, String, Text
+from sqlalchemy import JSON, Boolean, ForeignKey, Index, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base, UTCDateTime, utcnow
@@ -35,6 +35,8 @@ class JournalEntry(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     output: Mapped[str | None] = mapped_column(Text)
     findings: Mapped[str] = mapped_column(Text, default="", nullable=False)
     tags: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
+    #: Whether the entry appears in the walkthrough report (dead ends can be left out).
+    in_report: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     target_label: Mapped[str | None] = mapped_column(String(255))
     port_label: Mapped[str | None] = mapped_column(String(80))
     host_id: Mapped[uuid.UUID | None] = mapped_column(

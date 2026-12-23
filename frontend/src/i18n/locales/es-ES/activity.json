@@ -14,7 +14,8 @@
     "note": "Nota",
     "journal": "Entrada del diario",
     "command": "Comando",
-    "credential": "Credencial"
+    "credential": "Credencial",
+    "flag": "Flag"
   },
   "action": {
     "created": "creó",

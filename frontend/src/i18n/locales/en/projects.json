@@ -26,5 +26,25 @@
   "setActive": "Use this project",
   "archiveConfirm": "The project will be set to “Archived”.",
   "archivedBanner": "This project is archived: it is read-only. You can browse and export it, but not change it.",
-  "unarchiveTo": "Unarchive (back to {{status}})"
+  "unarchiveTo": "Unarchive (back to {{status}})",
+  "ctf": {
+    "legend": "CTF / lab machine",
+    "enable": "This project is a CTF or lab machine (HackTheBox, TryHackMe…)",
+    "hint": "Turns on flag tracking and fills the header of the walkthrough report.",
+    "platform": "Platform",
+    "difficulty": "Difficulty",
+    "os": "Operating system",
+    "author": "Machine author",
+    "synopsis": "Synopsis",
+    "synopsisHint": "A short summary of the machine and the attack path (Markdown). Easiest to write when you finish.",
+    "skillsRequired": "Skills required",
+    "skillsLearned": "Skills learned",
+    "onePerLine": "One per line.",
+    "difficulties": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "insane": "Insane"
+    }
+  }
 }

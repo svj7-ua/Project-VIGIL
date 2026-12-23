@@ -14,7 +14,8 @@
     "note": "Note",
     "journal": "Journal entry",
     "command": "Command",
-    "credential": "Credential"
+    "credential": "Credential",
+    "flag": "Flag"
   },
   "action": {
     "created": "created",

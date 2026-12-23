@@ -216,6 +216,7 @@ def create_entry(db: Session, ctx: ProjectContext, data: JournalCreate) -> Journ
         output=data.output or None,
         findings=data.findings,
         tags=data.tags,
+        in_report=data.in_report,
     )
     _apply_links(db, ctx, entry, data.model_dump())
     db.add(entry)
@@ -229,7 +230,15 @@ def update_entry(
 ) -> JournalOut:
     entry = _get(db, ctx, entry_id)
     sent = data.model_dump(exclude_unset=True)
-    for field in ("title", "occurred_at", "category", "description", "findings", "tags"):
+    for field in (
+        "title",
+        "occurred_at",
+        "category",
+        "description",
+        "findings",
+        "tags",
+        "in_report",
+    ):
         if field in sent and sent[field] is not None:
             setattr(entry, field, sent[field])
     for field in ("tool", "command", "output"):
