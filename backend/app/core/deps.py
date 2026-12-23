@@ -20,7 +20,9 @@ from app.modules.auth.service import AuthContext
 
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 
-DbSession = Annotated[Session, Depends(get_db)]
+# scope="function": commit before the response is sent. The default ("request") ends the
+# dependency after the response, so a client refetching at once could read uncommitted data.
+DbSession = Annotated[Session, Depends(get_db, scope="function")]
 
 
 def get_app_settings(request: Request) -> Settings:

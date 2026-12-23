@@ -1,6 +1,6 @@
 # ADR-0008: Journal, command library, credentials and bundled knowledge base
 
-**Status:** accepted · 2026-12-18
+**Status:** accepted · 2026-12-18 · credentials-in-reports rule partially superseded by ADR-0009
 
 ## Decisions
 * **`journal` is a new module**, separate from `activity` (the automatic, read-only change log).

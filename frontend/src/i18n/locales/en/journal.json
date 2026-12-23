@@ -55,10 +55,12 @@
     "tagsHint": "Separated by commas.",
     "attachments": "Attachments",
     "addFiles": "Add files",
-    "attachmentsHint": "Screenshots, PCAPs, PDFs, ZIPs or text files.",
+    "attachmentsHint": "Paste a screenshot with Ctrl+V anywhere in this form, drag files here, or use “Add files”. Images, PCAPs, PDFs, ZIPs or text files.",
     "remove": "Remove",
     "willRemove": "Will be removed on save",
-    "linkedOther": "Linked item (not in this list)"
+    "linkedOther": "Linked item (not in this list)",
+    "inReport": "Include in the walkthrough report",
+    "pending": "to upload"
   },
   "card": {
     "by": "by {{name}}",
@@ -75,7 +77,10 @@
     "openPort": "Open port",
     "openVulnerability": "Vulnerability",
     "openFinding": "Finding",
-    "removedAsset": "(deleted)"
+    "removedAsset": "(deleted)",
+    "notInReport": "Not in walkthrough",
+    "screenshots": "Screenshots",
+    "recordFlag": "Record flag"
   },
   "deleteTitle": "Delete this entry?",
   "deleteBody": "The entry and its attachments will be deleted. This cannot be undone.",
@@ -86,5 +91,6 @@
     "viewAll": "Open in the journal",
     "empty": "No journal entries for this yet.",
     "more": "Showing the latest {{count}}."
-  }
+  },
+  "saving": "Saving…"
 }

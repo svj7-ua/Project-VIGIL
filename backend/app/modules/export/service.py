@@ -23,6 +23,7 @@ from app.modules.findings.models import (
     FindingAsset,
     finding_vulnerabilities,
 )
+from app.modules.flags.models import CtfFlag
 from app.modules.hosts.models import Host, Tag, host_tags
 from app.modules.journal.models import JournalAttachment, JournalEntry
 from app.modules.notes.models import Note
@@ -215,6 +216,7 @@ def export_json(db: Session, project: Project) -> dict[str, Any]:
         "commands": [
             row_dict(c) for c in _all(db, SavedCommand, pid, (SavedCommand.name, SavedCommand.id))
         ],
+        "flags": [row_dict(f) for f in _all(db, CtfFlag, pid, (CtfFlag.captured_at, CtfFlag.id))],
         "activity": [
             row_dict(a)
             for a in _all(db, ActivityEvent, pid, (ActivityEvent.occurred_at, ActivityEvent.id))

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VIGIL — User guide</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: #24292e; font-size: 10.5pt; line-height: 1.55; margin: 0; }
+  h1, h2, h3 { color: #111; line-height: 1.2; }
+  h2 { font-size: 20pt; border-bottom: 2px solid #e5e7ea; padding-bottom: 4px; margin: 0 0 10px; break-after: avoid; }
+  h3 { font-size: 13pt; margin: 18px 0 6px; break-after: avoid; }
+  p { margin: 0 0 8px; }
+  code, kbd { font-family: "Cascadia Code", Consolas, monospace; font-size: 9pt; background: #f2f4f6; border: 1px solid #e2e5e8; border-radius: 3px; padding: 0 4px; }
+  kbd { background: #fff; box-shadow: 0 1px 0 #ccd; }
+  pre { font-family: "Cascadia Code", Consolas, monospace; font-size: 9pt; background: #1b1d1f; color: #eee; padding: 10px 12px; border-radius: 6px; white-space: pre-wrap; }
+  .chapter { break-before: page; }
+  figure { margin: 10px 0 14px; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #d5dae0; border-radius: 6px; }
+  figure.half img { width: 70%; display: block; margin: 0 auto; }
+  figcaption { font-size: 8.5pt; color: #6a737d; margin-top: 4px; text-align: center; }
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .logo { font-family: Consolas, monospace; letter-spacing: .3em; color: #0f8f6f; font-size: 15pt; font-weight: 700; }
+  .cover h1 { font-size: 40pt; font-weight: 300; margin: 6px 0 10px; }
+  .cover .sub { font-size: 13pt; color: #555; max-width: 140mm; }
+  .cover .meta { margin-top: 26px; color: #777; font-size: 9.5pt; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 30px; margin-bottom: 7px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: #0f8f6f; color: #fff; font-size: 9pt; font-weight: 700; display: grid; place-items: center; }
+  .tip, .warn, .learn { border-left: 4px solid #0f8f6f; background: #eef8f4; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 10px 0; break-inside: avoid; }
+  .warn { border-color: #d18b00; background: #fff7e6; }
+  .learn { border-color: #6d4ccf; background: #f3effd; }
+  .tip b:first-child, .warn b:first-child, .learn b:first-child { display: block; margin-bottom: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.5pt; break-inside: avoid; }
+  th, td { border: 1px solid #dfe3e6; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #f4f6f8; }
+  .toc { columns: 2; column-gap: 30px; padding-left: 18px; }
+  .toc li { margin-bottom: 3px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="logo">VIGIL</div>
+  <h1>User guide</h1>
+  <p class="sub">Record how you hack a machine — every scan, command, screenshot, credential and flag — and turn it into a walkthrough you can keep as study notes.</p>
+  <p class="meta">Covers the CTF mode and walkthrough report (December 2026). Examples use a HackTheBox-style easy Linux machine, “Cap”, as a running example.</p>
+</section>
+
+<section class="chapter">
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li>What VIGIL is for</li>
+    <li>Starting and updating VIGIL</li>
+    <li>A tour of the screen</li>
+    <li>Step 1 — Create the machine’s project</li>
+    <li>Step 2 — Add the target and its ports</li>
+    <li>Step 3 — Write your journal as you go</li>
+    <li>Screenshots: paste, drop or pick</li>
+    <li>Step 4 — Credentials you find</li>
+    <li>Step 5 — Flags: where and how</li>
+    <li>Step 6 — Finish: synopsis and skills</li>
+    <li>Step 7 — The walkthrough report (PDF)</li>
+    <li>Other tools: commands, knowledge base, search</li>
+    <li>Archive, export and backups</li>
+    <li>Troubleshooting</li>
+    <li>A learning routine that works</li>
+  </ol>
+
+  <h3>1. What VIGIL is for</h3>
+  <p>VIGIL is a local notebook for practising penetration testing. It runs on your own computer, keeps everything in one local database, never runs commands or scans for you, and nothing leaves your machine.</p>
+  <p>The idea is simple: <b>while</b> you work on a machine (HackTheBox, TryHackMe, VulnHub, your own lab) you write down each step in the <b>Journal</b>. When you finish, VIGIL lays out those steps like the official write-ups — synopsis, skills, enumeration, foothold, privilege escalation, flags — and you print it to PDF. Months later you can reread exactly how you solved it, including the dead ends.</p>
+  <div class="learn"><b>Why write it down?</b>Explaining each step in your own words is what turns “I followed a guide” into “I can do this again”. The report is only as good as your journal: write what you tried, what you saw and why it mattered.</div>
+
+  <h3>2. Starting and updating VIGIL</h3>
+  <p>Double-click <code>scripts\VIGIL.bat</code> (or run <code>.\scripts\vigil.ps1</code> in PowerShell) and pick an action from the menu:</p>
+  <table>
+    <tr><th>Action</th><th>When</th></tr>
+    <tr><td><code>instalar</code></td><td>First time only: Python environment, dependencies, frontend build and database.</td></tr>
+    <tr><td><code>iniciar</code></td><td>Every day: starts VIGIL and opens <code>http://127.0.0.1:8000</code> in your browser. <kbd>Ctrl</kbd>+<kbd>C</kbd> stops it.</td></tr>
+    <tr><td><code>actualizar</code></td><td><b>After every update of the code</b> (git pull, new features): backs up your data, rebuilds the frontend and upgrades the database.</td></tr>
+    <tr><td><code>copia</code></td><td>Makes a .zip backup of the database and attachments.</td></tr>
+  </table>
+  <div class="warn"><b>New version? Run “actualizar” once.</b><code>iniciar</code> does not rebuild the web interface or migrate the database. After this update you must run <code>actualizar</code>, otherwise the new Flags and Walkthrough pages (and the CTF fields) will not appear.</div>
+</section>
+
+<section class="chapter">
+  <h3>3. A tour of the screen</h3>
+  <p>The sidebar on the left lists every section. The bar at the top holds the <b>Active project</b> selector (everything you see belongs to that project), the search box (press <kbd>/</kbd>) and the language switch (English / Español).</p>
+  <figure><img src="img/01-dashboard.png"><figcaption>The dashboard of the active project.</figcaption></figure>
+  <table>
+    <tr><th>Section</th><th>What it holds</th></tr>
+    <tr><td>Projects</td><td>One project per machine (or per assessment). The CTF settings live here.</td></tr>
+    <tr><td>Targets &amp; Hosts / Ports &amp; Services</td><td>The machine(s), open ports and service versions. Import them from an Nmap XML file.</td></tr>
+    <tr><td>Vulnerabilities / Findings</td><td>Optional: formal vulnerabilities and findings, as in a professional report.</td></tr>
+    <tr><td><b>Journal</b></td><td>The heart of VIGIL: every step you take, in order, with commands, output and screenshots.</td></tr>
+    <tr><td><b>Flags</b></td><td>User/root flags: value, where they were and how you got them.</td></tr>
+    <tr><td><b>Walkthrough</b></td><td>The report built from your journal, ready to print as PDF.</td></tr>
+    <tr><td>Credentials</td><td>Users, passwords, hashes and keys you find (stored in plain text, locally).</td></tr>
+    <tr><td>Command Library / Tool Knowledge Base</td><td>Your reusable commands, and built-in notes on common tools.</td></tr>
+    <tr><td>Activity Log / Settings</td><td>What changed and when; appearance, language and profile.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2>Working a machine, step by step</h2>
+  <h3>Step 1 — Create the machine’s project</h3>
+  <ol class="steps">
+    <li>Go to <b>Projects → New project</b>. Name it after the machine (e.g. <i>Cap</i>), set the start date and the status <i>Active</i>.</li>
+    <li>In the <b>CTF / lab machine</b> box tick <i>This project is a CTF or lab machine</i>.</li>
+    <li>Fill what you know: platform (suggestions: HackTheBox, TryHackMe, VulnHub…), difficulty, operating system and machine author. Leave the synopsis and skills for the end.</li>
+    <li>Save. The new project becomes the <b>active project</b> in the top bar.</li>
+  </ol>
+  <figure><img src="img/03-project-ctf.png"><figcaption>The CTF section of the project form (shown filled in, at the end of the machine).</figcaption></figure>
+  <div class="tip"><b>Tip</b>Ticking “CTF” is what enables the “Record flag” shortcut on journal entries and the CTF header of the report. You can change it at any time with <b>Edit</b> on the Projects page.</div>
+</section>
+
+<section class="chapter">
+  <h3>Step 2 — Add the target and its ports</h3>
+  <p><b>Fastest:</b> run your scan with XML output and import it. In <b>Targets &amp; Hosts → Import Nmap</b> the dialog explains the recommended commands flag by flag; drop the <code>.xml</code> file, review the preview and apply. Hosts, ports and service versions are created or updated for you.</p>
+  <pre>nmap -p- --min-rate=1000 -Pn -T4 10.10.10.245 -oX allports.xml
+nmap -p21,22,80 -Pn -sC -sV 10.10.10.245 -oX services.xml</pre>
+  <figure><img src="img/06-nmap-import.png"><figcaption>Import Nmap: preview first, then apply.</figcaption></figure>
+  <p><b>By hand:</b> <b>New host</b> (name + IP), then on the host page <b>Add port</b> with the service, product and version.</p>
+  <figure><img src="img/05-host-detail.png"><figcaption>The host page: ports, its journal entries, credentials and notes in one place.</figcaption></figure>
+</section>
+
+<section class="chapter">
+  <h3>Step 3 — Write your journal as you go</h3>
+  <p>Open <b>Journal → New entry</b> (or <i>Add entry</i> from a host or port page, which pre-links it). One entry = one meaningful step: a scan, a check, an exploit attempt, a discovery.</p>
+  <figure><img src="img/09-journal-form-top.png"><figcaption>A new journal entry.</figcaption></figure>
+  <table>
+    <tr><th>Field</th><th>What to write</th><th>In the report</th></tr>
+    <tr><td>Title</td><td>Short name of the step: “Nmap”, “FTP”, “IDOR”, “Root via cap_setuid”.</td><td>Sub-heading</td></tr>
+    <tr><td>Category</td><td>The phase (see the table below). Decides the report section.</td><td>Section</td></tr>
+    <tr><td>Date and time</td><td>Defaults to now; entries are ordered by it.</td><td>Order (optional timestamp)</td></tr>
+    <tr><td>Tool, Host, Port</td><td>What you used and against what.</td><td>Small grey line under the title</td></tr>
+    <tr><td>Description</td><td>Why you did it and what you saw, in your own words. Markdown: <code>*italic*</code>, <code>**bold**</code>, <code>`code`</code>, lists.</td><td>Paragraph</td></tr>
+    <tr><td>Command / Output</td><td>Exactly what you ran and the relevant part of what it printed (cut noise with <code>&lt;SNIP&gt;</code>).</td><td>Dark terminal block</td></tr>
+    <tr><td>What you found</td><td>The conclusion of the step — even “nothing, dead end”.</td><td>Green “Key finding” box</td></tr>
+    <tr><td>Attachments</td><td>Screenshots and files (next page).</td><td>Screenshots inline</td></tr>
+    <tr><td>Include in the walkthrough report</td><td>Untick for noise you want to keep in the journal but not in the write-up.</td><td>Left out</td></tr>
+  </table>
+  <p><b>Category → report section</b></p>
+  <table>
+    <tr><th>Journal category</th><th>Walkthrough section</th></tr>
+    <tr><td>Reconnaissance, Enumeration, Scanning, Vulnerability assessment</td><td>Enumeration</td></tr>
+    <tr><td>Exploitation, Credential discovery</td><td>Foothold</td></tr>
+    <tr><td>Lateral movement</td><td>Lateral movement</td></tr>
+    <tr><td>Privilege escalation</td><td>Privilege escalation</td></tr>
+    <tr><td>Post-exploitation, Persistence</td><td>Post-exploitation</td></tr>
+    <tr><td>Remediation, Other, your own categories</td><td>Notes</td></tr>
+  </table>
+  <div class="learn"><b>Keep the dead ends</b>Official write-ups show failed attempts too (“FTP anonymous login fails, let’s move on to HTTP”). They teach you what to rule out. Keep them in the report unless they are pure noise.</div>
+</section>
+
+<section class="chapter">
+  <h3>Screenshots: paste, drop or pick</h3>
+  <p>There are three ways to attach a screenshot to a journal entry:</p>
+  <ol class="steps">
+    <li><b>Paste:</b> take the screenshot to the clipboard (Windows: <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>; on Linux use your screenshot tool’s “copy to clipboard” option, e.g. Flameshot) and press <kbd>Ctrl</kbd>+<kbd>V</kbd> anywhere in the entry form. It is named <code>screenshot-YYYYMMDD-HHMMSS.png</code>.</li>
+    <li><b>Drop:</b> drag image files onto the dashed <i>Attachments</i> box.</li>
+    <li><b>Pick:</b> <i>Add files</i> opens the file chooser.</li>
+  </ol>
+  <figure><img src="img/10-journal-form-paste.png"><figcaption>A pasted screenshot waiting to be uploaded, with its preview.</figcaption></figure>
+  <p>Files are uploaded when you press <b>Save</b>. Allowed: PNG, JPG, GIF, WEBP (shown as images), plus PDF, ZIP, PCAP/PCAPNG and text files (attached as files). Maximum 25 MB each.</p>
+  <figure><img src="img/08-journal-screenshots.png"><figcaption>Screenshots appear directly on the journal card; click one to open it full size.</figcaption></figure>
+  <div class="tip"><b>Tip</b>Crop screenshots to what matters (the URL bar and the interesting part). Smaller, focused images make a much more readable report.</div>
+</section>
+
+<section class="chapter">
+  <h3>Step 4 — Credentials you find</h3>
+  <p><b>Credentials → New credential</b>: user, secret (password, hash, key, token), where you found it and whether you validated it. Link it to the host and, in the journal entry, select it in the <i>Credential</i> field so the step that revealed it is connected.</p>
+  <figure><img src="img/13-credentials.png"><figcaption>Credentials are masked on screen; stored in plain text in your local database.</figcaption></figure>
+
+  <h3>Step 5 — Flags: where and how</h3>
+  <p>When you capture a flag, record it so you remember <b>where it was</b> and <b>how you got there</b>:</p>
+  <ol class="steps">
+    <li>On the journal entry that gave you access, press <b>Record flag</b> (CTF projects only). The flag is linked to that entry and its host. Or use <b>Flags → Record flag</b>.</li>
+    <li>Choose the type (User / Root / Other) — the name is pre-filled (<code>user.txt</code>, <code>root.txt</code>).</li>
+    <li>Paste the flag, the location (e.g. <code>/home/nathan/user.txt</code>) and explain the path in <i>How you found it</i>.</li>
+  </ol>
+  <figure><img src="img/12-flag-form.png"><figcaption>Recording a flag.</figcaption></figure>
+  <figure><img src="img/11-flags.png"><figcaption>Flags page: user/root status at the top; values hidden until you press Show.</figcaption></figure>
+</section>
+
+<section class="chapter">
+  <h3>Step 6 — Finish: synopsis and skills</h3>
+  <p>Once the machine is done, open <b>Projects → Edit</b> and complete the CTF box:</p>
+  <ul>
+    <li><b>Synopsis</b> — three or four sentences with the whole attack path. Writing it is the best summary exercise there is.</li>
+    <li><b>Skills required</b> — what you needed to know before (one per line).</li>
+    <li><b>Skills learned</b> — what this machine taught you (one per line). Over time this list is your map of what you know.</li>
+  </ul>
+
+  <h3>Step 7 — The walkthrough report (PDF)</h3>
+  <p>Open <b>Walkthrough</b>. The report is built live from the project: change a journal entry and it is updated the next time you open it.</p>
+  <figure><img src="img/16-walkthrough.png"><figcaption>The Walkthrough page: options on top, the document below.</figcaption></figure>
+  <figure class="half"><img src="img/17-walkthrough-options.png"><figcaption>Options, and the category → section legend.</figcaption></figure>
+  <table>
+    <tr><th>Option</th><th>Effect</th></tr>
+    <tr><td>Ports overview</td><td>Table of hosts and open ports after the skills.</td></tr>
+    <tr><td>Timestamps</td><td>Date and time of each step (useful to see how long each phase took).</td></tr>
+    <tr><td>Show flag values</td><td>Off by default: the table shows where and when, not the flag itself.</td></tr>
+    <tr><td>Credentials</td><td>Adds the credentials table (on by default for CTF projects).</td></tr>
+  </table>
+  <p>To get the PDF press <b>Print / Save as PDF</b> and in the browser dialog choose <b>Save as PDF</b> as the destination. The terminal blocks keep their dark background; if your browser prints them white, open “More settings” and tick <b>Background graphics</b>. While <b>Show flag values</b> is off, any flag value you pasted into a command or note is printed as “[flag redacted]”.</p>
+</section>
+
+<section class="chapter">
+  <h3>What the PDF looks like</h3>
+  <div class="two">
+    <figure><img src="img/19-walkthrough-print-cover.png"><figcaption>First page: machine header, synopsis and skills.</figcaption></figure>
+    <figure><img src="img/20-walkthrough-print-section.png"><figcaption>A section: steps with terminal blocks and key findings.</figcaption></figure>
+  </div>
+  <div class="tip"><b>Tip</b>The report headings follow the interface language (English / Español). Switch it in the top bar before printing if you want the other one; your own text is printed as you wrote it.</div>
+</section>
+
+<section class="chapter">
+  <h2>More of VIGIL</h2>
+  <h3>Command Library</h3>
+  <p>Save commands you reuse with placeholders such as <code>&lt;TARGET&gt;</code>; copy them with one click. VIGIL never executes them.</p>
+  <figure><img src="img/14-commands.png"><figcaption>Command Library.</figcaption></figure>
+  <h3>Tool Knowledge Base</h3>
+  <p>Built-in notes on common tools (Nmap, Gobuster, Hydra, Hashcat…): typical uses, commands, how to read the output and next steps. The <b>?</b> buttons next to tools and services open the relevant note in a side panel.</p>
+  <figure><img src="img/15-tools.png"><figcaption>Tool Knowledge Base.</figcaption></figure>
+</section>
+
+<section class="chapter">
+  <h3>Search, activity, archive and backups</h3>
+  <ul>
+    <li><b>Search</b> (<kbd>/</kbd>): finds targets, hosts, services, vulnerabilities, findings and notes in the active project.</li>
+    <li><b>Activity Log</b>: what was created, changed or deleted and when (flag values and secrets are never written there).</li>
+    <li><b>Archive</b> a finished machine from Projects: it becomes read-only but stays browsable and printable. <i>Unarchive</i> returns it to its previous status.</li>
+    <li><b>Backups</b>: <code>vigil.ps1 copia</code> creates a .zip with the database and attachments. <code>actualizar</code> also makes one before upgrading.</li>
+  </ul>
+  <figure><img src="img/18-settings.png"><figcaption>Settings: appearance (light/dark, accent colour, text size) and language.</figcaption></figure>
+
+  <h3>Troubleshooting</h3>
+  <table>
+    <tr><th>Problem</th><th>What to do</th></tr>
+    <tr><td>Flags / Walkthrough not in the menu, CTF box missing</td><td>Run <code>vigil.ps1 actualizar</code> once after updating (rebuilds the interface and migrates the database).</td></tr>
+    <tr><td>A pasted screenshot does nothing</td><td>Make sure the image is in the clipboard (not saved only to a file) and the entry form is open; click inside the form, then <kbd>Ctrl</kbd>+<kbd>V</kbd>. Or drop the file on the Attachments box.</td></tr>
+    <tr><td>“File type not allowed” / “content does not match”</td><td>Only the listed types are accepted, and the content must match the extension (a renamed .bmp is refused). Re-save as PNG.</td></tr>
+    <tr><td>Attachment failed but the entry was saved</td><td>The form stays open listing the files that did not upload; press Save again.</td></tr>
+    <tr><td>Terminal blocks print white</td><td>Tick “Background graphics” in the print dialog.</td></tr>
+    <tr><td>Cannot edit anything</td><td>The project is archived (yellow banner): unarchive it from the banner or the Projects page.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h3>A learning routine that works</h3>
+  <ol class="steps">
+    <li><b>Before starting</b>, create the project and tick CTF. Note the IP as a host.</li>
+    <li><b>Every time you run something meaningful</b>, add a journal entry: command, the part of the output that matters, a screenshot if it is visual, and one sentence of “what this tells me”.</li>
+    <li><b>When something fails</b>, still write it down with the reason (“anonymous FTP disabled”). These are the lessons you forget first.</li>
+    <li><b>When you get a shell or a flag</b>, record the flag from that entry so the “how” is linked.</li>
+    <li><b>When you finish</b>, write the synopsis and the skills learned, untick the noise, and print the walkthrough.</li>
+    <li><b>Compare</b> your walkthrough with the official one once the machine retires: add what you missed as new entries in the <i>Notes</i> category.</li>
+  </ol>
+  <div class="learn"><b>Make it searchable</b>Use tags (<code>idor</code>, <code>suid</code>, <code>capabilities</code>, <code>smb</code>…) on journal entries. Inside each machine the journal’s tag and text filters then work as your personal technique index (the global search box covers hosts, services, vulnerabilities, findings and notes, not the journal yet).</div>
+</section>
+
+</body>
+</html>

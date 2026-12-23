@@ -6,12 +6,14 @@ from typing import Annotated
 
 from fastapi import APIRouter, Query, Request, Response
 
+from app.core.database import utcnow
 from app.core.deps import DbSession, client_info
 from app.modules.audit import service as audit
 from app.modules.export.service import filename
 from app.modules.projects.deps import ProjectReader
 from app.modules.report.builder import build_report
 from app.modules.report.texts import LANGUAGES
+from app.modules.report.walkthrough import WalkthroughOut, build_walkthrough
 
 router = APIRouter(prefix="/projects/{project_id}", tags=["report"])
 
@@ -46,3 +48,9 @@ def project_report(
             "Cache-Control": "no-store",
         },
     )
+
+
+@router.get("/walkthrough", response_model=WalkthroughOut)
+def walkthrough(access: ProjectReader, db: DbSession) -> WalkthroughOut:
+    """Data of the walkthrough report; the browser lays it out and prints it to PDF."""
+    return build_walkthrough(db, access, utcnow())

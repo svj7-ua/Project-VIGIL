@@ -11,5 +11,7 @@
   "journal": "Diario",
   "credentials": "Credenciales",
   "commands": "Biblioteca de comandos",
-  "tools": "Base de conocimiento"
+  "tools": "Base de conocimiento",
+  "flags": "Flags",
+  "walkthrough": "Walkthrough"
 }

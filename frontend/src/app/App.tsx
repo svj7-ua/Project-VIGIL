@@ -11,6 +11,8 @@ import { ActivityPage } from "../features/activity/ActivityPage";
 import { CommandsPage } from "../features/commands/CommandsPage";
 import { CredentialsPage } from "../features/credentials/CredentialsPage";
 import { JournalPage } from "../features/journal/JournalPage";
+import { FlagsPage } from "../features/ctf/FlagsPage";
+import { WalkthroughPage } from "../features/ctf/WalkthroughPage";
 import { ToolsPage } from "../features/knowledge/ToolsPage";
 import { PortDetailPage } from "../features/ports/PortDetailPage";
 import { FindingDetailPage } from "../features/findings/FindingDetailPage";
@@ -57,6 +59,8 @@ const IMPLEMENTED: Record<string, JSX.Element> = {
   "/vulnerabilities": <VulnerabilitiesPage />,
   "/findings": <FindingsPage />,
   "/journal": <JournalPage />,
+  "/flags": <FlagsPage />,
+  "/walkthrough": <WalkthroughPage />,
   "/credentials": <CredentialsPage />,
   "/commands": <CommandsPage />,
   "/tools": <ToolsPage />,

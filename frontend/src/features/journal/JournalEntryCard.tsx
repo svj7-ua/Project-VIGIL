@@ -15,6 +15,8 @@ import { formatDateTime } from "../../lib/format";
 import { invalidateProjectData } from "../../lib/hooks";
 import { JOURNAL_CATEGORIES } from "../../lib/types";
 import type { JournalEntry } from "../../lib/types";
+import { FlagForm } from "../ctf/FlagForm";
+import { useActiveProject } from "../projects/ActiveProject";
 import { JournalForm } from "./JournalForm";
 import type { JournalDefaults } from "./JournalForm";
 
@@ -47,6 +49,9 @@ export function JournalEntryCard({ projectId, entry: e, canEdit, onFilter }: Pro
   const qc = useQueryClient();
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [flagging, setFlagging] = useState(false);
+  const { project } = useActiveProject();
+  const isCtf = !!project?.is_ctf && project.id === projectId;
 
   const remove = useMutation({
     mutationFn: () => send("DELETE", `/projects/${projectId}/journal/${e.id}`),
@@ -56,7 +61,9 @@ export function JournalEntryCard({ projectId, entry: e, canEdit, onFilter }: Pro
     },
   });
 
-  const hasDetails = !!(e.command || e.output || e.findings || e.attachments.length);
+  const images = e.attachments.filter((a) => a.previewable);
+  const files = e.attachments.filter((a) => !a.previewable);
+  const hasDetails = !!(e.command || e.output || e.findings || files.length);
   const base = `/api/projects/${projectId}/journal/${e.id}/attachments`;
   const defaults: JournalDefaults = {};
 
@@ -72,6 +79,7 @@ export function JournalEntryCard({ projectId, entry: e, canEdit, onFilter }: Pro
             <Badge tone="info">{isBuiltin(e.category) ? t(`journal:category.${e.category}`) : e.category}</Badge>
           )}
           <h3 className="min-w-0 break-words font-medium">{e.title}</h3>
+          {!e.in_report && <Badge>{t("journal:card.notInReport")}</Badge>}
           {e.tool && (
             <button type="button" disabled={!onFilter} onClick={() => onFilter?.({ tool: e.tool ?? "" })}>
               <Badge>{e.tool}</Badge>
@@ -147,6 +155,18 @@ export function JournalEntryCard({ projectId, entry: e, canEdit, onFilter }: Pro
         </div>
       )}
 
+      {images.length > 0 && (
+        <ul className="mt-2 flex flex-wrap gap-2" aria-label={t("journal:card.screenshots")}>
+          {images.map((a) => (
+            <li key={a.id}>
+              <a href={`${base}/${a.id}/file?inline=true`} target="_blank" rel="noopener noreferrer" title={a.original_filename}>
+                <img src={`${base}/${a.id}/file?inline=true`} alt={a.original_filename} loading="lazy" className="max-h-40 rounded border border-border" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+
       {hasDetails && (
         <details className="mt-2 text-sm">
           <summary className="cursor-pointer text-xs text-accent">{t("journal:card.details")}</summary>
@@ -175,15 +195,12 @@ export function JournalEntryCard({ projectId, entry: e, canEdit, onFilter }: Pro
                 <Markdown>{e.findings}</Markdown>
               </div>
             )}
-            {e.attachments.length > 0 && (
+            {files.length > 0 && (
               <div>
                 <div className="mb-1 text-xs text-muted">{t("journal:card.attachments")}</div>
                 <ul className="space-y-2">
-                  {e.attachments.map((a) => (
+                  {files.map((a) => (
                     <li key={a.id} className="text-xs">
-                      {a.previewable && (
-                        <img src={`${base}/${a.id}/file?inline=true`} alt={a.original_filename} loading="lazy" className="mb-1 max-h-48 rounded border border-border" />
-                      )}
                       <a className="text-accent underline" href={`${base}/${a.id}/file`} download>
                         {a.original_filename}
                       </a>{" "}
@@ -201,6 +218,11 @@ export function JournalEntryCard({ projectId, entry: e, canEdit, onFilter }: Pro
         <span>{e.author_name ? t("journal:card.by", { name: e.author_name }) : ""}</span>
         {canEdit && (
           <span className="flex gap-1">
+            {isCtf && (
+              <Button small variant="ghost" onClick={() => setFlagging(true)}>
+                {t("journal:card.recordFlag")}
+              </Button>
+            )}
             <Button small variant="ghost" onClick={() => setEditing(true)}>
               {t("common:actions.edit")}
             </Button>
@@ -212,6 +234,7 @@ export function JournalEntryCard({ projectId, entry: e, canEdit, onFilter }: Pro
       </div>
       {remove.error && <Alert>{errorText(remove.error)}</Alert>}
       {editing && <JournalForm projectId={projectId} entry={e} defaults={defaults} onClose={() => setEditing(false)} />}
+      {flagging && <FlagForm projectId={projectId} defaults={{ journal_entry_id: e.id, host_id: e.host_id ?? "" }} onClose={() => setFlagging(false)} />}
       {deleting && (
         <ConfirmDialog
           title={t("journal:deleteTitle")}

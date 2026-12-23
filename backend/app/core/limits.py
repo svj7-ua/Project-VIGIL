@@ -22,6 +22,7 @@ logger = logging.getLogger(__name__)
 UPLOAD_PATH = re.compile(
     r"^/api/projects/[^/]+/("
     r"(findings|vulnerabilities)/[^/]+/evidence/file"
+    r"|journal/[^/]+/attachments"
     r"|imports/nmap/(preview|apply)"
     r")$"
 )

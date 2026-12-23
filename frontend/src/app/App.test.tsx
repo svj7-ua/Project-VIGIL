@@ -24,7 +24,7 @@ describe("App when signed in", () => {
     mockApi(LOGGED_IN);
     renderWithProviders(<App />);
     const nav = await screen.findByRole("navigation", { name: "Navegación principal" });
-    expect(nav.querySelectorAll("a")).toHaveLength(12);
+    expect(nav.querySelectorAll("a")).toHaveLength(14);
     expect(screen.getAllByText("Vulnerabilidades").length).toBeGreaterThan(0);
   });
 

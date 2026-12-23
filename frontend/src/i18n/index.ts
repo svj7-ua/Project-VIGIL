@@ -2,6 +2,7 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
 import enActivity from "./locales/en/activity.json";
+import enCtf from "./locales/en/ctf.json";
 import enEvidence from "./locales/en/evidence.json";
 import enCommands from "./locales/en/commands.json";
 import enCredentials from "./locales/en/credentials.json";
@@ -24,6 +25,7 @@ import enProjects from "./locales/en/projects.json";
 import enSettings from "./locales/en/settings.json";
 import enValidation from "./locales/en/validation.json";
 import esActivity from "./locales/es-ES/activity.json";
+import esCtf from "./locales/es-ES/ctf.json";
 import esEvidence from "./locales/es-ES/evidence.json";
 import esCommands from "./locales/es-ES/commands.json";
 import esCredentials from "./locales/es-ES/credentials.json";
@@ -75,6 +77,7 @@ export const resources = {
     help: esHelp,
     journal: esJournal,
     knowledge: esKnowledge,
+    ctf: esCtf,
   },
   en: {
     common: enCommon,
@@ -99,6 +102,7 @@ export const resources = {
     help: enHelp,
     journal: enJournal,
     knowledge: enKnowledge,
+    ctf: enCtf,
   },
 } as const;
 

@@ -26,5 +26,25 @@
   "setActive": "Usar este proyecto",
   "archiveConfirm": "El proyecto pasará a «Archivado».",
   "archivedBanner": "Este proyecto está archivado: es de solo lectura. Puedes consultarlo y exportarlo, pero no modificarlo.",
-  "unarchiveTo": "Desarchivar (vuelve a {{status}})"
+  "unarchiveTo": "Desarchivar (vuelve a {{status}})",
+  "ctf": {
+    "legend": "CTF / máquina de laboratorio",
+    "enable": "Este proyecto es un CTF o máquina de laboratorio (HackTheBox, TryHackMe…)",
+    "hint": "Activa el registro de flags y rellena la cabecera del informe walkthrough.",
+    "platform": "Plataforma",
+    "difficulty": "Dificultad",
+    "os": "Sistema operativo",
+    "author": "Autor de la máquina",
+    "synopsis": "Sinopsis",
+    "synopsisHint": "Resumen breve de la máquina y del camino de ataque (Markdown). Es más fácil escribirlo al terminar.",
+    "skillsRequired": "Conocimientos necesarios",
+    "skillsLearned": "Conocimientos aprendidos",
+    "onePerLine": "Uno por línea.",
+    "difficulties": {
+      "easy": "Fácil",
+      "medium": "Media",
+      "hard": "Difícil",
+      "insane": "Insane"
+    }
+  }
 }

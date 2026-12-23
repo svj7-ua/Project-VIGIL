@@ -70,3 +70,66 @@ html[data-mode="light"][data-palette="ocean"] { --color-accent: #1565c0; --color
 html[data-mode="light"][data-palette="violet"] { --color-accent: #6d4ccf; --color-accent-dim: #e3dcfa; }
 html[data-mode="light"][data-palette="amber"] { --color-accent: #8a5200; --color-accent-dim: #f8e6bf; }
 html[data-mode="light"][data-palette="rose"] { --color-accent: #be2f78; --color-accent-dim: #f8d7e8; }
+
+/* ---- Walkthrough report: a light "paper" document in any colour mode, printable to PDF ---- */
+.wt-doc {
+  /* Local tokens so shared components (Markdown) render dark-on-white inside the document. */
+  --color-text: #2b2f33;
+  --color-muted: #5f6b73;
+  --color-border: #dfe3e6;
+  --color-surface-2: #f5f6f7;
+  --color-accent: #1f6fb2;
+  color: var(--color-text);
+  background: #fff;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 3rem;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  /* Keep the dark terminals and coloured badges when printing. */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.wt-doc section { margin-top: 1.75rem; }
+.wt-doc h1 { font-size: 2.6rem; font-weight: 300; line-height: 1.1; margin: 0.1rem 0 0.8rem; }
+.wt-doc h2 { font-size: 1.75rem; font-weight: 700; border-bottom: 1px solid var(--color-border); padding-bottom: 0.2rem; margin-bottom: 0.8rem; }
+.wt-doc h2.wt-h2-small { font-size: 1.3rem; }
+.wt-doc h3 { font-size: 1.3rem; font-weight: 700; border-bottom: 1px solid var(--color-border); padding-bottom: 0.15rem; margin: 1.3rem 0 0.5rem; }
+.wt-doc .text-sm { font-size: 0.95rem; }
+.wt-cover { display: flex; gap: 2rem; align-items: center; border-bottom: 6px solid #111; padding-bottom: 1.5rem; }
+.wt-badge {
+  flex: none; width: 7.5rem; height: 7.5rem; border-radius: 9999px; display: grid; place-items: center;
+  font-size: 3.2rem; font-weight: 700; color: #fff; background: #1b2229; border: 6px solid #9fef00;
+}
+.wt-kicker { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--color-muted); }
+.wt-cover dl { display: grid; gap: 0.15rem; }
+.wt-cover dl > div { display: flex; gap: 0.4rem; }
+.wt-cover dt::after { content: ":"; }
+.wt-diff-easy { color: #2e9a2e; } .wt-diff-medium { color: #c78a00; } .wt-diff-hard { color: #d0451b; } .wt-diff-insane { color: #9b1fbf; }
+.wt-list { list-style: disc; padding-left: 1.4rem; }
+.wt-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.8rem; color: var(--color-muted); margin-bottom: 0.4rem; }
+.wt-terminal { background: #1b1d1f; color: #e8e8e8; border-radius: 0.4rem; padding: 0.9rem 1.1rem 1rem; margin: 0.8rem 0; break-inside: avoid; }
+.wt-terminal pre { font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; margin: 0; }
+.wt-dots { display: flex; gap: 0.4rem; margin-bottom: 0.7rem; }
+.wt-dots span { width: 0.75rem; height: 0.75rem; border-radius: 9999px; background: #ff5f56; }
+.wt-dots span:nth-child(2) { background: #ffbd2e; } .wt-dots span:nth-child(3) { background: #27c93f; }
+.wt-prompt { color: #9fef00; user-select: none; }
+.wt-figure { margin: 0.9rem 0; break-inside: avoid; }
+.wt-figure img { max-width: 100%; border: 1px solid var(--color-border); border-radius: 0.25rem; }
+.wt-figure figcaption { font-size: 0.75rem; color: var(--color-muted); margin-top: 0.2rem; }
+.wt-callout { border-left: 4px solid #9fef00; background: #f4faea; padding: 0.6rem 0.9rem; margin: 0.8rem 0; border-radius: 0 0.3rem 0.3rem 0; break-inside: avoid; }
+.wt-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 0.4rem 0 0.8rem; }
+.wt-table th, .wt-table td { border: 1px solid var(--color-border); padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+.wt-table th { background: var(--color-surface-2); }
+.wt-host + .wt-host { margin-top: 0.8rem; }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  /* White paper only when the walkthrough is what is being printed; other pages keep their theme. */
+  html:has(.wt-doc) { color-scheme: light !important; }
+  html:has(.wt-doc), html:has(.wt-doc) body, html:has(.wt-doc) #root { height: auto; background: #fff !important; }
+  .no-print { display: none !important; }
+  .wt-doc { max-width: none; padding: 0; border-radius: 0; }
+  .wt-doc h2, .wt-doc h3 { break-after: avoid; }
+}

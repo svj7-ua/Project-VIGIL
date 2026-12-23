@@ -20,7 +20,23 @@ from app.shared.enums import ProjectRole, ProjectStatus
 
 _RANK = {ProjectRole.VIEWER: 0, ProjectRole.EDITOR: 1, ProjectRole.OWNER: 2}
 
-_UPDATABLE = ("name", "description", "client", "start_date", "end_date", "status", "general_notes")
+_UPDATABLE = (
+    "name",
+    "description",
+    "client",
+    "start_date",
+    "end_date",
+    "status",
+    "general_notes",
+    "is_ctf",
+    "ctf_platform",
+    "ctf_difficulty",
+    "ctf_os",
+    "ctf_author",
+    "synopsis",
+    "skills_required",
+    "skills_learned",
+)
 
 
 @dataclass(frozen=True)
@@ -60,8 +76,19 @@ def list_projects(
     return [to_out(p, m.role) for p, m in repo.list_for_user(db, user.id, status=status, q=q)]
 
 
+_OPTIONAL_TEXT = ("ctf_platform", "ctf_os", "ctf_author")
+
+
+def _blank_to_none(fields: dict) -> dict:
+    """Optional CTF text left empty is stored as NULL, whatever the client sent."""
+    for name in _OPTIONAL_TEXT:
+        if name in fields and not fields[name]:
+            fields[name] = None
+    return fields
+
+
 def create_project(db: Session, user: User, data: ProjectCreate) -> ProjectOut:
-    project = Project(**data.model_dump(), created_by=user.id)
+    project = Project(**_blank_to_none(data.model_dump()), created_by=user.id)
     repo.add(db, project)
     repo.add_member(
         db, ProjectMember(project_id=project.id, user_id=user.id, role=ProjectRole.OWNER)
@@ -82,9 +109,21 @@ def update_project(db: Session, ctx: ProjectContext, data: ProjectUpdate) -> Pro
     project = ctx.project
     fields = data.model_dump(exclude_unset=True)
     # name/start_date/status are NOT NULL: an explicit null is ignored rather than failing in SQL.
-    for required in ("name", "start_date", "status", "description", "general_notes"):
+    for required in (
+        "name",
+        "start_date",
+        "status",
+        "description",
+        "general_notes",
+        "is_ctf",
+        "synopsis",
+        "skills_required",
+        "skills_learned",
+    ):
         if fields.get(required, 0) is None:
             del fields[required]
+
+    _blank_to_none(fields)
 
     archived = project.status == ProjectStatus.ARCHIVED
     if archived and set(fields) - {"status"}:

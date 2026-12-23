@@ -22,6 +22,7 @@ from app.modules.dashboard.router import router as dashboard_router
 from app.modules.evidence.router import router as evidence_router
 from app.modules.export.router import router as export_router
 from app.modules.findings.router import router as findings_router
+from app.modules.flags.router import router as flags_router
 from app.modules.hosts.router import router as hosts_router
 from app.modules.imports.router import router as imports_router
 from app.modules.journal.router import router as journal_router
@@ -72,6 +73,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(journal_router, prefix=API_PREFIX)
     app.include_router(commands_router, prefix=API_PREFIX)
     app.include_router(credentials_router, prefix=API_PREFIX)
+    app.include_router(flags_router, prefix=API_PREFIX)
     app.include_router(activity_router, prefix=API_PREFIX)
     app.include_router(dashboard_router, prefix=API_PREFIX)
     app.include_router(search_router, prefix=API_PREFIX)
