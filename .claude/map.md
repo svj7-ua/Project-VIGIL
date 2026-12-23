@@ -45,6 +45,7 @@ Stack: FastAPI + SQLAlchemy 2 + Alembic (SQLite) / React 18 + Vite + TS + Tailwi
 - styles/index.css — tokens, appearance modes, .wt-* walkthrough paper styles and @media print rules
 
 ## other
+- README.md — portfolio overview: features, screenshots, build steps, AI agent workflow (images from docs/guide/img)
 - docs/ — ARCHITECTURE, USAGE, SECURITY, OPERATIONS, INSTALL, DESPLIEGUE, adr/0001..0009
 - docs/guide/ — guide.html + img/ (source) and VIGIL-User-Guide.pdf (illustrated user guide)
 - scripts/ — VIGIL.bat, vigil.ps1 (Windows launcher)
